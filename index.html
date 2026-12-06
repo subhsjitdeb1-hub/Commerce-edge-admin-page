@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0f294a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Commerce Edge" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<meta name="apple-mobile-web-app-title" content="Commerce Edge Admin" />
 <title>COMMERCE EDGE ADMIN</title>
 <style>
   :root {
     --navy: #0f294a;
     --navy-2: #193d6b;
     --gold: #eab308;
+    --gold-dark: #ca8a04;
     --bg: #f4f6f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -35,12 +34,12 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 84px;
+    padding-bottom: calc(114px + env(safe-area-inset-bottom, 18px));
   }
   header {
     background: linear-gradient(135deg, var(--navy), var(--navy-2));
     color: #fff;
-    padding: 14px 16px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -48,9 +47,9 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.15);
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.16);
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-badge {
     width: 38px; height: 38px; border-radius: 10px;
     background: var(--gold); color: var(--navy);
@@ -59,21 +58,34 @@
   }
   .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.3px; }
   .brand-sub { font-size: 11px; opacity: 0.85; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .sync-pill {
     background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.24);
     color: #fff;
     border-radius: 999px;
-    padding: 6px 11px;
+    padding: 7px 12px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     white-space: nowrap;
+    min-height: 36px;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+  .lock-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #fff;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
   .dot.warn { background: #facc15; }
   .dot.err { background: #f87171; }
 
@@ -82,14 +94,9 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px; margin: 4px 0 12px; flex-wrap: wrap;
   }
-  .section-title { font-size: 18px; font-weight: 800; margin: 0; }
+  .section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--navy); }
   .pill-tag {
     background: #e2e8f0; color: #334155;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    display: inline-block;
-  }
-  .pill-personal {
-    background: var(--personal-bg); color: var(--personal);
     font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     display: inline-block;
   }
@@ -100,46 +107,47 @@
   .kpi {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
   .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--navy); }
   .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
   .card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
-  .card-title { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+  .card-title { font-weight: 800; font-size: 15px; margin: 0 0 10px; color: var(--navy); }
   .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
 
   button, .btn {
-    border: none; border-radius: 10px; padding: 10px 12px;
+    border: none; border-radius: 10px; padding: 11px 14px;
     font-weight: 700; font-size: 13px; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    text-decoration: none;
+    text-decoration: none; min-height: 42px;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
   }
+  .btn:active { opacity: 0.88; }
   .btn-primary { background: var(--navy); color: #fff; }
   .btn-gold { background: var(--gold); color: var(--navy); }
   .btn-soft { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
   .btn-wa { background: #16a34a; color: #fff; }
-  .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-danger { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; min-height: 36px; }
 
   .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (min-width: 640px) { .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
   label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
   input, select, textarea {
     width: 100%; padding: 10px 11px; border: 1px solid #cbd5e1;
-    border-radius: 10px; font-size: 14px; background: #fff; color: var(--text);
+    border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
     font-family: inherit;
   }
-  .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    border: 1px solid #cbd5e1; background: #fff; color: #334155;
-    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
-    cursor: pointer;
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--navy);
   }
-  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
   .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .filter-bar input, .filter-bar select { max-width: 220px; }
@@ -152,17 +160,67 @@
   .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .item-name { font-weight: 800; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .name-link { color: var(--navy); text-decoration: underline; text-decoration-color: #cbd5e1; cursor: pointer; }
-  .item-meta { font-size: 12px; color: var(--muted); }
-  .stats-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .item-meta { font-size: 12px; color: var(--muted); line-height: 1.4; }
   .badge {
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     display: inline-block; white-space: nowrap;
   }
   .badge-ok { background: var(--ok-bg); color: var(--ok); }
   .badge-warn { background: var(--warn-bg); color: var(--warn); }
   .badge-err { background: var(--err-bg); color: var(--err); }
-  .badge-neutral { background: #f1f5f9; color: #334155; }
   .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Smooth Sliding Segmented Control for Attendance */
+  .att-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    width: 210px;
+    height: 40px;
+    user-select: none;
+  }
+  .att-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 8px;
+    background: transparent;
+    transform: translateX(0%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+    pointer-events: none;
+  }
+  .att-switch[data-state="Present"] .att-thumb {
+    transform: translateX(0%);
+    background: var(--ok);
+  }
+  .att-switch[data-state="Absent"] .att-thumb {
+    transform: translateX(100%);
+    background: var(--err);
+  }
+  .att-opt {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    padding: 0;
+    min-height: 32px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+  .att-switch[data-state="Present"] .att-opt[data-val="Present"],
+  .att-switch[data-state="Absent"] .att-opt[data-val="Absent"] {
+    color: #ffffff;
+  }
 
   .analytics-stat-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px;
@@ -172,30 +230,98 @@
   }
   .mini-stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
   .mini-stat-val { font-size: 17px; font-weight: 800; margin-top: 2px; }
-  .sub-block-title { font-size: 12px; font-weight: 800; color: #334155; margin: 10px 0 6px; }
-  .mini-log { font-size: 12px; padding: 7px 9px; border-radius: 8px; background: #f8fafc; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .sub-block-title { font-size: 12px; font-weight: 800; color: #334155; margin: 12px 0 6px; }
 
+  .subtab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .subtab-btn {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 800;
+    border-radius: 12px;
+    min-height: 44px;
+  }
+  .subtab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .access-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    margin-bottom: 7px;
+  }
+  .access-info { min-width: 0; }
+  .access-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .access-sub { font-size: 11px; color: var(--muted); }
+  .toggle-pill {
+    min-width: 88px;
+    min-height: 36px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 12px;
+    flex-shrink: 0;
+  }
+  .toggle-pill.unlocked {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border: 1px solid #86efac;
+  }
+  .toggle-pill.locked {
+    background: #e2e8f0;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Raised iPhone-friendly Bottom Navigation */
   nav.bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: #fff; border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(6, 1fr);
-    padding: 6px 4px env(safe-area-inset-bottom, 6px);
-    z-index: 20;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 14px));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 6px;
+    z-index: 25;
+    max-width: 932px;
+    margin: 0 auto;
   }
   .nav-btn {
-    background: transparent; color: var(--muted); flex-direction: column;
-    gap: 2px; padding: 6px 2px; font-size: 11px; font-weight: 700; border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 2px;
+    min-height: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 12px;
+    letter-spacing: 0.1px;
+    text-align: center;
   }
-  .nav-btn.active { color: var(--navy); background: #eff6ff; }
-  .nav-icon { font-size: 17px; line-height: 1; }
+  .nav-btn.active {
+    color: #fff;
+    background: var(--navy);
+  }
 
-  .toast {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-    background: var(--navy); color: #fff; padding: 10px 16px;
-    border-radius: 999px; font-size: 13px; font-weight: 700;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 50;
-    display: none; max-width: 92vw; text-align: center;
-  }
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
     display: none; align-items: center; justify-content: center;
@@ -204,563 +330,718 @@
   .modal-backdrop.open { display: flex; }
   .modal-box {
     background: #fff; border-radius: 16px; padding: 16px;
-    width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
+    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
     box-shadow: 0 20px 45px rgba(0,0,0,0.25);
   }
+
+  /* Admin Login Gate */
+  #authGate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, var(--navy), #09192e);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .auth-card {
+    background: #fff;
+    color: var(--text);
+    width: 100%;
+    max-width: 390px;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .auth-brand {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .auth-error {
+    background: var(--err-bg); color: var(--err);
+    border-radius: 10px; padding: 9px 12px;
+    font-size: 12px; font-weight: 700;
+    margin-top: 10px; display: none;
+  }
+  .auth-hint {
+    font-size: 11px; color: var(--muted);
+    margin-top: 12px; line-height: 1.45;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <div class="brand-badge">CE</div>
-    <div>
-      <div class="brand-title">COMMERCE EDGE ADMIN</div>
-      <div class="brand-sub">Classes 8–12 • Batch & Personal Tuition</div>
+<div id="authGate">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-badge">CE</div>
+      <div>
+        <div class="brand-title" style="color:var(--navy);">COMMERCE EDGE ADMIN</div>
+        <div class="item-meta">Admin Access Only</div>
+      </div>
     </div>
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <div class="form-grid">
+        <div>
+          <label for="adminPassInput">Admin Key *</label>
+          <input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Enter your ADMIN_KEY" />
+        </div>
+      </div>
+      <div id="authError" class="auth-error"></div>
+      <div class="actions-row" style="margin-top:14px;">
+        <button id="adminLoginBtn" class="btn btn-primary" type="submit" style="width:100%;">Unlock Admin Panel</button>
+      </div>
+      <div class="auth-hint">
+        Verified directly against your Google Apps Script backend. Remains signed in on this device until you tap Lock.
+      </div>
+    </form>
   </div>
-  <button id="syncPill" class="sync-pill" type="button" onclick="triggerSync()">
-    <span id="syncDot" class="dot warn"></span>
-    <span id="syncText">Local Storage Active</span>
-  </button>
-</header>
+</div>
 
-<div id="toast" class="toast"></div>
-
-<main>
-  <!-- HOME TAB -->
-  <section id="tab-home">
-    <div class="section-head">
-      <h1 class="section-title">Admin Overview</h1>
-      <span id="todayBadge" class="pill-tag"></span>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Total Students</div>
-        <div id="kpiStudents" class="kpi-val">0</div>
-        <div id="kpiBatches" class="kpi-sub">0 Batch • 0 Personal</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Today's Attendance</div>
-        <div id="kpiAttendance" class="kpi-val">0%</div>
-        <div id="kpiAttSub" class="kpi-sub">0 Present / 0 Marked</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Monthly Collection</div>
-        <div id="kpiCollected" class="kpi-val">₹0</div>
-        <div id="kpiMonthSub" class="kpi-sub">This Month</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Pending Fees</div>
-        <div id="kpiPending" class="kpi-val">₹0</div>
-        <div id="kpiDueSub" class="kpi-sub">0 Students Due</div>
+<div id="appShell" class="hidden">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">CE</div>
+      <div>
+        <div class="brand-title">COMMERCE EDGE</div>
+        <div class="brand-sub">Admin Portal • Classes 8–12</div>
       </div>
     </div>
+    <div class="header-right">
+      <button id="syncPill" class="sync-pill" type="button" onclick="pullFromCloud()">
+        <span id="syncDot" class="dot warn"></span>
+        <span id="syncText">Local Only</span>
+      </button>
+      <button class="lock-btn" type="button" onclick="lockAdminSession()">Lock</button>
+    </div>
+  </header>
 
-    <div class="card">
-      <div class="card-title">Quick Admin Actions</div>
-      <div class="quick-grid">
-        <button class="btn btn-primary" type="button" onclick="switchTab('students'); openAddStudentForm();">+ Add Student</button>
-        <button class="btn btn-gold" type="button" onclick="switchTab('attend')">Mark Attendance</button>
-        <button class="btn btn-soft" type="button" onclick="switchTab('fees')">Record Fee Payment</button>
-        <button class="btn btn-soft" type="button" onclick="switchTab('marks')">+ Add Exam Marks</button>
+  <main>
+    <!-- HOME TAB -->
+    <section id="tab-home">
+      <div class="section-head">
+        <h1 class="section-title">Admin Overview</h1>
+        <span id="todayBadge" class="pill-tag"></span>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">Class & Tuition Breakdown</div>
-      <div id="classSummaryBox" class="item-meta">No students added yet.</div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Needs Attention (Analytics Alerts)</div>
-      <div id="attentionBox" class="item-meta">All tracked students look good right now.</div>
-    </div>
-  </section>
-
-  <!-- STUDENTS TAB -->
-  <section id="tab-students" class="hidden">
-    <div class="section-head">
-      <h1 class="section-title">Students</h1>
-      <button class="btn btn-primary btn-sm" type="button" onclick="openAddStudentForm()">+ Add Student</button>
-    </div>
-
-    <div class="filter-bar">
-      <input id="studentSearch" type="search" placeholder="Search student, parent or phone..." oninput="renderStudents()" />
-      <select id="studentTypeFilter" onchange="renderStudents()">
-        <option value="ALL">All Types (Batch + Personal)</option>
-        <option value="Coaching Batch">Coaching Batch</option>
-        <option value="Personal Tuition">Personal Tuition</option>
-      </select>
-      <select id="studentClassFilter" onchange="renderStudents()">
-        <option value="ALL">All Classes (8–12)</option>
-        <option value="Class 8">Class 8</option>
-        <option value="Class 9">Class 9</option>
-        <option value="Class 10">Class 10</option>
-        <option value="Class 11">Class 11</option>
-        <option value="Class 12">Class 12</option>
-      </select>
-    </div>
-
-    <div id="studentFormCard" class="card hidden">
-      <div class="card-title" id="studentFormTitle">Add New Student</div>
-      <form id="studentForm" onsubmit="saveStudent(event)">
-        <input type="hidden" id="stuId" />
-        <div class="form-grid cols-2">
-          <div>
-            <label>Student Name *</label>
-            <input id="stuName" required placeholder="e.g., Ananya Das" />
-          </div>
-          <div>
-            <label>Student Phone (10 digits)</label>
-            <input id="stuPhone" pattern="[0-9]{10}" maxlength="10" placeholder="Optional student number" />
-          </div>
-          <div>
-            <label>Parent / Guardian Name *</label>
-            <input id="stuParentName" required placeholder="e.g., Mr. Rajesh Das" />
-          </div>
-          <div>
-            <label>Parent / Guardian WhatsApp Number *</label>
-            <input id="stuParentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
-          </div>
-          <div>
-            <label>Date of Admission *</label>
-            <input id="stuAdmissionDate" type="date" required />
-          </div>
-          <div>
-            <label>Tuition Type *</label>
-            <select id="stuType">
-              <option value="Coaching Batch">Coaching Batch</option>
-              <option value="Personal Tuition">Personal Tuition</option>
-            </select>
-          </div>
-          <div>
-            <label>Class *</label>
-            <select id="stuClass" onchange="applyClassDefaults()">
-              <option value="Class 8">Class 8</option>
-              <option value="Class 9">Class 9</option>
-              <option value="Class 10" selected>Class 10</option>
-              <option value="Class 11">Class 11</option>
-              <option value="Class 12">Class 12</option>
-            </select>
-          </div>
-          <div>
-            <label>Monthly Fee (₹) *</label>
-            <input id="stuMonthlyFee" type="number" min="0" required placeholder="1200" />
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label>Pending / Opening Balance (₹)</label>
-            <input id="stuDue" type="number" min="0" value="0" />
-          </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Total Students</div>
+          <div id="kpiStudents" class="kpi-val">0</div>
+          <div id="kpiBatches" class="kpi-sub">0 Batch • 0 Personal</div>
         </div>
-
-        <div style="margin-top:10px;">
-          <label>Subjects</label>
-          <div id="subjectChips" class="chips-wrap"></div>
+        <div class="kpi">
+          <div class="kpi-label">Today's Attendance</div>
+          <div id="kpiAttendance" class="kpi-val">0%</div>
+          <div id="kpiAttSub" class="kpi-sub">0 Present / 0 Marked</div>
         </div>
-
-        <div class="actions-row" style="margin-top:14px;">
-          <button class="btn btn-primary" type="submit">Save Student</button>
-          <button class="btn btn-soft" type="button" onclick="closeStudentForm()">Cancel</button>
+        <div class="kpi">
+          <div class="kpi-label">Monthly Collection</div>
+          <div id="kpiCollected" class="kpi-val">₹0</div>
+          <div id="kpiMonthSub" class="kpi-sub">This Month</div>
         </div>
-      </form>
-    </div>
-
-    <div id="studentsList"></div>
-  </section>
-
-  <!-- ATTENDANCE TAB -->
-  <section id="tab-attend" class="hidden">
-    <div class="section-head">
-      <h1 class="section-title">Attendance</h1>
-      <input id="attDate" type="date" style="max-width:170px;" onchange="renderAttendance()" />
-    </div>
-    <div class="filter-bar">
-      <select id="attTypeFilter" onchange="renderAttendance()">
-        <option value="ALL">All Types</option>
-        <option value="Coaching Batch">Coaching Batch</option>
-        <option value="Personal Tuition">Personal Tuition</option>
-      </select>
-      <select id="attClassFilter" onchange="renderAttendance()">
-        <option value="ALL">All Classes (8–12)</option>
-        <option value="Class 8">Class 8</option>
-        <option value="Class 9">Class 9</option>
-        <option value="Class 10">Class 10</option>
-        <option value="Class 11">Class 11</option>
-        <option value="Class 12">Class 12</option>
-      </select>
-    </div>
-    <div id="attendanceList"></div>
-  </section>
-
-  <!-- MARKS TAB -->
-  <section id="tab-marks" class="hidden">
-    <div class="section-head">
-      <h1 class="section-title">Exam Marks</h1>
-    </div>
-    <div class="card">
-      <form id="marksForm" onsubmit="saveMark(event)">
-        <div class="form-grid cols-2">
-          <div>
-            <label>Student *</label>
-            <select id="markStudent" required></select>
-          </div>
-          <div>
-            <label>Subject *</label>
-            <select id="markSubject" required>
-              <option value="Science">Science</option>
-              <option value="Maths">Maths</option>
-              <option value="Accountancy">Accountancy</option>
-              <option value="Business Studies">Business Studies</option>
-              <option value="Economics">Economics</option>
-              <option value="Finance">Finance</option>
-              <option value="English">English</option>
-              <option value="Political Science">Political Science</option>
-              <option value="Geography">Geography</option>
-            </select>
-          </div>
-          <div>
-            <label>Exam / Test Title *</label>
-            <input id="markExam" required placeholder="Unit Test 1" />
-          </div>
-          <div>
-            <label>Score / Out Of *</label>
-            <div style="display:flex; gap:8px;">
-              <input id="markScore" type="number" step="0.5" min="0" required placeholder="42" />
-              <input id="markMax" type="number" step="0.5" min="1" required value="50" />
-            </div>
-          </div>
+        <div class="kpi">
+          <div class="kpi-label">Pending Fees</div>
+          <div id="kpiPending" class="kpi-val">₹0</div>
+          <div id="kpiDueSub" class="kpi-sub">0 Students Due</div>
         </div>
-        <div style="margin-top:12px;">
-          <button class="btn btn-primary" type="submit">Save Marks</button>
-        </div>
-      </form>
-    </div>
-    <div id="marksList"></div>
-  </section>
+      </div>
 
-  <!-- FEES TAB -->
-  <section id="tab-fees" class="hidden">
-    <div class="section-head">
-      <h1 class="section-title">Fees & WhatsApp Receipts</h1>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Record Monthly Fee Payment</div>
-      <form id="feeForm" onsubmit="saveFeePayment(event)">
-        <div class="form-grid cols-2">
-          <div>
-            <label>Student *</label>
-            <select id="feeStudent" required onchange="prefillFeeAmount()"></select>
-          </div>
-          <div>
-            <label>Amount Paid (₹) *</label>
-            <input id="feeAmount" type="number" min="1" required placeholder="1200" />
-          </div>
-          <div>
-            <label>Payment Mode</label>
-            <select id="feeMode">
-              <option value="UPI">UPI</option>
-              <option value="Cash">Cash</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-            </select>
-          </div>
-          <div>
-            <label>Month / Particulars</label>
-            <input id="feeNote" placeholder="e.g., Nov 2026 Tuition" />
-          </div>
+      <div class="card">
+        <div class="card-title">Quick Admin Actions</div>
+        <div class="quick-grid">
+          <button class="btn btn-primary" type="button" onclick="switchTab('students'); openAddStudentForm();">Add Student</button>
+          <button class="btn btn-gold" type="button" onclick="switchTab('attend')">Mark Attendance</button>
+          <button class="btn btn-soft" type="button" onclick="switchTab('content')">Notes & MCQs</button>
+          <button class="btn btn-soft" type="button" onclick="switchTab('fees')">Record Fee</button>
         </div>
-        <div style="margin-top:12px;">
-          <button class="btn btn-gold" type="submit">Save Payment & Generate Receipt</button>
-        </div>
-      </form>
-    </div>
+      </div>
 
-    <div class="card">
-      <div class="item-top" style="margin-bottom:8px;">
-        <div class="card-title" style="margin:0;">Pending Fee Reminders</div>
-        <select id="feeTypeFilter" style="max-width:170px; padding:6px 8px; font-size:12px;" onchange="renderFees()">
-          <option value="ALL">All Types</option>
-          <option value="Coaching Batch">Coaching Batch</option>
+      <div class="card">
+        <div class="card-title">Class & Batch Breakdown</div>
+        <div id="classSummaryBox" class="item-meta">No students loaded yet.</div>
+      </div>
+    </section>
+
+    <!-- STUDENTS TAB -->
+    <section id="tab-students" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Students</h1>
+        <button class="btn btn-primary btn-sm" type="button" onclick="openAddStudentForm()">Add Student</button>
+      </div>
+
+      <div class="filter-bar">
+        <input id="studentSearch" type="search" placeholder="Search ID, student or phone..." oninput="renderStudents()" />
+        <select id="studentBatchFilter" onchange="renderStudents()">
+          <option value="ALL">All Batches</option>
+          <option value="Commerce Morning">Commerce Morning</option>
+          <option value="Commerce Evening">Commerce Evening</option>
           <option value="Personal Tuition">Personal Tuition</option>
         </select>
+        <select id="studentClassFilter" onchange="renderStudents()">
+          <option value="ALL">All Classes (8–12)</option>
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+        </select>
       </div>
-      <div id="pendingFeeList"></div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">Recent Fee Receipts</div>
-      <div id="feeHistoryList"></div>
-    </div>
-  </section>
+      <div id="studentFormCard" class="card hidden">
+        <div class="card-title" id="studentFormTitle">Add New Student</div>
+        <form id="studentForm" onsubmit="saveStudent(event)">
+          <div class="form-grid cols-2">
+            <div>
+              <label>Student ID *</label>
+              <input id="stuId" required placeholder="e.g., CE2026-002" />
+            </div>
+            <div>
+              <label>Full Name *</label>
+              <input id="stuName" required placeholder="e.g., Ananya Das" />
+            </div>
+            <div>
+              <label>Class / Grade *</label>
+              <select id="stuClass">
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12" selected>Class 12</option>
+              </select>
+            </div>
+            <div>
+              <label>Board *</label>
+              <select id="stuBoard">
+                <option value="CBSE">CBSE</option>
+                <option value="ASSEB / AHSEC">ASSEB / AHSEC</option>
+                <option value="SEBA">SEBA</option>
+              </select>
+            </div>
+            <div>
+              <label>Batch / Tuition Type *</label>
+              <input id="stuBatch" required value="Commerce Morning" placeholder="Commerce Morning or Personal Tuition" />
+            </div>
+            <div>
+              <label>Student Phone *</label>
+              <input id="stuPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
+            </div>
+            <div>
+              <label>Parent WhatsApp Number *</label>
+              <input id="stuParentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543211" />
+            </div>
+            <div>
+              <label>Student Portal PIN (4–6 digits) *</label>
+              <input id="stuPin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="4-digit PIN" />
+            </div>
+            <div>
+              <label>Admission Date *</label>
+              <input id="stuAdmissionDate" type="date" required />
+            </div>
+            <div>
+              <label>Status *</label>
+              <select id="stuStatus">
+                <option value="Active" selected>Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
 
-  <!-- REPORTS TAB -->
-  <section id="tab-reports" class="hidden">
-    <div class="section-head">
-      <h1 class="section-title">Sync & Backup</h1>
-    </div>
-    <div class="card">
-      <div class="card-title">Cloud Sync (Google Sheets)</div>
-      <p class="item-meta">Keep local and cloud records aligned across your devices.</p>
-      <div class="actions-row" style="margin-top:10px;">
-        <button class="btn btn-primary" type="button" onclick="pushToCloud(false)">⬆ Push to Cloud</button>
-        <button class="btn btn-soft" type="button" onclick="pullFromCloud(false)">⬇ Pull from Cloud</button>
+          <div class="actions-row" style="margin-top:14px;">
+            <button class="btn btn-primary" type="submit">Save Student</button>
+            <button class="btn btn-soft" type="button" onclick="closeStudentForm()">Cancel</button>
+          </div>
+        </form>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Local Backup & Sample Data</div>
-      <div class="actions-row">
-        <button class="btn btn-soft" type="button" onclick="downloadBackup()">⬇ Download JSON Backup</button>
-        <button class="btn btn-soft" type="button" onclick="loadSampleData()">Load Sample Students</button>
-      </div>
-    </div>
-  </section>
-</main>
 
-<!-- STUDENT ANALYTICS MODAL -->
-<div id="studentAnalyticsModal" class="modal-backdrop" onclick="if(event.target===this) closeStudentAnalytics()">
-  <div class="modal-box">
-    <div class="item-top">
-      <div>
-        <div class="card-title" id="saName" style="margin:0;">Student Analytics</div>
-        <div class="item-meta" id="saSubMeta"></div>
+      <div id="studentsList"></div>
+    </section>
+
+    <!-- ATTENDANCE TAB -->
+    <section id="tab-attend" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Attendance</h1>
+        <input id="attDate" type="date" style="max-width:170px;" onchange="renderAttendance()" />
       </div>
-      <button class="btn btn-soft btn-sm" type="button" onclick="closeStudentAnalytics()">✕</button>
+      <div class="filter-bar">
+        <select id="attClassFilter" onchange="renderAttendance()">
+          <option value="ALL">All Classes (8–12)</option>
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+        </select>
+      </div>
+      <div id="attendanceList"></div>
+    </section>
+
+    <!-- CONTENT TAB: LESSON NOTES & MCQ TESTS -->
+    <section id="tab-content" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Lesson Notes & MCQs</h1>
+      </div>
+
+      <div class="subtab-bar">
+        <button id="subtab-notes" class="subtab-btn active" type="button" onclick="switchContentSubtab('notes')">Lesson Notes</button>
+        <button id="subtab-mcqs" class="subtab-btn" type="button" onclick="switchContentSubtab('mcqs')">MCQ Tests</button>
+      </div>
+
+      <!-- LESSON NOTES PANEL -->
+      <div id="panel-notes">
+        <div class="card">
+          <div class="card-title">Add Lesson-Wise Note</div>
+          <p class="item-meta" style="margin-bottom:10px;">Leave Allowed Student IDs blank (or enter specific IDs) so only unlocked students can view the note.</p>
+          <form id="noteForm" onsubmit="saveNote(event)">
+            <div class="form-grid cols-2">
+              <div>
+                <label>Class / Grade *</label>
+                <select id="noteClass">
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12" selected>Class 12</option>
+                </select>
+              </div>
+              <div>
+                <label>Subject *</label>
+                <select id="noteSubject">
+                  <option value="Accountancy">Accountancy</option>
+                  <option value="Business Studies">Business Studies</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Science">Science</option>
+                  <option value="Maths">Maths</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>Lesson / Chapter Title *</label>
+                <input id="noteTitle" required placeholder="e.g., Partnership Fundamentals Summary" />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label>Drive Link or Note Content *</label>
+                <textarea id="noteLink" rows="3" required placeholder="Paste Google Drive PDF link or type key lesson notes..."></textarea>
+              </div>
+              <div>
+                <label>Allowed Batches (Optional, comma-separated or ALL)</label>
+                <input id="noteBatches" placeholder="Leave blank for individual student unlock" />
+              </div>
+              <div>
+                <label>Allowed Student IDs (Comma-separated)</label>
+                <input id="noteStudentIds" placeholder="e.g., CE2026-001, CE2026-002" />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-primary" type="submit">Publish Lesson Note</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="notesList"></div>
+      </div>
+
+      <!-- MCQ TESTS PANEL -->
+      <div id="panel-mcqs" class="hidden">
+        <div class="card">
+          <div class="card-title">Create Lesson MCQ Test</div>
+          <form id="mcqForm" onsubmit="saveMcqTest(event)">
+            <div class="form-grid cols-2">
+              <div>
+                <label>Class / Grade *</label>
+                <select id="mcqClass">
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11">Class 11</option>
+                  <option value="Class 12" selected>Class 12</option>
+                </select>
+              </div>
+              <div>
+                <label>Subject *</label>
+                <select id="mcqSubject">
+                  <option value="Accountancy">Accountancy</option>
+                  <option value="Business Studies">Business Studies</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Science">Science</option>
+                  <option value="Maths">Maths</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <div>
+                <label>Test Title *</label>
+                <input id="mcqTitle" required placeholder="e.g., Accountancy Practice Quiz 2" />
+              </div>
+              <div>
+                <label>Duration (Minutes) *</label>
+                <input id="mcqDuration" type="number" min="1" value="15" required />
+              </div>
+              <div>
+                <label>Allowed Batches (Optional or ALL)</label>
+                <input id="mcqBatches" placeholder="Leave blank for individual student unlock" />
+              </div>
+              <div>
+                <label>Allowed Student IDs (Comma-separated)</label>
+                <input id="mcqStudentIds" placeholder="e.g., CE2026-001" />
+              </div>
+            </div>
+
+            <div class="sub-block-title" style="margin-top:14px;">Questions</div>
+            <div id="mcqQuestionsBuilder"></div>
+
+            <div class="actions-row" style="margin-top:10px;">
+              <button class="btn btn-soft btn-sm" type="button" onclick="addMcqQuestionBlock()">Add Question</button>
+            </div>
+
+            <div class="actions-row" style="margin-top:14px;">
+              <button class="btn btn-primary" type="submit">Save MCQ Test</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Active MCQ Tests</div>
+          <div id="mcqTestsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Student MCQ Submissions</div>
+          <div id="mcqResultsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKS TAB -->
+    <section id="tab-marks" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Exam Marks</h1>
+      </div>
+      <div class="card">
+        <form id="marksForm" onsubmit="saveMark(event)">
+          <div class="form-grid cols-2">
+            <div>
+              <label>Student *</label>
+              <select id="markStudent" required></select>
+            </div>
+            <div>
+              <label>Subject *</label>
+              <select id="markSubject" required>
+                <option value="Accountancy">Accountancy</option>
+                <option value="Business Studies">Business Studies</option>
+                <option value="Economics">Economics</option>
+                <option value="Finance">Finance</option>
+                <option value="Science">Science</option>
+                <option value="Maths">Maths</option>
+                <option value="English">English</option>
+              </select>
+            </div>
+            <div>
+              <label>Exam / Test Title *</label>
+              <input id="markExam" required placeholder="Unit Test 2" />
+            </div>
+            <div>
+              <label>Marks Obtained / Max Marks *</label>
+              <div style="display:flex; gap:8px;">
+                <input id="markScore" type="number" step="0.5" min="0" required placeholder="44" />
+                <input id="markMax" type="number" step="0.5" min="1" required value="50" />
+              </div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label>Remarks (Optional)</label>
+              <input id="markRemarks" placeholder="e.g., Strong conceptual clarity" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" type="submit">Save Marks</button>
+          </div>
+        </form>
+      </div>
+      <div id="marksList"></div>
+    </section>
+
+    <!-- FEES TAB -->
+    <section id="tab-fees" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Fees & Receipts</h1>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Record Fee Entry / Payment</div>
+        <form id="feeForm" onsubmit="saveFeePayment(event)">
+          <div class="form-grid cols-2">
+            <div>
+              <label>Student *</label>
+              <select id="feeStudent" required></select>
+            </div>
+            <div>
+              <label>Month / Period *</label>
+              <input id="feeMonth" required placeholder="e.g., December 2026" />
+            </div>
+            <div>
+              <label>Amount Due (₹) *</label>
+              <input id="feeDue" type="number" min="0" required value="2000" />
+            </div>
+            <div>
+              <label>Amount Paid (₹) *</label>
+              <input id="feePaid" type="number" min="0" required value="2000" />
+            </div>
+            <div>
+              <label>Payment Mode</label>
+              <select id="feeMode">
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label>Payment Date *</label>
+              <input id="feeDate" type="date" required />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-gold" type="submit">Save Fee & Receipt</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pending Fee Balances</div>
+        <div id="pendingFeeList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Fee Receipts Ledger</div>
+        <div id="feeHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- SYNC TAB -->
+    <section id="tab-reports" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Sync & Backup</h1>
+      </div>
+      <div class="card">
+        <div class="card-title">Google Sheets Live Sync</div>
+        <p class="item-meta">Connected to your Commerce Edge Database Web App. Pull anytime to fetch new MCQ submissions or sheet edits.</p>
+        <div class="actions-row" style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" onclick="pullFromCloud()">Refresh from Google Sheets</button>
+          <button class="btn btn-soft" type="button" onclick="downloadBackup()">Download JSON Backup</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STUDENT PROFILE & INDIVIDUAL UNLOCK MODAL -->
+  <div id="studentAnalyticsModal" class="modal-backdrop" onclick="if(event.target===this) closeStudentAnalytics()">
+    <div class="modal-box">
+      <div class="item-top">
+        <div>
+          <div class="card-title" id="saName" style="margin:0;">Student Profile</div>
+          <div class="item-meta" id="saSubMeta"></div>
+        </div>
+        <button class="btn btn-soft btn-sm" type="button" onclick="closeStudentAnalytics()">Close</button>
+      </div>
+      <div id="saBody" style="margin-top:8px;"></div>
+      <div class="actions-row" id="saActions" style="margin-top:12px;"></div>
     </div>
-    <div id="saBody" style="margin-top:8px;"></div>
-    <div class="actions-row" id="saActions" style="margin-top:12px;"></div>
   </div>
-</div>
 
-<!-- WHATSAPP MODAL -->
-<div id="waModal" class="modal-backdrop" onclick="if(event.target===this) closeWaModal()">
-  <div class="modal-box">
-    <div class="item-top">
-      <div class="card-title" id="waModalTitle" style="margin:0;">WhatsApp Message</div>
-      <button class="btn btn-soft btn-sm" type="button" onclick="closeWaModal()">✕</button>
-    </div>
-    <textarea id="waMessageText" rows="9" style="margin-top:10px; font-size:13px;"></textarea>
-    <div class="actions-row" style="margin-top:12px;">
-      <a id="waSendLink" class="btn btn-wa" target="_blank" rel="noopener">Open in WhatsApp</a>
-      <button class="btn btn-soft" type="button" onclick="copyWaText()">Copy Text</button>
+  <!-- WHATSAPP MODAL -->
+  <div id="waModal" class="modal-backdrop" onclick="if(event.target===this) closeWaModal()">
+    <div class="modal-box">
+      <div class="item-top">
+        <div class="card-title" id="waModalTitle" style="margin:0;">WhatsApp Message</div>
+        <button class="btn btn-soft btn-sm" type="button" onclick="closeWaModal()">Close</button>
+      </div>
+      <textarea id="waMessageText" rows="9" style="margin-top:10px; font-size:13px;"></textarea>
+      <div class="actions-row" style="margin-top:12px;">
+        <a id="waSendLink" class="btn btn-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+        <button class="btn btn-soft" type="button" onclick="copyWaText()">Copy Text</button>
+      </div>
     </div>
   </div>
-</div>
 
-<nav class="bottom-nav">
-  <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
-  <button id="nav-students" class="nav-btn" type="button" onclick="switchTab('students')"><span class="nav-icon">🎓</span>Students</button>
-  <button id="nav-attend" class="nav-btn" type="button" onclick="switchTab('attend')"><span class="nav-icon">✅</span>Attend</button>
-  <button id="nav-marks" class="nav-btn" type="button" onclick="switchTab('marks')"><span class="nav-icon">📝</span>Marks</button>
-  <button id="nav-fees" class="nav-btn" type="button" onclick="switchTab('fees')"><span class="nav-icon">₹</span>Fees</button>
-  <button id="nav-reports" class="nav-btn" type="button" onclick="switchTab('reports')"><span class="nav-icon">☁️</span>Sync</button>
-</nav>
+  <!-- RAISED IPHONE-FRIENDLY BOTTOM NAVIGATION (NO EMOJIS) -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')">Home</button>
+    <button id="nav-students" class="nav-btn" type="button" onclick="switchTab('students')">Students</button>
+    <button id="nav-attend" class="nav-btn" type="button" onclick="switchTab('attend')">Attend</button>
+    <button id="nav-content" class="nav-btn" type="button" onclick="switchTab('content')">Notes/MCQ</button>
+    <button id="nav-marks" class="nav-btn" type="button" onclick="switchTab('marks')">Marks</button>
+    <button id="nav-fees" class="nav-btn" type="button" onclick="switchTab('fees')">Fees</button>
+    <button id="nav-reports" class="nav-btn" type="button" onclick="switchTab('reports')">Sync</button>
+  </nav>
+</div>
 
 <script>
-const SYNC_URL = "https://script.google.com/macros/s/AKfycbwr499iD0_60Y79a0f7K-o3n5K7T9L7tV0wG1uY8xR2cD6eF4bH9jM1nP3qS5tU7vW/exec";
-const SYNC_TOKEN = "CE_ADMIN_2026";
-
-const ALL_SUBJECTS = [
-  "Science",
-  "Maths",
-  "Accountancy",
-  "Business Studies",
-  "Economics",
-  "Finance",
-  "English",
-  "Political Science",
-  "Geography"
-];
-
-const SUBJECT_PRESETS = {
-  "Class 8": ["Science", "Maths"],
-  "Class 9": ["Science", "Maths"],
-  "Class 10": ["Science", "Maths"],
-  "Class 11": ["Accountancy", "Business Studies", "Economics"],
-  "Class 12": ["Accountancy", "Business Studies", "Economics"]
-};
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbyTzEIerm298oZcDVO5Cq7HRRhOsttJL3U9fWRJB94WjQJ-Io0OcMGHyuBF8cmu50l5hg/exec";
+const ADMIN_KEY_STORAGE = "CE_ADMIN_KEY_V1";
 
 const state = {
-  students: [],
-  attendance: [],
-  marks: [],
-  fees: []
+  Students: [],
+  Attendance: [],
+  Marks: [],
+  Fees: [],
+  Notes_Access: [],
+  MCQ_Tests: [],
+  MCQ_Results: []
 };
 
-let selectedSubjects = new Set(["Science", "Maths"]);
-let db;
+let adminKey = "";
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
-function currentMonthStr() {
-  return new Date().toISOString().slice(0, 7);
+function generatePin() {
+  return String(Math.floor(1000 + Math.random() * 9000));
 }
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.style.display = "block";
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+function escapeHtml(str) {
+  return String(str === undefined || str === null ? "" : str).replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
 }
 function setSyncStatus(mode, text) {
   const dot = document.getElementById("syncDot");
   const label = document.getElementById("syncText");
+  if (!dot || !label) return;
   dot.className = "dot" + (mode === "ok" ? "" : mode === "err" ? " err" : " warn");
   label.textContent = text;
 }
 
-function openDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open("CommerceEdgeDB", 1);
-    req.onupgradeneeded = (e) => {
-      const idb = e.target.result;
-      ["students", "attendance", "marks", "fees"].forEach((store) => {
-        if (!idb.objectStoreNames.contains(store)) {
-          idb.createObjectStore(store, { keyPath: "id" });
-        }
-      });
-    };
-    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-    req.onerror = (e) => reject(e.target.error);
+function lockAdminSession() {
+  adminKey = "";
+  localStorage.removeItem(ADMIN_KEY_STORAGE);
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authGate").classList.remove("hidden");
+  document.getElementById("adminPassInput").value = "";
+  document.getElementById("authError").style.display = "none";
+}
+
+function showAuthError(msg) {
+  const errBox = document.getElementById("authError");
+  errBox.textContent = msg;
+  errBox.style.display = "block";
+}
+
+async function apiPost(payload) {
+  const res = await fetch(SYNC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
   });
+  const text = await res.text();
+  return JSON.parse(text);
 }
 
-function dbPut(storeName, record) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(storeName, "readwrite");
-    tx.objectStore(storeName).put(record);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
+async function handleAdminLogin(e) {
+  e.preventDefault();
+  const keyInput = document.getElementById("adminPassInput").value.trim();
+  const btn = document.getElementById("adminLoginBtn");
+  document.getElementById("authError").style.display = "none";
 
-function dbDelete(storeName, id) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(storeName, "readwrite");
-    tx.objectStore(storeName).delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
-}
+  if (!keyInput) return;
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
 
-function dbGetAll(storeName) {
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(storeName, "readonly");
-    const req = tx.objectStore(storeName).getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function loadFromIDB() {
-  state.students = (await dbGetAll("students")).map((s) => ({
-    ...s,
-    tuitionType: s.tuitionType || "Coaching Batch",
-    parentName: s.parentName || "",
-    parentPhone: s.parentPhone || s.phone || "",
-    admissionDate: s.admissionDate || ""
-  }));
-  state.attendance = await dbGetAll("attendance");
-  state.marks = await dbGetAll("marks");
-  state.fees = await dbGetAll("fees");
-}
-
-function getStudentAnalytics(studentId) {
-  const attRows = state.attendance.filter((a) => a.studentId === studentId);
-  const totalSessions = attRows.length;
-  const presentSessions = attRows.filter((a) => a.status === "Present").length;
-  const attPct = totalSessions ? Math.round((presentSessions / totalSessions) * 100) : null;
-
-  const stuMarks = state.marks
-    .filter((m) => m.studentId === studentId && Number(m.maxScore) > 0)
-    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")) || String(a.id).localeCompare(String(b.id)));
-
-  const pcts = stuMarks.map((m) => (Number(m.score) / Number(m.maxScore)) * 100);
-  const avgPct = pcts.length ? Math.round(pcts.reduce((sum, v) => sum + v, 0) / pcts.length) : null;
-
-  let trend = "none";
-  let trendDelta = 0;
-  if (pcts.length >= 2) {
-    const latest = pcts[pcts.length - 1];
-    const prev = pcts[pcts.length - 2];
-    trendDelta = Math.round(latest - prev);
-    if (trendDelta > 1) trend = "up";
-    else if (trendDelta < -1) trend = "down";
-    else trend = "flat";
+  try {
+    const json = await apiPost({
+      action: "adminSnapshot",
+      adminKey: keyInput
+    });
+    if (!json || !json.ok) {
+      showAuthError((json && json.error) || "Invalid Admin Key.");
+      return;
+    }
+    adminKey = keyInput;
+    localStorage.setItem(ADMIN_KEY_STORAGE, adminKey);
+    Object.assign(state, json.data || {});
+    document.getElementById("authGate").classList.add("hidden");
+    document.getElementById("appShell").classList.remove("hidden");
+    setSyncStatus("ok", "Sheet Synced");
+    renderAll();
+  } catch (err) {
+    showAuthError("Connection error: " + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unlock Admin Panel";
   }
+}
 
-  const feeRows = state.fees.filter((f) => f.studentId === studentId);
-  return {
-    totalSessions,
-    presentSessions,
-    attPct,
-    avgPct,
-    trend,
-    trendDelta,
-    examCount: stuMarks.length,
-    recentMarks: stuMarks.slice().reverse(),
-    recentFees: feeRows.slice().reverse()
-  };
+async function pullFromCloud() {
+  if (!adminKey) return;
+  setSyncStatus("warn", "Syncing...");
+  try {
+    const json = await apiPost({
+      action: "adminSnapshot",
+      adminKey: adminKey
+    });
+    if (!json || !json.ok) {
+      if (String(json && json.error).toLowerCase().includes("unauthorized")) {
+        lockAdminSession();
+        return;
+      }
+      throw new Error((json && json.error) || "Sync failed");
+    }
+    Object.assign(state, json.data || {});
+    setSyncStatus("ok", "Sheet Synced");
+    renderAll();
+  } catch (err) {
+    setSyncStatus("err", "Sync Error");
+  }
+}
+
+async function upsertSheetRows(sheetName, rows) {
+  setSyncStatus("warn", "Saving...");
+  try {
+    const json = await apiPost({
+      action: "upsertRows",
+      adminKey: adminKey,
+      sheetName: sheetName,
+      rows: rows
+    });
+    if (!json || !json.ok) throw new Error((json && json.error) || "Save failed");
+    await pullFromCloud();
+  } catch (err) {
+    setSyncStatus("err", "Save Error");
+    alert("Could not save to Google Sheet: " + (err.message || err));
+  }
 }
 
 function switchTab(tabName) {
-  ["home", "students", "attend", "marks", "fees", "reports"].forEach((t) => {
+  ["home", "students", "attend", "content", "marks", "fees", "reports"].forEach((t) => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
     document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
   });
   renderAll();
 }
 
-function renderSubjectChips() {
-  const wrap = document.getElementById("subjectChips");
-  wrap.innerHTML = "";
-  ALL_SUBJECTS.forEach((subj) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip" + (selectedSubjects.has(subj) ? " active" : "");
-    btn.textContent = subj;
-    btn.onclick = () => {
-      if (selectedSubjects.has(subj)) selectedSubjects.delete(subj);
-      else selectedSubjects.add(subj);
-      renderSubjectChips();
-    };
-    wrap.appendChild(btn);
-  });
+function switchContentSubtab(sub) {
+  document.getElementById("panel-notes").classList.toggle("hidden", sub !== "notes");
+  document.getElementById("panel-mcqs").classList.toggle("hidden", sub !== "mcqs");
+  document.getElementById("subtab-notes").classList.toggle("active", sub === "notes");
+  document.getElementById("subtab-mcqs").classList.toggle("active", sub === "mcqs");
 }
 
-function applyClassDefaults() {
-  const cls = document.getElementById("stuClass").value;
-  if (!document.getElementById("stuId").value) {
-    selectedSubjects = new Set(SUBJECT_PRESETS[cls] || ["Science", "Maths"]);
-    renderSubjectChips();
-  }
-}
-
-function openAddStudentForm(student = null) {
+/* STUDENTS */
+function openAddStudentForm(stu = null) {
   const card = document.getElementById("studentFormCard");
   card.classList.remove("hidden");
-  document.getElementById("studentFormTitle").textContent = student ? "Edit Student" : "Add New Student";
-  document.getElementById("stuId").value = student ? student.id : "";
-  document.getElementById("stuName").value = student ? student.name : "";
-  document.getElementById("stuPhone").value = student ? (student.phone || "") : "";
-  document.getElementById("stuParentName").value = student ? (student.parentName || "") : "";
-  document.getElementById("stuParentPhone").value = student ? (student.parentPhone || student.phone || "") : "";
-  document.getElementById("stuAdmissionDate").value = student ? (student.admissionDate || todayISO()) : todayISO();
-  document.getElementById("stuType").value = student ? (student.tuitionType || "Coaching Batch") : "Coaching Batch";
-  document.getElementById("stuClass").value = student ? student.className : "Class 10";
-  document.getElementById("stuMonthlyFee").value = student ? student.monthlyFee : "";
-  document.getElementById("stuDue").value = student ? student.dueAmount : 0;
-
-  if (student && Array.isArray(student.subjects)) {
-    selectedSubjects = new Set(student.subjects);
-  } else {
-    const cls = document.getElementById("stuClass").value;
-    selectedSubjects = new Set(SUBJECT_PRESETS[cls] || ["Science", "Maths"]);
-  }
-  renderSubjectChips();
+  document.getElementById("studentFormTitle").textContent = stu ? "Edit Student" : "Add New Student";
+  const nextSeq = String(state.Students.length + 1).padStart(3, "0");
+  document.getElementById("stuId").value = stu ? stu.Student_ID : `CE2026-${nextSeq}`;
+  document.getElementById("stuName").value = stu ? stu.Full_Name : "";
+  document.getElementById("stuClass").value = stu ? stu.Class_Grade : "Class 12";
+  document.getElementById("stuBoard").value = stu ? stu.Board : "CBSE";
+  document.getElementById("stuBatch").value = stu ? stu.Batch : "Commerce Morning";
+  document.getElementById("stuPhone").value = stu ? stu.Phone : "";
+  document.getElementById("stuParentPhone").value = stu ? stu.Parent_Phone : "";
+  document.getElementById("stuPin").value = stu ? stu.PIN : generatePin();
+  document.getElementById("stuAdmissionDate").value = stu ? String(stu.Admission_Date || todayISO()).slice(0, 10) : todayISO();
+  document.getElementById("stuStatus").value = stu ? stu.Status : "Active";
   card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -771,41 +1052,143 @@ function closeStudentForm() {
 
 async function saveStudent(e) {
   e.preventDefault();
-  const existingId = document.getElementById("stuId").value;
-  const student = {
-    id: existingId || ("STU_" + Date.now()),
-    name: document.getElementById("stuName").value.trim(),
-    phone: document.getElementById("stuPhone").value.trim(),
-    parentName: document.getElementById("stuParentName").value.trim(),
-    parentPhone: document.getElementById("stuParentPhone").value.trim(),
-    admissionDate: document.getElementById("stuAdmissionDate").value,
-    tuitionType: document.getElementById("stuType").value,
-    className: document.getElementById("stuClass").value,
-    monthlyFee: Number(document.getElementById("stuMonthlyFee").value || 0),
-    dueAmount: Number(document.getElementById("stuDue").value || 0),
-    subjects: Array.from(selectedSubjects),
-    updatedAt: new Date().toISOString()
+  const row = {
+    Student_ID: document.getElementById("stuId").value.trim(),
+    Full_Name: document.getElementById("stuName").value.trim(),
+    Class_Grade: document.getElementById("stuClass").value,
+    Board: document.getElementById("stuBoard").value,
+    Batch: document.getElementById("stuBatch").value.trim(),
+    Phone: document.getElementById("stuPhone").value.trim(),
+    Parent_Phone: document.getElementById("stuParentPhone").value.trim(),
+    PIN: document.getElementById("stuPin").value.trim(),
+    Admission_Date: document.getElementById("stuAdmissionDate").value,
+    Status: document.getElementById("stuStatus").value
   };
-
-  await dbPut("students", student);
-  await loadFromIDB();
   closeStudentForm();
-  renderAll();
-  showToast("Student saved locally");
-  pushToCloud(true);
+  await upsertSheetRows("Students", [row]);
 }
 
-async function deleteStudent(id) {
-  if (!confirm("Remove this student record?")) return;
-  await dbDelete("students", id);
-  await loadFromIDB();
-  renderAll();
-  showToast("Student removed");
-  pushToCloud(true);
+function parseIdList(raw) {
+  return String(raw || "").split(",").map((s) => s.trim()).filter(Boolean);
 }
 
-function getPreferredWaPhone(stu) {
-  return stu.parentPhone || stu.phone || "";
+async function toggleStudentNoteUnlock(studentId, noteId) {
+  const note = state.Notes_Access.find((n) => String(n.Note_ID) === String(noteId));
+  if (!note) return;
+  const ids = new Set(parseIdList(note.Allowed_Student_IDs).filter((x) => x !== "ALL"));
+  if (ids.has(studentId)) ids.delete(studentId);
+  else ids.add(studentId);
+  const updated = Object.assign({}, note, {
+    Allowed_Student_IDs: Array.from(ids).join(", ")
+  });
+  await upsertSheetRows("Notes_Access", [updated]);
+  openStudentAnalytics(studentId);
+}
+
+async function toggleStudentMcqUnlock(studentId, testId) {
+  const test = state.MCQ_Tests.find((t) => String(t.Test_ID) === String(testId));
+  if (!test) return;
+  const ids = new Set(parseIdList(test.Allowed_Student_IDs).filter((x) => x !== "ALL"));
+  if (ids.has(studentId)) ids.delete(studentId);
+  else ids.add(studentId);
+  const updated = Object.assign({}, test, {
+    Allowed_Student_IDs: Array.from(ids).join(", ")
+  });
+  await upsertSheetRows("MCQ_Tests", [updated]);
+  openStudentAnalytics(studentId);
+}
+
+function openStudentAnalytics(studentId) {
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
+  if (!stu) return;
+
+  document.getElementById("saName").textContent = `${stu.Full_Name} (${stu.Student_ID})`;
+  document.getElementById("saSubMeta").textContent = `${stu.Class_Grade} • ${stu.Board} • ${stu.Batch} • PIN: ${stu.PIN}`;
+
+  const attRows = state.Attendance.filter((a) => String(a.Student_ID) === String(studentId));
+  const present = attRows.filter((a) => a.Status === "Present").length;
+  const attPct = attRows.length ? Math.round((present / attRows.length) * 100) + "%" : "—";
+
+  const stuMarks = state.Marks.filter((m) => String(m.Student_ID) === String(studentId));
+  const avgPct = stuMarks.length
+    ? Math.round(stuMarks.reduce((s, m) => s + (Number(m.Marks_Obtained) / Number(m.Max_Marks || 1)) * 100, 0) / stuMarks.length) + "%"
+    : "—";
+
+  const stuFees = state.Fees.filter((f) => String(f.Student_ID) === String(studentId));
+  const totalBal = stuFees.reduce((s, f) => s + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
+
+  const notesHtml = state.Notes_Access.length
+    ? state.Notes_Access.map((n) => {
+        const list = parseIdList(n.Allowed_Student_IDs);
+        const batches = parseIdList(n.Allowed_Batches);
+        const unlocked = list.includes("ALL") || list.includes(studentId) || batches.includes("ALL") || batches.includes(stu.Batch);
+        return `
+          <div class="access-row">
+            <div class="access-info">
+              <div class="access-title">${escapeHtml(n.Title)}</div>
+              <div class="access-sub">${escapeHtml(n.Class_Grade)} • ${escapeHtml(n.Subject)}</div>
+            </div>
+            <button type="button" class="toggle-pill ${unlocked ? "unlocked" : "locked"}" onclick="toggleStudentNoteUnlock('${stu.Student_ID}', '${n.Note_ID}')">
+              ${unlocked ? "Unlocked" : "Locked"}
+            </button>
+          </div>
+        `;
+      }).join("")
+    : `<div class="item-meta">No lesson notes created yet.</div>`;
+
+  const mcqsHtml = state.MCQ_Tests.length
+    ? state.MCQ_Tests.map((t) => {
+        const list = parseIdList(t.Allowed_Student_IDs);
+        const batches = parseIdList(t.Allowed_Batches);
+        const unlocked = list.includes("ALL") || list.includes(studentId) || batches.includes("ALL") || batches.includes(stu.Batch);
+        return `
+          <div class="access-row">
+            <div class="access-info">
+              <div class="access-title">${escapeHtml(t.Title)}</div>
+              <div class="access-sub">${escapeHtml(t.Class_Grade)} • ${escapeHtml(t.Subject)}</div>
+            </div>
+            <button type="button" class="toggle-pill ${unlocked ? "unlocked" : "locked"}" onclick="toggleStudentMcqUnlock('${stu.Student_ID}', '${t.Test_ID}')">
+              ${unlocked ? "Unlocked" : "Locked"}
+            </button>
+          </div>
+        `;
+      }).join("")
+    : `<div class="item-meta">No MCQ tests created yet.</div>`;
+
+  document.getElementById("saBody").innerHTML = `
+    <div class="analytics-stat-grid">
+      <div class="mini-stat">
+        <div class="mini-stat-label">Attendance</div>
+        <div class="mini-stat-val">${attPct}</div>
+        <div class="item-meta">${present}/${attRows.length} days</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Exam Avg</div>
+        <div class="mini-stat-val">${avgPct}</div>
+        <div class="item-meta">${stuMarks.length} exams</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Fee Balance</div>
+        <div class="mini-stat-val">₹${totalBal}</div>
+        <div class="item-meta">${stuFees.length} entries</div>
+      </div>
+    </div>
+    <div class="sub-block-title">Lesson Notes Access (Tap to Toggle)</div>
+    ${notesHtml}
+    <div class="sub-block-title">MCQ Test Access (Tap to Toggle)</div>
+    ${mcqsHtml}
+  `;
+
+  document.getElementById("saActions").innerHTML = `
+    <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${stu.Student_ID}')">Send Student Login</button>
+    <button class="btn btn-soft btn-sm" type="button" onclick='closeStudentAnalytics(); openAddStudentForm(${JSON.stringify(stu).replace(/'/g, "&apos;")})'>Edit Profile</button>
+  `;
+
+  document.getElementById("studentAnalyticsModal").classList.add("open");
+}
+
+function closeStudentAnalytics() {
+  document.getElementById("studentAnalyticsModal").classList.remove("open");
 }
 
 function buildWhatsAppUrl(phone, text) {
@@ -830,153 +1213,39 @@ function closeWaModal() {
 }
 
 function copyWaText() {
-  const txt = document.getElementById("waMessageText").value;
-  navigator.clipboard?.writeText(txt).then(() => showToast("Message copied"));
+  navigator.clipboard?.writeText(document.getElementById("waMessageText").value);
 }
 
-function sendFeeReminder(studentId) {
-  const stu = state.students.find((s) => s.id === studentId);
+function shareStudentLogin(studentId) {
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
   if (!stu) return;
-  const greetingName = stu.parentName || `${stu.name}'s Guardian`;
-  const typeLabel = stu.tuitionType === "Personal Tuition" ? " • Personal Tuition" : "";
-  const subjectsStr = (stu.subjects || []).join(", ");
+  const portalUrl = new URL("student.html", window.location.href).href;
   const msg = [
-    `Namaskar ${greetingName},`,
-    `Friendly monthly fee reminder from *COMMERCE EDGE*.`,
-    `Student: *${stu.name}* (${stu.className}${typeLabel})`,
-    subjectsStr ? `Subjects: ${subjectsStr}` : "",
-    `Pending Fee Due: *₹${stu.dueAmount}*`,
-    `Kindly clear the balance at your convenience. Thank you!`
-  ].filter(Boolean).join("\n");
-  openWhatsAppModal(`Fee Reminder • ${stu.name}`, getPreferredWaPhone(stu), msg);
-}
-
-function sendFeeReceipt(feeId) {
-  const fee = state.fees.find((f) => f.id === feeId);
-  if (!fee) return;
-  const stu = state.students.find((s) => s.id === fee.studentId) || {};
-  const tuitionType = fee.tuitionType || stu.tuitionType || "Coaching Batch";
-  const typeLabel = tuitionType === "Personal Tuition" ? " • Personal Tuition" : "";
-  const subjectsArr = Array.isArray(fee.subjects) && fee.subjects.length ? fee.subjects : (stu.subjects || []);
-  const subjectsStr = subjectsArr.join(", ");
-
-  const msg = [
-    `*COMMERCE EDGE — FEE RECEIPT*`,
-    `Receipt No: *${fee.receiptNo}*`,
-    `Date: ${fee.date}`,
-    `Student: *${fee.studentName}* (${fee.className || stu.className || ""}${typeLabel})`,
-    subjectsStr ? `Subjects: ${subjectsStr}` : "",
-    `Amount Paid: *₹${fee.amount}* (${fee.mode || "UPI"})`,
-    fee.note ? `Particulars: ${fee.note}` : "",
-    `Thank you for your payment!`
-  ].filter(Boolean).join("\n");
-
-  openWhatsAppModal(`Receipt ${fee.receiptNo}`, getPreferredWaPhone(stu), msg);
-}
-
-function shareStudentProgress(studentId) {
-  const stu = state.students.find((s) => s.id === studentId);
-  if (!stu) return;
-  const an = getStudentAnalytics(studentId);
-  const greetingName = stu.parentName || `${stu.name}'s Guardian`;
-  const attLine = an.attPct !== null ? `Attendance: *${an.attPct}%* (${an.presentSessions}/${an.totalSessions})` : "Attendance: Not recorded yet";
-  const avgLine = an.avgPct !== null ? `Exam Average: *${an.avgPct}%* (${an.examCount} tests)` : "Exam Scores: Not recorded yet";
-  const msg = [
-    `Namaskar ${greetingName},`,
-    `*COMMERCE EDGE — PROGRESS UPDATE*`,
-    `Student: *${stu.name}* (${stu.className})`,
-    (stu.subjects || []).length ? `Subjects: ${(stu.subjects || []).join(", ")}` : "",
-    attLine,
-    avgLine
-  ].filter(Boolean).join("\n");
+    `*COMMERCE EDGE — STUDENT PORTAL*`,
+    `Student: *${stu.Full_Name}* (${stu.Class_Grade})`,
+    `Student ID: *${stu.Student_ID}*`,
+    `Login PIN: *${stu.PIN}*`,
+    `Portal Link: ${portalUrl}`
+  ].join("\n");
   closeStudentAnalytics();
-  openWhatsAppModal(`Progress • ${stu.name}`, getPreferredWaPhone(stu), msg);
-}
-
-function openStudentAnalytics(studentId) {
-  const stu = state.students.find((s) => s.id === studentId);
-  if (!stu) return;
-  const an = getStudentAnalytics(studentId);
-
-  document.getElementById("saName").textContent = stu.name;
-  document.getElementById("saSubMeta").textContent = `${stu.className} • ${stu.tuitionType}${stu.admissionDate ? " • Admitted: " + stu.admissionDate : ""}`;
-
-  const attText = an.attPct !== null ? `${an.attPct}%` : "—";
-  const avgText = an.avgPct !== null ? `${an.avgPct}%` : "—";
-  const trendText = an.trend === "up"
-    ? `↑ +${an.trendDelta}%`
-    : an.trend === "down"
-      ? `↓ ${an.trendDelta}%`
-      : an.trend === "flat"
-        ? `→ 0%`
-        : "—";
-
-  const marksHtml = an.recentMarks.length
-    ? an.recentMarks.map((m) => `<div class="mini-log"><span><strong>${escapeHtml(m.subject)}</strong> • ${escapeHtml(m.exam)} (${m.date})</span><strong>${m.score}/${m.maxScore}</strong></div>`).join("")
-    : `<div class="item-meta">No exam scores recorded yet.</div>`;
-
-  const feesHtml = an.recentFees.length
-    ? an.recentFees.map((f) => `<div class="mini-log"><span>${f.date} • ${escapeHtml(f.receiptNo || "RECEIPT")} (${escapeHtml(f.mode)})</span><strong>₹${f.amount}</strong></div>`).join("")
-    : `<div class="item-meta">No fee payments recorded yet.</div>`;
-
-  document.getElementById("saBody").innerHTML = `
-    <div class="analytics-stat-grid">
-      <div class="mini-stat">
-        <div class="mini-stat-label">Attendance</div>
-        <div class="mini-stat-val">${attText}</div>
-        <div class="item-meta">${an.presentSessions}/${an.totalSessions} days</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-stat-label">Exam Avg</div>
-        <div class="mini-stat-val">${avgText}</div>
-        <div class="item-meta">${an.examCount} tests</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-stat-label">Last Trend</div>
-        <div class="mini-stat-val">${trendText}</div>
-        <div class="item-meta">vs previous</div>
-      </div>
-    </div>
-    <div class="item-meta">
-      <strong>Parent:</strong> ${escapeHtml(stu.parentName || "-")} (${escapeHtml(stu.parentPhone || "-")})
-      ${stu.phone ? ` • <strong>Student Ph:</strong> ${escapeHtml(stu.phone)}` : ""}
-    </div>
-    <div class="item-meta" style="margin-top:4px;">
-      <strong>Subjects:</strong> ${escapeHtml((stu.subjects || []).join(", ") || "None")} • <strong>Monthly Fee:</strong> ₹${stu.monthlyFee || 0} • <strong>Due:</strong> ₹${stu.dueAmount || 0}
-    </div>
-    <div class="sub-block-title">Recent Exam Scores</div>
-    ${marksHtml}
-    <div class="sub-block-title">Recent Fee Receipts</div>
-    ${feesHtml}
-  `;
-
-  document.getElementById("saActions").innerHTML = `
-    <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentProgress('${stu.id}')">Share Progress on WA</button>
-    <button class="btn btn-soft btn-sm" type="button" onclick='closeStudentAnalytics(); openAddStudentForm(${JSON.stringify(stu).replace(/'/g, "&apos;")})'>Edit Profile</button>
-  `;
-
-  document.getElementById("studentAnalyticsModal").classList.add("open");
-}
-
-function closeStudentAnalytics() {
-  document.getElementById("studentAnalyticsModal").classList.remove("open");
+  openWhatsAppModal(`Login Details • ${stu.Full_Name}`, stu.Phone || stu.Parent_Phone, msg);
 }
 
 function renderStudents() {
   const q = (document.getElementById("studentSearch")?.value || "").toLowerCase().trim();
-  const typeFilter = document.getElementById("studentTypeFilter")?.value || "ALL";
+  const batchFilter = document.getElementById("studentBatchFilter")?.value || "ALL";
   const clsFilter = document.getElementById("studentClassFilter")?.value || "ALL";
   const box = document.getElementById("studentsList");
 
-  const filtered = state.students.filter((s) => {
-    const matchType = typeFilter === "ALL" || (s.tuitionType || "Coaching Batch") === typeFilter;
-    const matchCls = clsFilter === "ALL" || s.className === clsFilter;
+  const filtered = state.Students.filter((s) => {
+    const matchBatch = batchFilter === "ALL" || String(s.Batch) === batchFilter;
+    const matchCls = clsFilter === "ALL" || String(s.Class_Grade) === clsFilter;
     const matchQ = !q
-      || s.name.toLowerCase().includes(q)
-      || String(s.parentName || "").toLowerCase().includes(q)
-      || String(s.parentPhone || "").includes(q)
-      || String(s.phone || "").includes(q);
-    return matchType && matchCls && matchQ;
+      || String(s.Student_ID || "").toLowerCase().includes(q)
+      || String(s.Full_Name || "").toLowerCase().includes(q)
+      || String(s.Phone || "").includes(q)
+      || String(s.Parent_Phone || "").includes(q);
+    return matchBatch && matchCls && matchQ;
   });
 
   if (!filtered.length) {
@@ -984,260 +1253,380 @@ function renderStudents() {
     return;
   }
 
-  box.innerHTML = filtered.map((s) => {
-    const an = getStudentAnalytics(s.id);
-    const isPersonal = s.tuitionType === "Personal Tuition";
-    const typePill = isPersonal
-      ? `<span class="pill-personal">Personal Tuition</span>`
-      : `<span class="pill-tag">Batch</span>`;
-    const dueBadge = s.dueAmount > 0
-      ? `<span class="badge badge-warn">Due: ₹${s.dueAmount}</span>`
-      : `<span class="badge badge-ok">Fees Clear</span>`;
-
-    const attBadgeClass = an.attPct === null ? "badge-neutral" : an.attPct < 75 ? "badge-err" : "badge-ok";
-    const attBadgeText = an.attPct !== null ? `Att: ${an.attPct}%` : "Att: —";
-
-    const trendSymbol = an.trend === "up" ? " ↑" : an.trend === "down" ? " ↓" : "";
-    const avgBadgeClass = an.avgPct === null ? "badge-neutral" : an.trend === "down" ? "badge-warn" : "badge-ok";
-    const avgBadgeText = an.avgPct !== null ? `Avg: ${an.avgPct}%${trendSymbol}` : "Marks: —";
-
-    return `
-      <div class="list-item">
-        <div class="item-top">
-          <div>
-            <div class="item-name">
-              <span class="name-link" onclick="openStudentAnalytics('${s.id}')">${escapeHtml(s.name)}</span>
-              <span class="pill-tag">${escapeHtml(s.className)}</span>
-              ${typePill}
-            </div>
-            <div class="item-meta" style="margin-top:3px;">
-              Parent: <strong>${escapeHtml(s.parentName || "-")}</strong> (${escapeHtml(s.parentPhone || "-")})
-              ${s.phone ? ` • Stu: ${escapeHtml(s.phone)}` : ""}
-            </div>
-            <div class="item-meta" style="margin-top:2px;">
-              ${s.admissionDate ? `Admitted: ${escapeHtml(s.admissionDate)} • ` : ""}Monthly: ₹${s.monthlyFee || 0} • Subjects: ${escapeHtml((s.subjects || []).join(", ") || "None")}
-            </div>
-          </div>
-          ${dueBadge}
-        </div>
-        <div class="stats-row">
-          <span class="badge ${attBadgeClass}">${attBadgeText}</span>
-          <span class="badge ${avgBadgeClass}">${avgBadgeText}</span>
-        </div>
-        <div class="actions-row">
-          <button class="btn btn-soft btn-sm" type="button" onclick="openStudentAnalytics('${s.id}')">Analytics</button>
-          <button class="btn btn-soft btn-sm" type="button" onclick='openAddStudentForm(${JSON.stringify(s).replace(/'/g, "&apos;")})'>Edit</button>
-          ${s.dueAmount > 0 ? `<button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReminder('${s.id}')">WA Reminder</button>` : ""}
-          <button class="btn btn-soft btn-sm" type="button" onclick="deleteStudent('${s.id}')">Delete</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-async function markAttendance(studentId, status) {
-  const dateStr = document.getElementById("attDate").value || todayISO();
-  const stu = state.students.find((s) => s.id === studentId);
-  if (!stu) return;
-  const recId = `ATT_${dateStr}_${studentId}`;
-  await dbPut("attendance", {
-    id: recId,
-    date: dateStr,
-    studentId,
-    studentName: stu.name,
-    tuitionType: stu.tuitionType || "Coaching Batch",
-    className: stu.className,
-    status
-  });
-  await loadFromIDB();
-  renderAll();
-  showToast(`${stu.name}: ${status}`);
-  pushToCloud(true);
-}
-
-function renderAttendance() {
-  const dateStr = document.getElementById("attDate").value || todayISO();
-  const typeFilter = document.getElementById("attTypeFilter")?.value || "ALL";
-  const clsFilter = document.getElementById("attClassFilter")?.value || "ALL";
-  const box = document.getElementById("attendanceList");
-
-  const list = state.students.filter((s) => {
-    const matchType = typeFilter === "ALL" || (s.tuitionType || "Coaching Batch") === typeFilter;
-    const matchCls = clsFilter === "ALL" || s.className === clsFilter;
-    return matchType && matchCls;
-  });
-
-  if (!list.length) {
-    box.innerHTML = `<div class="card"><div class="item-meta">No students match the selected filter.</div></div>`;
-    return;
-  }
-
-  box.innerHTML = list.map((s) => {
-    const rec = state.attendance.find((a) => a.date === dateStr && a.studentId === s.id);
-    const status = rec ? rec.status : "Unmarked";
-    const badgeClass = status === "Present" ? "badge-ok" : status === "Absent" ? "badge-err" : "badge-warn";
-    const typePill = s.tuitionType === "Personal Tuition"
-      ? `<span class="pill-personal">Personal</span>`
-      : `<span class="pill-tag">Batch</span>`;
-    return `
-      <div class="list-item">
-        <div class="item-top">
-          <div>
-            <div class="item-name">${escapeHtml(s.name)} <span class="pill-tag">${escapeHtml(s.className)}</span> ${typePill}</div>
-            <div class="item-meta">${escapeHtml((s.subjects || []).join(", "))}</div>
-          </div>
-          <span class="badge ${badgeClass}">${status}</span>
-        </div>
-        <div class="actions-row">
-          <button class="btn btn-primary btn-sm" type="button" onclick="markAttendance('${s.id}', 'Present')">Present</button>
-          <button class="btn btn-soft btn-sm" type="button" onclick="markAttendance('${s.id}', 'Absent')">Absent</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function populateStudentSelects() {
-  const options = state.students.map((s) => {
-    const tag = s.tuitionType === "Personal Tuition" ? "Personal" : "Batch";
-    return `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.className)} • ${tag})</option>`;
-  }).join("");
-  const markSel = document.getElementById("markStudent");
-  const feeSel = document.getElementById("feeStudent");
-  if (markSel) markSel.innerHTML = options || `<option value="">No students available</option>`;
-  if (feeSel) {
-    feeSel.innerHTML = options || `<option value="">No students available</option>`;
-    prefillFeeAmount();
-  }
-}
-
-async function saveMark(e) {
-  e.preventDefault();
-  const studentId = document.getElementById("markStudent").value;
-  const stu = state.students.find((s) => s.id === studentId);
-  if (!stu) return showToast("Select a student first");
-
-  const item = {
-    id: "MRK_" + Date.now(),
-    date: todayISO(),
-    studentId,
-    studentName: stu.name,
-    tuitionType: stu.tuitionType || "Coaching Batch",
-    className: stu.className,
-    subject: document.getElementById("markSubject").value,
-    exam: document.getElementById("markExam").value.trim(),
-    score: Number(document.getElementById("markScore").value),
-    maxScore: Number(document.getElementById("markMax").value)
-  };
-  await dbPut("marks", item);
-  await loadFromIDB();
-  document.getElementById("marksForm").reset();
-  document.getElementById("markMax").value = 50;
-  renderMarks();
-  showToast("Marks saved");
-  pushToCloud(true);
-}
-
-function renderMarks() {
-  const box = document.getElementById("marksList");
-  if (!state.marks.length) {
-    box.innerHTML = `<div class="card"><div class="item-meta">No exam marks recorded yet.</div></div>`;
-    return;
-  }
-  box.innerHTML = state.marks.slice().reverse().map((m) => `
+  box.innerHTML = filtered.map((s) => `
     <div class="list-item">
       <div class="item-top">
         <div>
-          <div class="item-name">${escapeHtml(m.studentName)} <span class="pill-tag">${escapeHtml(m.className)}</span></div>
-          <div class="item-meta">${escapeHtml(m.subject)} • ${escapeHtml(m.exam)} • ${m.date}</div>
+          <div class="item-name">
+            <span class="name-link" onclick="openStudentAnalytics('${s.Student_ID}')">${escapeHtml(s.Full_Name)}</span>
+            <span class="pill-tag">${escapeHtml(s.Student_ID)}</span>
+            <span class="pill-tag">${escapeHtml(s.Class_Grade)}</span>
+          </div>
+          <div class="item-meta" style="margin-top:3px;">
+            Batch: <strong>${escapeHtml(s.Batch)}</strong> • Board: ${escapeHtml(s.Board)} • PIN: <strong>${escapeHtml(s.PIN)}</strong>
+          </div>
+          <div class="item-meta">
+            Student: ${escapeHtml(s.Phone)} • Parent WA: ${escapeHtml(s.Parent_Phone)}
+          </div>
         </div>
-        <span class="badge badge-ok">${m.score} / ${m.maxScore}</span>
+        <span class="badge ${String(s.Status).toLowerCase() === "active" ? "badge-ok" : "badge-warn"}">${escapeHtml(s.Status)}</span>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-primary btn-sm" type="button" onclick="openStudentAnalytics('${s.Student_ID}')">Notes & Access</button>
+        <button class="btn btn-soft btn-sm" type="button" onclick='openAddStudentForm(${JSON.stringify(s).replace(/'/g, "&apos;")})'>Edit</button>
+        <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${s.Student_ID}')">Share Login</button>
       </div>
     </div>
   `).join("");
 }
 
-function prefillFeeAmount() {
-  const stuId = document.getElementById("feeStudent")?.value;
-  const stu = state.students.find((s) => s.id === stuId);
-  const amtInput = document.getElementById("feeAmount");
-  if (stu && amtInput) {
-    amtInput.value = stu.dueAmount > 0 ? stu.dueAmount : (stu.monthlyFee || "");
+/* SMOOTH ATTENDANCE TOGGLE */
+async function markAttendance(studentId, status) {
+  const dateStr = document.getElementById("attDate").value || todayISO();
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
+  if (!stu) return;
+
+  const sw = document.getElementById("att-switch-" + studentId);
+  const badge = document.getElementById("att-badge-" + studentId);
+  if (sw) sw.setAttribute("data-state", status);
+  if (badge) {
+    badge.className = "badge " + (status === "Present" ? "badge-ok" : "badge-err");
+    badge.textContent = status;
+  }
+
+  const recId = `ATT-${dateStr}-${studentId}`;
+  await upsertSheetRows("Attendance", [{
+    Record_ID: recId,
+    Date: dateStr,
+    Student_ID: stu.Student_ID,
+    Full_Name: stu.Full_Name,
+    Batch: stu.Batch,
+    Status: status,
+    Remarks: ""
+  }]);
+}
+
+function renderAttendance() {
+  const dateStr = document.getElementById("attDate").value || todayISO();
+  const clsFilter = document.getElementById("attClassFilter")?.value || "ALL";
+  const box = document.getElementById("attendanceList");
+
+  const list = state.Students.filter((s) => {
+    const active = String(s.Status || "Active").toLowerCase() === "active";
+    const matchCls = clsFilter === "ALL" || String(s.Class_Grade) === clsFilter;
+    return active && matchCls;
+  });
+
+  if (!list.length) {
+    box.innerHTML = `<div class="card"><div class="item-meta">No active students for this filter.</div></div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((s) => {
+    const rec = state.Attendance.find((a) => String(a.Date).slice(0, 10) === dateStr && String(a.Student_ID) === String(s.Student_ID));
+    const status = rec ? rec.Status : "Unmarked";
+    const badgeClass = status === "Present" ? "badge-ok" : status === "Absent" ? "badge-err" : "badge-warn";
+    return `
+      <div class="list-item">
+        <div class="item-top">
+          <div>
+            <div class="item-name">${escapeHtml(s.Full_Name)} <span class="pill-tag">${escapeHtml(s.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(s.Batch)}</span></div>
+            <div class="item-meta">ID: ${escapeHtml(s.Student_ID)}</div>
+          </div>
+          <span id="att-badge-${s.Student_ID}" class="badge ${badgeClass}">${escapeHtml(status)}</span>
+        </div>
+        <div>
+          <div id="att-switch-${s.Student_ID}" class="att-switch" data-state="${escapeHtml(status)}">
+            <div class="att-thumb"></div>
+            <button class="att-opt" data-val="Present" type="button" onclick="markAttendance('${s.Student_ID}', 'Present')">Present</button>
+            <button class="att-opt" data-val="Absent" type="button" onclick="markAttendance('${s.Student_ID}', 'Absent')">Absent</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* LESSON NOTES */
+async function saveNote(e) {
+  e.preventDefault();
+  const nextSeq = String(state.Notes_Access.length + 1).padStart(3, "0");
+  const row = {
+    Note_ID: `NOTE-${nextSeq}-${Date.now().toString().slice(-4)}`,
+    Title: document.getElementById("noteTitle").value.trim(),
+    Subject: document.getElementById("noteSubject").value,
+    Class_Grade: document.getElementById("noteClass").value,
+    Drive_Or_Content_Link: document.getElementById("noteLink").value.trim(),
+    Allowed_Batches: document.getElementById("noteBatches").value.trim(),
+    Allowed_Student_IDs: document.getElementById("noteStudentIds").value.trim(),
+    Published_Date: todayISO(),
+    Status: "Published"
+  };
+  document.getElementById("noteForm").reset();
+  await upsertSheetRows("Notes_Access", [row]);
+}
+
+function renderNotes() {
+  const box = document.getElementById("notesList");
+  if (!box) return;
+  if (!state.Notes_Access.length) {
+    box.innerHTML = `<div class="card"><div class="item-meta">No lesson notes added yet.</div></div>`;
+    return;
+  }
+  box.innerHTML = state.Notes_Access.slice().reverse().map((n) => `
+    <div class="list-item">
+      <div class="item-top">
+        <div>
+          <div class="item-name">${escapeHtml(n.Title)} <span class="pill-tag">${escapeHtml(n.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(n.Subject)}</span></div>
+          <div class="item-meta" style="margin-top:4px;">Batches: ${escapeHtml(n.Allowed_Batches || "None")} • Students: ${escapeHtml(n.Allowed_Student_IDs || "None")}</div>
+        </div>
+        <span class="badge badge-ok">${escapeHtml(n.Status)}</span>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-soft btn-sm" type="button" onclick="switchTab('students')">Assign to Students</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* MCQ TESTS */
+let mcqDraftCount = 0;
+
+function addMcqQuestionBlock() {
+  mcqDraftCount += 1;
+  const idx = mcqDraftCount;
+  const container = document.getElementById("mcqQuestionsBuilder");
+  const block = document.createElement("div");
+  block.className = "list-item mcq-q-block";
+  block.innerHTML = `
+    <div class="item-top">
+      <div class="card-title" style="margin:0; font-size:13px;">Question ${idx}</div>
+      <button class="btn btn-danger btn-sm" type="button" onclick="this.closest('.mcq-q-block').remove()">Remove</button>
+    </div>
+    <div>
+      <label>Question Text *</label>
+      <input class="mq-text" required placeholder="Enter question..." />
+    </div>
+    <div class="form-grid cols-2">
+      <div><label>Option 1 (Index 0) *</label><input class="mq-0" required placeholder="Option 1" /></div>
+      <div><label>Option 2 (Index 1) *</label><input class="mq-1" required placeholder="Option 2" /></div>
+      <div><label>Option 3 (Index 2) *</label><input class="mq-2" required placeholder="Option 3" /></div>
+      <div><label>Option 4 (Index 3) *</label><input class="mq-3" required placeholder="Option 4" /></div>
+    </div>
+    <div>
+      <label>Correct Option *</label>
+      <select class="mq-ans">
+        <option value="0">Option 1</option>
+        <option value="1">Option 2</option>
+        <option value="2">Option 3</option>
+        <option value="3">Option 4</option>
+      </select>
+    </div>
+  `;
+  container.appendChild(block);
+}
+
+async function saveMcqTest(e) {
+  e.preventDefault();
+  const blocks = Array.from(document.querySelectorAll(".mcq-q-block"));
+  if (!blocks.length) return;
+
+  const questions = blocks.map((b) => ({
+    q: b.querySelector(".mq-text").value.trim(),
+    options: [
+      b.querySelector(".mq-0").value.trim(),
+      b.querySelector(".mq-1").value.trim(),
+      b.querySelector(".mq-2").value.trim(),
+      b.querySelector(".mq-3").value.trim()
+    ],
+    answer: Number(b.querySelector(".mq-ans").value)
+  }));
+
+  const nextSeq = String(state.MCQ_Tests.length + 1).padStart(3, "0");
+  const row = {
+    Test_ID: `TEST-${nextSeq}-${Date.now().toString().slice(-4)}`,
+    Title: document.getElementById("mcqTitle").value.trim(),
+    Subject: document.getElementById("mcqSubject").value,
+    Class_Grade: document.getElementById("mcqClass").value,
+    Duration_Mins: Number(document.getElementById("mcqDuration").value || 15),
+    Allowed_Batches: document.getElementById("mcqBatches").value.trim(),
+    Allowed_Student_IDs: document.getElementById("mcqStudentIds").value.trim(),
+    Questions_JSON: JSON.stringify(questions),
+    Status: "Active"
+  };
+
+  document.getElementById("mcqForm").reset();
+  document.getElementById("mcqQuestionsBuilder").innerHTML = "";
+  mcqDraftCount = 0;
+  addMcqQuestionBlock();
+  await upsertSheetRows("MCQ_Tests", [row]);
+}
+
+function renderMcqs() {
+  const listBox = document.getElementById("mcqTestsList");
+  if (listBox) {
+    if (!state.MCQ_Tests.length) {
+      listBox.innerHTML = `<div class="item-meta">No MCQ tests created yet.</div>`;
+    } else {
+      listBox.innerHTML = state.MCQ_Tests.slice().reverse().map((t) => {
+        let qCount = 0;
+        try { qCount = JSON.parse(t.Questions_JSON || "[]").length; } catch (_) {}
+        return `
+          <div class="list-item">
+            <div class="item-top">
+              <div>
+                <div class="item-name">${escapeHtml(t.Title)} <span class="pill-tag">${escapeHtml(t.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(t.Subject)}</span></div>
+                <div class="item-meta">${qCount} Qs • ${t.Duration_Mins} mins • Students: ${escapeHtml(t.Allowed_Student_IDs || "None")}</div>
+              </div>
+              <span class="badge badge-ok">${escapeHtml(t.Status)}</span>
+            </div>
+            <div class="actions-row">
+              <button class="btn btn-soft btn-sm" type="button" onclick="switchTab('students')">Assign to Students</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  const resBox = document.getElementById("mcqResultsList");
+  if (resBox) {
+    if (!state.MCQ_Results.length) {
+      resBox.innerHTML = `<div class="item-meta">No student MCQ submissions yet.</div>`;
+    } else {
+      resBox.innerHTML = state.MCQ_Results.slice().reverse().map((r) => `
+        <div class="list-item">
+          <div class="item-top">
+            <div>
+              <div class="item-name">${escapeHtml(r.Full_Name)} <span class="pill-tag">${escapeHtml(r.Test_ID)}</span></div>
+              <div class="item-meta">Student ID: ${escapeHtml(r.Student_ID)} • Submitted: ${escapeHtml(String(r.Timestamp || "").slice(0, 16))}</div>
+            </div>
+            <span class="badge badge-ok">${r.Score} / ${r.Total_Marks}</span>
+          </div>
+        </div>
+      `).join("");
+    }
   }
 }
 
-function generateReceiptNo() {
-  const ym = new Date().toISOString().slice(0, 7).replace("-", "");
-  const seq = String(state.fees.length + 1).padStart(4, "0");
-  return `CE-${ym}-${seq}`;
+/* MARKS */
+function populateStudentSelects() {
+  const options = state.Students.map((s) => `<option value="${s.Student_ID}">${escapeHtml(s.Full_Name)} (${escapeHtml(s.Student_ID)} • ${escapeHtml(s.Class_Grade)})</option>`).join("");
+  const markSel = document.getElementById("markStudent");
+  const feeSel = document.getElementById("feeStudent");
+  if (markSel) markSel.innerHTML = options || `<option value="">No students available</option>`;
+  if (feeSel) feeSel.innerHTML = options || `<option value="">No students available</option>`;
 }
 
+async function saveMark(e) {
+  e.preventDefault();
+  const stuId = document.getElementById("markStudent").value;
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(stuId));
+  if (!stu) return;
+
+  const obtained = Number(document.getElementById("markScore").value);
+  const max = Number(document.getElementById("markMax").value);
+  const pct = max > 0 ? Math.round((obtained / max) * 1000) / 10 : 0;
+
+  const row = {
+    Record_ID: `MRK-${Date.now().toString().slice(-6)}`,
+    Exam_Date: todayISO(),
+    Exam_Name: document.getElementById("markExam").value.trim(),
+    Subject: document.getElementById("markSubject").value,
+    Student_ID: stu.Student_ID,
+    Full_Name: stu.Full_Name,
+    Marks_Obtained: obtained,
+    Max_Marks: max,
+    Percentage: pct,
+    Remarks: document.getElementById("markRemarks").value.trim()
+  };
+  document.getElementById("marksForm").reset();
+  document.getElementById("markMax").value = 50;
+  await upsertSheetRows("Marks", [row]);
+}
+
+function renderMarks() {
+  const box = document.getElementById("marksList");
+  if (!state.Marks.length) {
+    box.innerHTML = `<div class="card"><div class="item-meta">No exam marks recorded yet.</div></div>`;
+    return;
+  }
+  box.innerHTML = state.Marks.slice().reverse().map((m) => `
+    <div class="list-item">
+      <div class="item-top">
+        <div>
+          <div class="item-name">${escapeHtml(m.Full_Name)} <span class="pill-tag">${escapeHtml(m.Subject)}</span></div>
+          <div class="item-meta">${escapeHtml(m.Exam_Name)} • ${escapeHtml(String(m.Exam_Date || "").slice(0, 10))} ${m.Remarks ? "• " + escapeHtml(m.Remarks) : ""}</div>
+        </div>
+        <span class="badge badge-ok">${m.Marks_Obtained} / ${m.Max_Marks}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* FEES */
 async function saveFeePayment(e) {
   e.preventDefault();
   const stuId = document.getElementById("feeStudent").value;
-  const stu = state.students.find((s) => s.id === stuId);
-  if (!stu) return showToast("Select a student first");
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(stuId));
+  if (!stu) return;
 
-  const amount = Number(document.getElementById("feeAmount").value || 0);
-  if (amount <= 0) return showToast("Enter a valid amount");
+  const due = Number(document.getElementById("feeDue").value || 0);
+  const paid = Number(document.getElementById("feePaid").value || 0);
+  const bal = Math.max(0, due - paid);
 
-  const newDue = Math.max(0, Number(stu.dueAmount || 0) - amount);
-  const receiptNo = generateReceiptNo();
-  const feeRec = {
-    id: "FEE_" + Date.now(),
-    receiptNo,
-    date: todayISO(),
-    month: currentMonthStr(),
-    studentId: stu.id,
-    studentName: stu.name,
-    tuitionType: stu.tuitionType || "Coaching Batch",
-    className: stu.className,
-    subjects: Array.isArray(stu.subjects) ? [...stu.subjects] : [],
-    amount,
-    mode: document.getElementById("feeMode").value,
-    note: document.getElementById("feeNote").value.trim(),
-    balanceAfter: newDue
+  const row = {
+    Receipt_ID: `FEE-${Date.now().toString().slice(-6)}`,
+    Student_ID: stu.Student_ID,
+    Full_Name: stu.Full_Name,
+    Month_Period: document.getElementById("feeMonth").value.trim(),
+    Amount_Due: due,
+    Amount_Paid: paid,
+    Balance: bal,
+    Payment_Date: document.getElementById("feeDate").value || todayISO(),
+    Payment_Mode: document.getElementById("feeMode").value,
+    Status: bal === 0 ? "Paid" : "Partial"
   };
-
-  stu.dueAmount = newDue;
-  stu.updatedAt = new Date().toISOString();
-
-  await dbPut("fees", feeRec);
-  await dbPut("students", stu);
-  await loadFromIDB();
   document.getElementById("feeForm").reset();
-  renderAll();
-  showToast(`Receipt ${receiptNo} created`);
-  pushToCloud(true);
-  sendFeeReceipt(feeRec.id);
+  document.getElementById("feeDate").value = todayISO();
+  await upsertSheetRows("Fees", [row]);
+}
+
+function sendFeeReceipt(receiptId) {
+  const fee = state.Fees.find((f) => String(f.Receipt_ID) === String(receiptId));
+  if (!fee) return;
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(fee.Student_ID)) || {};
+  const msg = [
+    `*COMMERCE EDGE — FEE RECEIPT*`,
+    `Receipt ID: *${fee.Receipt_ID}*`,
+    `Student: *${fee.Full_Name}* (${fee.Student_ID})`,
+    `Period: ${fee.Month_Period}`,
+    `Paid: *₹${fee.Amount_Paid}* (${fee.Payment_Mode})`,
+    `Balance Due: *₹${Math.max(0, Number(fee.Amount_Due || 0) - Number(fee.Amount_Paid || 0))}*`,
+    `Date: ${String(fee.Payment_Date || "").slice(0, 10)}`
+  ].join("\n");
+  openWhatsAppModal(`Receipt ${fee.Receipt_ID}`, stu.Parent_Phone || stu.Phone || "", msg);
 }
 
 function renderFees() {
-  const typeFilter = document.getElementById("feeTypeFilter")?.value || "ALL";
   const pendingBox = document.getElementById("pendingFeeList");
-  const dueStudents = state.students.filter((s) => {
-    const matchType = typeFilter === "ALL" || (s.tuitionType || "Coaching Batch") === typeFilter;
-    return matchType && Number(s.dueAmount || 0) > 0;
-  });
-
-  if (!dueStudents.length) {
-    pendingBox.innerHTML = `<div class="item-meta">No pending fee dues for this filter.</div>`;
+  const pendingRows = state.Fees.filter((f) => Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0) > 0);
+  if (!pendingRows.length) {
+    pendingBox.innerHTML = `<div class="item-meta">No pending balances in fee records.</div>`;
   } else {
-    pendingBox.innerHTML = dueStudents.map((s) => {
-      const typePill = s.tuitionType === "Personal Tuition"
-        ? `<span class="pill-personal">Personal</span>`
-        : `<span class="pill-tag">Batch</span>`;
+    pendingBox.innerHTML = pendingRows.map((f) => {
+      const bal = Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0);
       return `
         <div class="list-item">
           <div class="item-top">
             <div>
-              <div class="item-name">${escapeHtml(s.name)} <span class="pill-tag">${escapeHtml(s.className)}</span> ${typePill}</div>
-              <div class="item-meta">Parent: ${escapeHtml(s.parentName || "-")} • WA: ${escapeHtml(getPreferredWaPhone(s) || "-")}</div>
+              <div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Month_Period)}</span></div>
+              <div class="item-meta">Receipt: ${escapeHtml(f.Receipt_ID)}</div>
             </div>
-            <span class="badge badge-warn">Due: ₹${s.dueAmount}</span>
+            <span class="badge badge-warn">Due: ₹${bal}</span>
           </div>
           <div class="actions-row">
-            <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReminder('${s.id}')">Send WA Reminder</button>
+            <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReceipt('${f.Receipt_ID}')">Send Reminder</button>
           </div>
         </div>
       `;
@@ -1245,79 +1634,57 @@ function renderFees() {
   }
 
   const histBox = document.getElementById("feeHistoryList");
-  if (!state.fees.length) {
-    histBox.innerHTML = `<div class="item-meta">No fee receipts generated yet.</div>`;
+  if (!state.Fees.length) {
+    histBox.innerHTML = `<div class="item-meta">No fee records yet.</div>`;
     return;
   }
-  histBox.innerHTML = state.fees.slice().reverse().map((f) => {
-    const subjText = Array.isArray(f.subjects) && f.subjects.length ? ` • ${f.subjects.join(", ")}` : "";
-    return `
-      <div class="list-item">
-        <div class="item-top">
-          <div>
-            <div class="item-name">${escapeHtml(f.studentName)} <span class="pill-tag">${escapeHtml(f.receiptNo || "RECEIPT")}</span></div>
-            <div class="item-meta">${f.date} • ${escapeHtml(f.mode || "UPI")}${escapeHtml(subjText)} ${f.note ? "• " + escapeHtml(f.note) : ""}</div>
-          </div>
-          <span class="badge badge-ok">₹${f.amount}</span>
+  histBox.innerHTML = state.Fees.slice().reverse().map((f) => `
+    <div class="list-item">
+      <div class="item-top">
+        <div>
+          <div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Receipt_ID)}</span></div>
+          <div class="item-meta">${escapeHtml(f.Month_Period)} • ${escapeHtml(String(f.Payment_Date || "").slice(0, 10))} • ${escapeHtml(f.Payment_Mode)}</div>
         </div>
-        <div class="actions-row">
-          <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReceipt('${f.id}')">WA Receipt</button>
-        </div>
+        <span class="badge badge-ok">₹${f.Amount_Paid}</span>
       </div>
-    `;
-  }).join("");
+      <div class="actions-row">
+        <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReceipt('${f.Receipt_ID}')">Send Receipt</button>
+      </div>
+    </div>
+  `).join("");
 }
 
 function renderDashboard() {
   const dateStr = todayISO();
-  const monthStr = currentMonthStr();
   document.getElementById("todayBadge").textContent = dateStr;
-  document.getElementById("kpiStudents").textContent = state.students.length;
+  document.getElementById("kpiStudents").textContent = state.Students.length;
 
-  const personalCount = state.students.filter((s) => s.tuitionType === "Personal Tuition").length;
-  const batchCount = state.students.length - personalCount;
+  const personalCount = state.Students.filter((s) => String(s.Batch).toLowerCase().includes("personal")).length;
+  const batchCount = state.Students.length - personalCount;
   document.getElementById("kpiBatches").textContent = `${batchCount} Batch • ${personalCount} Personal`;
 
-  const todayAtt = state.attendance.filter((a) => a.date === dateStr);
-  const presentCount = todayAtt.filter((a) => a.status === "Present").length;
+  const todayAtt = state.Attendance.filter((a) => String(a.Date).slice(0, 10) === dateStr);
+  const presentCount = todayAtt.filter((a) => a.Status === "Present").length;
   const pct = todayAtt.length ? Math.round((presentCount / todayAtt.length) * 100) : 0;
   document.getElementById("kpiAttendance").textContent = `${pct}%`;
   document.getElementById("kpiAttSub").textContent = `${presentCount} Present / ${todayAtt.length} Marked`;
 
-  const monthCollected = state.fees
-    .filter((f) => (f.month || String(f.date || "").slice(0, 7)) === monthStr)
-    .reduce((sum, f) => sum + Number(f.amount || 0), 0);
-  document.getElementById("kpiCollected").textContent = `₹${monthCollected}`;
-  document.getElementById("kpiMonthSub").textContent = `Month: ${monthStr}`;
+  const totalCollected = state.Fees.reduce((sum, f) => sum + Number(f.Amount_Paid || 0), 0);
+  document.getElementById("kpiCollected").textContent = `₹${totalCollected}`;
+  document.getElementById("kpiMonthSub").textContent = `${state.Fees.length} Receipts`;
 
-  const dueStudents = state.students.filter((s) => Number(s.dueAmount || 0) > 0);
-  const totalPending = dueStudents.reduce((sum, s) => sum + Number(s.dueAmount || 0), 0);
+  const totalPending = state.Fees.reduce((sum, f) => sum + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
   document.getElementById("kpiPending").textContent = `₹${totalPending}`;
-  document.getElementById("kpiDueSub").textContent = `${dueStudents.length} Students Due`;
+  document.getElementById("kpiDueSub").textContent = `Total Outstanding`;
 
   const counts = {};
-  state.students.forEach((s) => {
-    counts[s.className] = (counts[s.className] || 0) + 1;
+  state.Students.forEach((s) => {
+    counts[s.Class_Grade] = (counts[s.Class_Grade] || 0) + 1;
   });
-  const summaryParts = Object.keys(counts).map((k) => `${k}: <strong>${counts[k]}</strong>`);
-  document.getElementById("classSummaryBox").innerHTML = summaryParts.length
-    ? summaryParts.join(" &nbsp;•&nbsp; ")
-    : "No students added yet. Tap '+ Add Student' to begin.";
-
-  const alerts = [];
-  state.students.forEach((s) => {
-    const an = getStudentAnalytics(s.id);
-    const reasons = [];
-    if (an.attPct !== null && an.attPct < 75) reasons.push(`Attendance ${an.attPct}%`);
-    if (an.trend === "down") reasons.push(`Marks ${an.trendDelta}%`);
-    if (Number(s.dueAmount || 0) > 0) reasons.push(`Due ₹${s.dueAmount}`);
-    if (reasons.length) {
-      alerts.push(`<div class="mini-log"><span class="name-link" onclick="openStudentAnalytics('${s.id}')"><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.className)})</span><span class="badge badge-warn">${escapeHtml(reasons.join(" • "))}</span></div>`);
-    }
-  });
-  document.getElementById("attentionBox").innerHTML = alerts.length
-    ? alerts.join("")
-    : "No low-attendance, score-drop, or pending-fee alerts right now.";
+  const parts = Object.keys(counts).map((k) => `${k}: <strong>${counts[k]}</strong>`);
+  document.getElementById("classSummaryBox").innerHTML = parts.length
+    ? parts.join(" &nbsp;•&nbsp; ")
+    : "No students loaded yet.";
 }
 
 function renderAll() {
@@ -1325,78 +1692,10 @@ function renderAll() {
   populateStudentSelects();
   renderStudents();
   renderAttendance();
+  renderNotes();
+  renderMcqs();
   renderMarks();
   renderFees();
-}
-
-function escapeHtml(str) {
-  return String(str || "").replace(/[&<>"']/g, (m) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
-}
-
-async function pushToCloud(silent = false) {
-  if (!navigator.onLine) {
-    setSyncStatus("warn", "Offline • Saved Locally");
-    if (!silent) showToast("Saved locally (offline)");
-    return;
-  }
-  setSyncStatus("warn", "Syncing...");
-  try {
-    await fetch(SYNC_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        token: SYNC_TOKEN,
-        action: "sync_push",
-        data: {
-          students: state.students,
-          attendance: state.attendance,
-          marks: state.marks,
-          fees: state.fees
-        }
-      })
-    });
-    setSyncStatus("ok", "Cloud Synced");
-    if (!silent) showToast("Pushed to Google Sheets");
-  } catch (err) {
-    setSyncStatus("err", "Sync Error");
-    if (!silent) showToast("Cloud push failed");
-  }
-}
-
-async function pullFromCloud(silent = false) {
-  if (!navigator.onLine) {
-    setSyncStatus("warn", "Offline");
-    return;
-  }
-  setSyncStatus("warn", "Pulling...");
-  try {
-    const res = await fetch(`${SYNC_URL}?token=${encodeURIComponent(SYNC_TOKEN)}&action=pull`);
-    const json = await res.json();
-    if (json && json.data) {
-      for (const store of ["students", "attendance", "marks", "fees"]) {
-        const rows = Array.isArray(json.data[store]) ? json.data[store] : [];
-        for (const r of rows) {
-          if (r && r.id) await dbPut(store, r);
-        }
-      }
-      await loadFromIDB();
-      renderAll();
-      setSyncStatus("ok", "Cloud Synced");
-      if (!silent) showToast("Pulled latest from Sheets");
-    } else {
-      setSyncStatus("ok", "Online Ready");
-    }
-  } catch (err) {
-    setSyncStatus("err", "Pull Failed");
-    if (!silent) showToast("Could not pull from Sheets");
-  }
-}
-
-function triggerSync() {
-  pushToCloud(false);
 }
 
 function downloadBackup() {
@@ -1407,32 +1706,19 @@ function downloadBackup() {
   a.download = `commerce-edge-backup-${todayISO()}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast("Backup downloaded");
-}
-
-async function loadSampleData() {
-  const samples = [
-    { id: "STU_S1", name: "Rohan Kalita", phone: "9864011199", parentName: "Mr. Dipen Kalita", parentPhone: "9864011122", admissionDate: "2026-04-10", tuitionType: "Coaching Batch", className: "Class 9", monthlyFee: 1000, dueAmount: 1000, subjects: ["Science", "Maths"] },
-    { id: "STU_S2", name: "Diya Sarmah", phone: "", parentName: "Mrs. Kabita Sarmah", parentPhone: "9864022233", admissionDate: "2026-05-02", tuitionType: "Personal Tuition", className: "Class 10", monthlyFee: 2000, dueAmount: 0, subjects: ["Science", "Maths", "Geography"] },
-    { id: "STU_S3", name: "Aritra Bora", phone: "9864033388", parentName: "Mr. Pranab Bora", parentPhone: "9864033344", admissionDate: "2026-06-15", tuitionType: "Personal Tuition", className: "Class 12", monthlyFee: 2500, dueAmount: 2500, subjects: ["Political Science", "Geography", "English"] }
-  ];
-  for (const s of samples) await dbPut("students", s);
-  await loadFromIDB();
-  renderAll();
-  showToast("Sample Batch & Personal students added");
 }
 
 (async function init() {
   document.getElementById("attDate").value = todayISO();
-  renderSubjectChips();
-  await openDB();
-  await loadFromIDB();
-  renderAll();
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-  if (navigator.onLine) {
-    pullFromCloud(true);
+  document.getElementById("feeDate").value = todayISO();
+  addMcqQuestionBlock();
+
+  const savedKey = localStorage.getItem(ADMIN_KEY_STORAGE);
+  if (savedKey) {
+    adminKey = savedKey;
+    document.getElementById("authGate").classList.add("hidden");
+    document.getElementById("appShell").classList.remove("hidden");
+    await pullFromCloud();
   }
 })();
 </script>

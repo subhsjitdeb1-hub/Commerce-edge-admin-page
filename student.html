@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0f294a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Commerce Edge Student" />
+<title>COMMERCE EDGE — STUDENT PORTAL</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --navy-2: #193d6b;
+    --gold: #eab308;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(114px + env(safe-area-inset-bottom, 18px));
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #fff;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.16);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--gold); color: var(--navy);
+    font-weight: 800; display: grid; place-items: center; font-size: 15px;
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; opacity: 0.85; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #fff;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 14px; }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin: 4px 0 12px; flex-wrap: wrap;
+  }
+  .section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--navy); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .card-title { font-weight: 800; font-size: 15px; margin: 0 0 8px; color: var(--navy); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--navy); }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  button, .btn {
+    border: none; border-radius: 10px; padding: 11px 14px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; min-height: 42px;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-soft { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; min-height: 36px; }
+
+  .pill-tag {
+    background: #e2e8f0; color: #334155;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    display: inline-block;
+  }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    display: inline-block; white-space: nowrap;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-err { background: var(--err-bg); color: var(--err); }
+
+  .list-item {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-bottom: 10px; background: #fff;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .item-name { font-weight: 800; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .item-meta { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .note-content {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    color: var(--text);
+  }
+
+  .mcq-opt-btn {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    background: #f8fafc;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .mcq-opt-btn.selected {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* Raised iPhone-friendly Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 14px));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    padding: 6px;
+    z-index: 25;
+    max-width: 872px;
+    margin: 0 auto;
+  }
+  .nav-btn {
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 2px;
+    min-height: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .nav-btn.active {
+    color: #fff;
+    background: var(--navy);
+  }
+
+  #studentAuthGate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, var(--navy), #09192e);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .auth-card {
+    background: #fff;
+    color: var(--text);
+    width: 100%;
+    max-width: 390px;
+    border-radius: 20px;
+    padding: 24px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; margin-top: 10px; }
+  input {
+    width: 100%; padding: 10px 11px; border: 1px solid #cbd5e1;
+    border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
+  }
+  .auth-error {
+    background: var(--err-bg); color: var(--err);
+    border-radius: 10px; padding: 9px 12px;
+    font-size: 12px; font-weight: 700;
+    margin-top: 10px; display: none;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="studentAuthGate">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-badge">CE</div>
+      <div>
+        <div class="brand-title" style="color:var(--navy);">COMMERCE EDGE</div>
+        <div class="item-meta">Student Portal Login</div>
+      </div>
+    </div>
+    <form id="stuLoginForm" onsubmit="handleStudentLogin(event)">
+      <div>
+        <label for="stuLoginId">Student ID *</label>
+        <input id="stuLoginId" required placeholder="e.g., CE2026-001" />
+      </div>
+      <div>
+        <label for="stuLoginPin">Access PIN *</label>
+        <input id="stuLoginPin" type="password" inputmode="numeric" required placeholder="Enter 4-digit PIN" />
+      </div>
+      <div id="stuAuthError" class="auth-error"></div>
+      <div style="margin-top:16px;">
+        <button id="stuLoginBtn" class="btn btn-primary" type="submit" style="width:100%;">Sign In to Portal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="studentShell" class="hidden">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">CE</div>
+      <div>
+        <div class="brand-title" id="hdrStuName">Student Portal</div>
+        <div class="brand-sub" id="hdrStuMeta">COMMERCE EDGE</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="hdr-btn" type="button" onclick="refreshStudentData()">Refresh</button>
+      <button class="hdr-btn" type="button" onclick="studentLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- OVERVIEW TAB -->
+    <section id="stab-home">
+      <div class="section-head">
+        <h1 class="section-title">My Dashboard</h1>
+        <span id="stuClassBadge" class="pill-tag"></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Unlocked Lessons</div>
+          <div id="skpiNotes" class="kpi-val">0</div>
+          <div class="kpi-sub">Assigned by teacher</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">MCQ Tests</div>
+          <div id="skpiMcqs" class="kpi-val">0</div>
+          <div class="kpi-sub">Unlocked tests</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Attendance</div>
+          <div id="skpiAtt" class="kpi-val">—</div>
+          <div id="skpiAttSub" class="kpi-sub">0 / 0 days</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pending Balance</div>
+          <div id="skpiDue" class="kpi-val">₹0</div>
+          <div id="skpiFeeSub" class="kpi-sub">Fee status</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">My Student Profile</div>
+        <div id="stuProfileCard" class="item-meta"></div>
+      </div>
+    </section>
+
+    <!-- UNLOCKED NOTES TAB -->
+    <section id="stab-notes" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Unlocked Lesson Notes</h1>
+      </div>
+      <div id="stuNotesList"></div>
+    </section>
+
+    <!-- UNLOCKED MCQS TAB -->
+    <section id="stab-mcqs" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">MCQ Practice & Tests</h1>
+      </div>
+      <div id="activeQuizCard" class="card hidden"></div>
+      <div id="stuMcqsList"></div>
+    </section>
+
+    <!-- ATTENDANCE TAB -->
+    <section id="stab-attend" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">My Attendance</h1>
+      </div>
+      <div id="stuAttendanceList"></div>
+    </section>
+
+    <!-- MARKS TAB -->
+    <section id="stab-marks" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">My Exam Marks</h1>
+      </div>
+      <div id="stuMarksList"></div>
+    </section>
+
+    <!-- FEES TAB -->
+    <section id="stab-fees" class="hidden">
+      <div class="section-head">
+        <h1 class="section-title">Fee Status & Receipts</h1>
+      </div>
+      <div id="stuFeesList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Student navigation">
+    <button id="snav-home" class="nav-btn active" type="button" onclick="switchStuTab('home')">Home</button>
+    <button id="snav-notes" class="nav-btn" type="button" onclick="switchStuTab('notes')">Notes</button>
+    <button id="snav-mcqs" class="nav-btn" type="button" onclick="switchStuTab('mcqs')">MCQs</button>
+    <button id="snav-attend" class="nav-btn" type="button" onclick="switchStuTab('attend')">Attend</button>
+    <button id="snav-marks" class="nav-btn" type="button" onclick="switchStuTab('marks')">Marks</button>
+    <button id="snav-fees" class="nav-btn" type="button" onclick="switchStuTab('fees')">Fees</button>
+  </nav>
+</div>
+
+<script>
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbyTzEIerm298oZcDVO5Cq7HRRhOsttJL3U9fWRJB94WjQJ-Io0OcMGHyuBF8cmu50l5hg/exec";
+const STU_CREDS_KEY = "CE_STUDENT_CREDS_V1";
+
+let stuCreds = null;
+let portalData = {
+  profile: null,
+  notes: [],
+  mcqTests: [],
+  mcqResults: [],
+  attendance: [],
+  marks: [],
+  fees: []
+};
+let activeQuiz = null;
+let activeQuizAnswers = {};
+
+function escapeHtml(str) {
+  return String(str === undefined || str === null ? "" : str).replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function studentLogout() {
+  stuCreds = null;
+  localStorage.removeItem(STU_CREDS_KEY);
+  document.getElementById("studentShell").classList.add("hidden");
+  document.getElementById("studentAuthGate").classList.remove("hidden");
+}
+
+function showStuAuthError(msg) {
+  const el = document.getElementById("stuAuthError");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+async function fetchStudentPortal(studentId, pin) {
+  const res = await fetch(SYNC_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      action: "studentLogin",
+      studentId: studentId,
+      pin: pin
+    })
+  });
+  return JSON.parse(await res.text());
+}
+
+async function handleStudentLogin(e) {
+  e.preventDefault();
+  const studentId = document.getElementById("stuLoginId").value.trim();
+  const pin = document.getElementById("stuLoginPin").value.trim();
+  const btn = document.getElementById("stuLoginBtn");
+  document.getElementById("stuAuthError").style.display = "none";
+
+  btn.disabled = true;
+  btn.textContent = "Signing in...";
+
+  try {
+    const data = await fetchStudentPortal(studentId, pin);
+    if (!data || !data.ok || !data.profile) {
+      showStuAuthError((data && data.error) || "Invalid Student ID or PIN.");
+      return;
+    }
+    stuCreds = { studentId: studentId, pin: pin };
+    localStorage.setItem(STU_CREDS_KEY, JSON.stringify(stuCreds));
+    portalData = data;
+    document.getElementById("studentAuthGate").classList.add("hidden");
+    document.getElementById("studentShell").classList.remove("hidden");
+    renderStudentPortal();
+  } catch (err) {
+    showStuAuthError("Network error: " + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign In to Portal";
+  }
+}
+
+async function refreshStudentData() {
+  if (!stuCreds) return;
+  try {
+    const data = await fetchStudentPortal(stuCreds.studentId, stuCreds.pin);
+    if (!data || !data.ok) {
+      studentLogout();
+      return;
+    }
+    portalData = data;
+    renderStudentPortal();
+  } catch (_) {}
+}
+
+function switchStuTab(tab) {
+  ["home", "notes", "mcqs", "attend", "marks", "fees"].forEach((t) => {
+    document.getElementById("stab-" + t).classList.toggle("hidden", t !== tab);
+    document.getElementById("snav-" + t).classList.toggle("active", t === tab);
+  });
+}
+
+function renderStudentPortal() {
+  const s = portalData.profile || {};
+  document.getElementById("hdrStuName").textContent = s.Full_Name || "Student Portal";
+  document.getElementById("hdrStuMeta").textContent = `${s.Class_Grade || ""} • ${s.Batch || ""}`;
+  document.getElementById("stuClassBadge").textContent = s.Student_ID || "Student";
+
+  document.getElementById("skpiNotes").textContent = (portalData.notes || []).length;
+  document.getElementById("skpiMcqs").textContent = (portalData.mcqTests || []).length;
+
+  const att = portalData.attendance || [];
+  const present = att.filter((a) => a.Status === "Present").length;
+  const pct = att.length ? Math.round((present / att.length) * 100) + "%" : "—";
+  document.getElementById("skpiAtt").textContent = pct;
+  document.getElementById("skpiAttSub").textContent = `${present} / ${att.length} days`;
+
+  const fees = portalData.fees || [];
+  const totalDue = fees.reduce((sum, f) => sum + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
+  document.getElementById("skpiDue").textContent = `₹${totalDue}`;
+  document.getElementById("skpiFeeSub").textContent = totalDue > 0 ? "Pending due" : "All clear";
+
+  document.getElementById("stuProfileCard").innerHTML = `
+    <div><strong>Student ID:</strong> ${escapeHtml(s.Student_ID || "-")}</div>
+    <div style="margin-top:4px;"><strong>Class & Board:</strong> ${escapeHtml(s.Class_Grade || "-")} (${escapeHtml(s.Board || "-")})</div>
+    <div style="margin-top:4px;"><strong>Batch:</strong> ${escapeHtml(s.Batch || "-")}</div>
+    <div style="margin-top:4px;"><strong>Registered Phone:</strong> ${escapeHtml(s.Phone || "-")}</div>
+  `;
+
+  // Notes
+  const notesBox = document.getElementById("stuNotesList");
+  const notes = portalData.notes || [];
+  if (!notes.length) {
+    notesBox.innerHTML = `<div class="card"><div class="item-meta">No lesson notes have been unlocked for your account yet.</div></div>`;
+  } else {
+    notesBox.innerHTML = notes.map((n) => {
+      const val = String(n.Drive_Or_Content_Link || "").trim();
+      const isUrl = /^https?:\/\//i.test(val);
+      return `
+        <div class="card">
+          <div class="item-top">
+            <div class="card-title" style="margin:0;">${escapeHtml(n.Title)}</div>
+            <span class="pill-tag">${escapeHtml(n.Subject)}</span>
+          </div>
+          <div class="item-meta" style="margin:4px 0 8px;">${escapeHtml(n.Class_Grade)} • Published ${escapeHtml(String(n.Published_Date || "").slice(0, 10))}</div>
+          ${isUrl
+            ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(val)}" target="_blank" rel="noopener">Open Study Material</a>`
+            : `<div class="note-content">${escapeHtml(val)}</div>`}
+        </div>
+      `;
+    }).join("");
+  }
+
+  // MCQs
+  const mcqsBox = document.getElementById("stuMcqsList");
+  const mcqs = portalData.mcqTests || [];
+  const results = portalData.mcqResults || [];
+  if (!mcqs.length) {
+    mcqsBox.innerHTML = `<div class="card"><div class="item-meta">No MCQ tests have been unlocked for your account yet.</div></div>`;
+  } else {
+    mcqsBox.innerHTML = mcqs.map((t) => {
+      let qCount = 0;
+      try { qCount = JSON.parse(t.Questions_JSON || "[]").length; } catch (_) {}
+      const attempt = results.find((r) => String(r.Test_ID) === String(t.Test_ID));
+      return `
+        <div class="list-item">
+          <div class="item-top">
+            <div>
+              <div class="item-name">${escapeHtml(t.Title)} <span class="pill-tag">${escapeHtml(t.Subject)}</span></div>
+              <div class="item-meta">${qCount} Questions • ${t.Duration_Mins} mins</div>
+            </div>
+            ${attempt ? `<span class="badge badge-ok">Scored: ${attempt.Score}/${attempt.Total_Marks}</span>` : `<span class="badge badge-warn">Not Attempted</span>`}
+          </div>
+          <div>
+            ${attempt
+              ? `<div class="item-meta">Submitted (${escapeHtml(attempt.Submission_ID)})</div>`
+              : `<button class="btn btn-primary btn-sm" type="button" onclick="startMcqTest('${t.Test_ID}')">Start MCQ Test</button>`}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Attendance
+  const attBox = document.getElementById("stuAttendanceList");
+  if (!att.length) {
+    attBox.innerHTML = `<div class="card"><div class="item-meta">No attendance records yet.</div></div>`;
+  } else {
+    attBox.innerHTML = att.slice().reverse().map((a) => `
+      <div class="list-item">
+        <div class="item-top">
+          <div class="item-name">${escapeHtml(String(a.Date || "").slice(0, 10))}</div>
+          <span class="badge ${a.Status === "Present" ? "badge-ok" : "badge-err"}">${escapeHtml(a.Status)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Marks
+  const marksBox = document.getElementById("stuMarksList");
+  const marks = portalData.marks || [];
+  if (!marks.length) {
+    marksBox.innerHTML = `<div class="card"><div class="item-meta">No exam marks recorded yet.</div></div>`;
+  } else {
+    marksBox.innerHTML = marks.slice().reverse().map((m) => `
+      <div class="list-item">
+        <div class="item-top">
+          <div>
+            <div class="item-name">${escapeHtml(m.Subject)} • ${escapeHtml(m.Exam_Name)}</div>
+            <div class="item-meta">${escapeHtml(String(m.Exam_Date || "").slice(0, 10))} ${m.Remarks ? "• " + escapeHtml(m.Remarks) : ""}</div>
+          </div>
+          <span class="badge badge-ok">${m.Marks_Obtained} / ${m.Max_Marks}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Fees
+  const feesBox = document.getElementById("stuFeesList");
+  if (!fees.length) {
+    feesBox.innerHTML = `<div class="card"><div class="item-meta">No fee records found yet.</div></div>`;
+  } else {
+    feesBox.innerHTML = fees.slice().reverse().map((f) => `
+      <div class="list-item">
+        <div class="item-top">
+          <div>
+            <div class="item-name">${escapeHtml(f.Month_Period)} <span class="pill-tag">${escapeHtml(f.Receipt_ID)}</span></div>
+            <div class="item-meta">${escapeHtml(String(f.Payment_Date || "").slice(0, 10))} • ${escapeHtml(f.Payment_Mode)}</div>
+          </div>
+          <span class="badge ${String(f.Status).toLowerCase() === "paid" ? "badge-ok" : "badge-warn"}">Paid ₹${f.Amount_Paid}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+}
+
+function startMcqTest(testId) {
+  const test = (portalData.mcqTests || []).find((t) => String(t.Test_ID) === String(testId));
+  if (!test) return;
+  let qs = [];
+  try { qs = JSON.parse(test.Questions_JSON || "[]"); } catch (_) {}
+  activeQuiz = Object.assign({}, test, { parsedQuestions: qs });
+  activeQuizAnswers = {};
+  renderActiveQuiz();
+}
+
+function selectMcqOption(qIdx, optIdx) {
+  activeQuizAnswers[qIdx] = optIdx;
+  renderActiveQuiz();
+}
+
+function renderActiveQuiz() {
+  const card = document.getElementById("activeQuizCard");
+  if (!activeQuiz) {
+    card.classList.add("hidden");
+    return;
+  }
+  card.classList.remove("hidden");
+  const qs = activeQuiz.parsedQuestions || [];
+  card.innerHTML = `
+    <div class="item-top">
+      <div>
+        <div class="card-title" style="margin:0;">${escapeHtml(activeQuiz.Title)}</div>
+        <div class="item-meta">${escapeHtml(activeQuiz.Subject)} • ${qs.length} Questions</div>
+      </div>
+      <button class="btn btn-soft btn-sm" type="button" onclick="activeQuiz=null; renderActiveQuiz();">Cancel</button>
+    </div>
+    ${qs.map((q, idx) => `
+      <div class="list-item" style="margin-top:10px;">
+        <div class="item-name" style="font-size:14px;">Q${idx + 1}. ${escapeHtml(q.q)}</div>
+        ${(q.options || []).map((optText, oIdx) => `
+          <button type="button" class="mcq-opt-btn ${activeQuizAnswers[idx] === oIdx ? "selected" : ""}" onclick="selectMcqOption(${idx}, ${oIdx})">
+            <strong>${String.fromCharCode(65 + oIdx)}.</strong>&nbsp; ${escapeHtml(optText)}
+          </button>
+        `).join("")}
+      </div>
+    `).join("")}
+    <div style="margin-top:12px;">
+      <button id="submitMcqBtn" class="btn btn-gold" type="button" style="width:100%;" onclick="submitActiveQuiz()">Submit Test</button>
+    </div>
+  `;
+  card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function submitActiveQuiz() {
+  if (!activeQuiz || !stuCreds) return;
+  const btn = document.getElementById("submitMcqBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  const qs = activeQuiz.parsedQuestions || [];
+  const answersArr = qs.map((_, idx) => (activeQuizAnswers[idx] !== undefined ? activeQuizAnswers[idx] : -1));
+
+  try {
+    const res = await fetch(SYNC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "submitMCQ",
+        studentId: stuCreds.studentId,
+        pin: stuCreds.pin,
+        testId: activeQuiz.Test_ID,
+        answers: answersArr
+      })
+    });
+    const json = JSON.parse(await res.text());
+    if (json && json.ok) {
+      activeQuiz = null;
+      activeQuizAnswers = {};
+      renderActiveQuiz();
+      await refreshStudentData();
+    } else {
+      alert((json && json.error) || "Could not submit test.");
+    }
+  } catch (err) {
+    alert("Network error while submitting test.");
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Submit Test";
+    }
+  }
+}
+
+(async function initStudent() {
+  try {
+    const raw = localStorage.getItem(STU_CREDS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.studentId && parsed.pin) {
+        stuCreds = parsed;
+        document.getElementById("studentAuthGate").classList.add("hidden");
+        document.getElementById("studentShell").classList.remove("hidden");
+        await refreshStudentData();
+      }
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
