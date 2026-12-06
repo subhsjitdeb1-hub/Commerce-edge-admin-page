@@ -219,6 +219,31 @@
     font-size: 12px; font-weight: 700;
     margin-top: 10px; display: none;
   }
+    .status-banner {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .status-banner.err {
+    background: var(--err-bg);
+    border-color: #fecaca;
+    color: var(--err);
+  }
+  .status-banner.ok {
+    background: var(--ok-bg);
+    border-color: #bbf7d0;
+    color: var(--ok);
+  }
+  button:disabled, .btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
   .hidden { display: none !important; }
 </style>
 </head>
@@ -260,12 +285,13 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="hdr-btn" type="button" onclick="refreshStudentData()">Refresh</button>
+      <button id="stuRefreshBtn" class="hdr-btn" type="button" onclick="refreshStudentData()">Refresh</button>
       <button class="hdr-btn" type="button" onclick="studentLogout()">Sign Out</button>
     </div>
   </header>
 
   <main>
+    <div id="stuStatusBanner" class="status-banner hidden"></div>
     <!-- OVERVIEW TAB -->
     <section id="stab-home">
       <div class="section-head">
@@ -433,17 +459,57 @@ async function handleStudentLogin(e) {
   }
 }
 
+let isRefreshingStudent = false;
+let isSubmittingMcq = false;
+
+function showStuBanner(msg, mode = "") {
+  const banner = document.getElementById("stuStatusBanner");
+  if (!banner) return;
+  if (!msg) {
+    banner.className = "status-banner hidden";
+    banner.textContent = "";
+    return;
+  }
+  banner.className = "status-banner" + (mode ? " " + mode : "");
+  banner.textContent = msg;
+}
+
 async function refreshStudentData() {
-  if (!stuCreds) return;
+  if (!stuCreds || isRefreshingStudent) return;
+  isRefreshingStudent = true;
+  const btn = document.getElementById("stuRefreshBtn");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Refreshing...";
+  }
+  showStuBanner("Syncing latest notes, tests, attendance, and fees...");
+
   try {
     const data = await fetchStudentPortal(stuCreds.studentId, stuCreds.pin);
     if (!data || !data.ok) {
-      studentLogout();
+      if (String((data && data.error) || "").toLowerCase().includes("invalid") || String((data && data.error) || "").toLowerCase().includes("pin")) {
+        studentLogout();
+        return;
+      }
+      showStuBanner((data && data.error) || "Could not refresh portal data.", "err");
       return;
     }
     portalData = data;
     renderStudentPortal();
-  } catch (_) {}
+    showStuBanner("Updated just now.", "ok");
+    setTimeout(() => {
+      const b = document.getElementById("stuStatusBanner");
+      if (b && b.textContent === "Updated just now.") showStuBanner("");
+    }, 2200);
+  } catch (err) {
+    showStuBanner("Network error while refreshing. Please try again.", "err");
+  } finally {
+    isRefreshingStudent = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Refresh";
+    }
+  }
 }
 
 function switchStuTab(tab) {
@@ -599,13 +665,18 @@ function startMcqTest(testId) {
 
 function selectMcqOption(qIdx, optIdx) {
   activeQuizAnswers[qIdx] = optIdx;
-  renderActiveQuiz();
+  const group = document.querySelectorAll(`[data-mcq-q="${qIdx}"]`);
+  group.forEach((b) => {
+    const isSelected = Number(b.getAttribute("data-mcq-opt")) === Number(optIdx);
+    b.classList.toggle("selected", isSelected);
+  });
 }
 
 function renderActiveQuiz() {
   const card = document.getElementById("activeQuizCard");
   if (!activeQuiz) {
     card.classList.add("hidden");
+    card.innerHTML = "";
     return;
   }
   card.classList.remove("hidden");
@@ -616,13 +687,13 @@ function renderActiveQuiz() {
         <div class="card-title" style="margin:0;">${escapeHtml(activeQuiz.Title)}</div>
         <div class="item-meta">${escapeHtml(activeQuiz.Subject)} • ${qs.length} Questions</div>
       </div>
-      <button class="btn btn-soft btn-sm" type="button" onclick="activeQuiz=null; renderActiveQuiz();">Cancel</button>
+      <button class="btn btn-soft btn-sm" type="button" onclick="activeQuiz=null; activeQuizAnswers={}; renderActiveQuiz();">Cancel</button>
     </div>
     ${qs.map((q, idx) => `
       <div class="list-item" style="margin-top:10px;">
         <div class="item-name" style="font-size:14px;">Q${idx + 1}. ${escapeHtml(q.q)}</div>
         ${(q.options || []).map((optText, oIdx) => `
-          <button type="button" class="mcq-opt-btn ${activeQuizAnswers[idx] === oIdx ? "selected" : ""}" onclick="selectMcqOption(${idx}, ${oIdx})">
+          <button type="button" data-mcq-q="${idx}" data-mcq-opt="${oIdx}" class="mcq-opt-btn ${activeQuizAnswers[idx] === oIdx ? "selected" : ""}" onclick="selectMcqOption(${idx}, ${oIdx})">
             <strong>${String.fromCharCode(65 + oIdx)}.</strong>&nbsp; ${escapeHtml(optText)}
           </button>
         `).join("")}
@@ -636,10 +707,13 @@ function renderActiveQuiz() {
 }
 
 async function submitActiveQuiz() {
-  if (!activeQuiz || !stuCreds) return;
+  if (!activeQuiz || !stuCreds || isSubmittingMcq) return;
+  isSubmittingMcq = true;
   const btn = document.getElementById("submitMcqBtn");
-  btn.disabled = true;
-  btn.textContent = "Submitting...";
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+  }
 
   const qs = activeQuiz.parsedQuestions || [];
   const answersArr = qs.map((_, idx) => (activeQuizAnswers[idx] !== undefined ? activeQuizAnswers[idx] : -1));
@@ -661,6 +735,8 @@ async function submitActiveQuiz() {
       activeQuiz = null;
       activeQuizAnswers = {};
       renderActiveQuiz();
+      showStuBanner("MCQ test submitted. Syncing your score...", "ok");
+      isRefreshingStudent = false;
       await refreshStudentData();
     } else {
       alert((json && json.error) || "Could not submit test.");
@@ -668,9 +744,11 @@ async function submitActiveQuiz() {
   } catch (err) {
     alert("Network error while submitting test.");
   } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = "Submit Test";
+    isSubmittingMcq = false;
+    const stillBtn = document.getElementById("submitMcqBtn");
+    if (stillBtn) {
+      stillBtn.disabled = false;
+      stillBtn.textContent = "Submit Test";
     }
   }
 }
