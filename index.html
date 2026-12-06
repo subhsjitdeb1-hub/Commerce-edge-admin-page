@@ -971,7 +971,49 @@ async function handleAdminLogin(e) {
   }
 }
 
-async function pullFromCloud() {
+let currentTab = "home";
+let syncQueue = Promise.resolve();
+let pendingPullRequested = false;
+
+function enqueueSyncTask(taskFn) {
+  const run = syncQueue.then(taskFn, taskFn);
+  syncQueue = run.catch(() => {});
+  return run;
+}
+
+function renderActiveTab(tabName = currentTab) {
+  populateStudentSelects();
+  if (tabName === "home") renderDashboard();
+  else if (tabName === "students") renderStudents();
+  else if (tabName === "attend") renderAttendance();
+  else if (tabName === "content") { renderNotes(); renderMcqs(); }
+  else if (tabName === "marks") renderMarks();
+  else if (tabName === "fees") renderFees();
+}
+
+function mergeUpsertedRowsLocal(sheetName, rows) {
+  const keyMap = {
+    Students: "Student_ID",
+    Attendance: "Record_ID",
+    Marks: "Record_ID",
+    Fees: "Receipt_ID",
+    Notes_Access: "Note_ID",
+    MCQ_Tests: "Test_ID",
+    MCQ_Results: "Submission_ID"
+  };
+  const key = keyMap[sheetName];
+  if (!key || !Array.isArray(state[sheetName])) return;
+  rows.forEach((incoming) => {
+    const idx = state[sheetName].findIndex((r) => String(r[key]) === String(incoming[key]));
+    if (idx >= 0) {
+      state[sheetName][idx] = Object.assign({}, state[sheetName][idx], incoming);
+    } else {
+      state[sheetName].push(incoming);
+    }
+  });
+}
+
+async function performPullFromCloud() {
   if (!adminKey) return;
   setSyncStatus("warn", "Syncing...");
   try {
@@ -994,29 +1036,46 @@ async function pullFromCloud() {
   }
 }
 
-async function upsertSheetRows(sheetName, rows) {
+function pullFromCloud() {
+  if (!adminKey) return Promise.resolve();
+  pendingPullRequested = true;
+  return enqueueSyncTask(async () => {
+    if (!pendingPullRequested) return;
+    pendingPullRequested = false;
+    await performPullFromCloud();
+  });
+}
+
+function upsertSheetRows(sheetName, rows) {
+  mergeUpsertedRowsLocal(sheetName, rows);
+  renderActiveTab(currentTab);
   setSyncStatus("warn", "Saving...");
-  try {
-    const json = await apiPost({
-      action: "upsertRows",
-      adminKey: adminKey,
-      sheetName: sheetName,
-      rows: rows
-    });
-    if (!json || !json.ok) throw new Error((json && json.error) || "Save failed");
-    await pullFromCloud();
-  } catch (err) {
-    setSyncStatus("err", "Save Error");
-    alert("Could not save to Google Sheet: " + (err.message || err));
-  }
+
+  return enqueueSyncTask(async () => {
+    try {
+      const json = await apiPost({
+        action: "upsertRows",
+        adminKey: adminKey,
+        sheetName: sheetName,
+        rows: rows
+      });
+      if (!json || !json.ok) throw new Error((json && json.error) || "Save failed");
+      pendingPullRequested = false;
+      await performPullFromCloud();
+    } catch (err) {
+      setSyncStatus("err", "Save Error");
+      alert("Could not save to Google Sheet: " + (err.message || err));
+    }
+  });
 }
 
 function switchTab(tabName) {
+  currentTab = tabName;
   ["home", "students", "attend", "content", "marks", "fees", "reports"].forEach((t) => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
     document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
   });
-  renderAll();
+  renderActiveTab(tabName);
 }
 
 function switchContentSubtab(sub) {
@@ -1027,12 +1086,19 @@ function switchContentSubtab(sub) {
 }
 
 /* STUDENTS */
+function getNextStudentId() {
+  const maxNum = state.Students.reduce((max, s) => {
+    const match = String(s.Student_ID || "").match(/(\d+)$/);
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return `CE2026-${String(maxNum + 1).padStart(3, "0")}`;
+}
+
 function openAddStudentForm(stu = null) {
   const card = document.getElementById("studentFormCard");
   card.classList.remove("hidden");
   document.getElementById("studentFormTitle").textContent = stu ? "Edit Student" : "Add New Student";
-  const nextSeq = String(state.Students.length + 1).padStart(3, "0");
-  document.getElementById("stuId").value = stu ? stu.Student_ID : `CE2026-${nextSeq}`;
+  document.getElementById("stuId").value = stu ? stu.Student_ID : getNextStudentId();
   document.getElementById("stuName").value = stu ? stu.Full_Name : "";
   document.getElementById("stuClass").value = stu ? stu.Class_Grade : "Class 12";
   document.getElementById("stuBoard").value = stu ? stu.Board : "CBSE";
@@ -1045,6 +1111,11 @@ function openAddStudentForm(stu = null) {
   card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function editStudentById(studentId) {
+  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
+  if (stu) openAddStudentForm(stu);
+}
+
 function closeStudentForm() {
   document.getElementById("studentFormCard").classList.add("hidden");
   document.getElementById("studentForm").reset();
@@ -1052,6 +1123,7 @@ function closeStudentForm() {
 
 async function saveStudent(e) {
   e.preventDefault();
+  const isNew = !state.Students.some((s) => String(s.Student_ID) === document.getElementById("stuId").value.trim());
   const row = {
     Student_ID: document.getElementById("stuId").value.trim(),
     Full_Name: document.getElementById("stuName").value.trim(),
@@ -1066,6 +1138,9 @@ async function saveStudent(e) {
   };
   closeStudentForm();
   await upsertSheetRows("Students", [row]);
+  if (isNew) {
+    shareStudentLogin(row.Student_ID);
+  }
 }
 
 function parseIdList(raw) {
@@ -1181,7 +1256,7 @@ function openStudentAnalytics(studentId) {
 
   document.getElementById("saActions").innerHTML = `
     <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${stu.Student_ID}')">Send Student Login</button>
-    <button class="btn btn-soft btn-sm" type="button" onclick='closeStudentAnalytics(); openAddStudentForm(${JSON.stringify(stu).replace(/'/g, "&apos;")})'>Edit Profile</button>
+    <button class="btn btn-soft btn-sm" type="button" onclick="closeStudentAnalytics(); editStudentById('${escapeHtml(stu.Student_ID)}')">Edit Profile</button>
   `;
 
   document.getElementById("studentAnalyticsModal").classList.add("open");
@@ -1273,7 +1348,7 @@ function renderStudents() {
       </div>
       <div class="actions-row">
         <button class="btn btn-primary btn-sm" type="button" onclick="openStudentAnalytics('${s.Student_ID}')">Notes & Access</button>
-        <button class="btn btn-soft btn-sm" type="button" onclick='openAddStudentForm(${JSON.stringify(s).replace(/'/g, "&apos;")})'>Edit</button>
+        <button class="btn btn-soft btn-sm" type="button" onclick="editStudentById('${escapeHtml(s.Student_ID)}')">Edit</button>
         <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${s.Student_ID}')">Share Login</button>
       </div>
     </div>
