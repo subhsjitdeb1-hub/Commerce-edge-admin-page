@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#0f294a" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1f3a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Commerce Edge Student" />
@@ -245,6 +247,53 @@
   }
 
   .hidden { display: none !important; }
+
+  /* Commerce Edge refreshed design (matches admin portal) */
+  :root{--navy:#0b1f3a;--navy-2:#12305c;--gold:#ffb020;--bg:#edf1f7;--text:#16233a;
+    --muted:#46586f;--border:#d5deeb;--ok:#0f6b3d;--ok-bg:#e0f3e7;--warn:#8a5a00;
+    --warn-bg:#fff3d6;--err:#b42318;--err-bg:#fdecea}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#081426;--card:#12263f;--text:#f2f6fc;--muted:#b8c7da;--border:#2b4a73;
+      --ok:#7ce2ab;--ok-bg:#0e3a24;--warn:#ffd479;--warn-bg:#3d2f08;--err:#ffb4ab;--err-bg:#471a16}
+    .list-item,.auth-card{background:var(--card);color:var(--text)}
+    input{background:#0d1f36;color:var(--text)}
+    .note-content,.mcq-opt-btn{background:#0d1f36;color:var(--text)}
+    label{color:var(--text)} .section-title,.card-title,.kpi-val{color:var(--text)}
+  }
+  body{font-size:16px;line-height:1.45;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy-2) 70%,#1b4076)}
+  .brand-badge{width:44px;height:44px;border-radius:12px}
+  .brand-title{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  .brand-sub{font-size:12px;color:#c9d8ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  .hdr-btn{border-radius:999px;min-height:42px;font-size:13px;padding:8px 14px}
+  main{max-width:1120px;padding:20px 16px 8px}
+  .section-title{font-size:26px;font-weight:800}
+  .card,.kpi,.list-item{border-radius:16px;box-shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06);padding:16px}
+  .card-title{font-size:18px}
+  .kpi-val{font-size:28px}
+  button,.btn{min-height:48px;border-radius:12px;font-size:15px;padding:10px 18px}
+  .btn-primary{background:var(--gold);color:var(--navy)}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-sm{min-height:42px;font-size:14px}
+  .pill-tag{background:var(--bg);color:var(--muted);border:1px solid var(--border);font-size:12px}
+  .item-meta{font-size:13px}
+  .mcq-opt-btn{min-height:52px;border-radius:12px;font-size:15px}
+  .mcq-opt-btn.selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+  nav.bottom-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    background:var(--navy);border:none;border-radius:20px;box-shadow:0 12px 32px rgba(11,31,58,.35);
+    max-width:none;padding:6px 4px}
+  .nav-btn{color:#c9d8ee;border-radius:14px;min-height:56px;font-size:11px}
+  .nav-btn.active{background:var(--gold);color:var(--navy)}
+  .auth-card{border-radius:20px;padding:26px 22px;max-width:400px}
+  label{font-size:14px}
+  input{min-height:50px;border-radius:12px;font-size:16px;border:1.5px solid var(--border)}
+  .auth-error{border-radius:12px;font-size:14px;padding:11px 14px}
+  .status-banner{border-radius:12px;font-size:14px;padding:12px 14px}
+  .quiz-timer{font-weight:800;font-size:15px;background:var(--warn-bg);color:var(--warn);
+    border-radius:999px;padding:6px 14px;white-space:nowrap}
+  .quiz-timer.urgent{background:var(--err-bg);color:var(--err)}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
 <body>
@@ -267,7 +316,7 @@
         <label for="stuLoginPin">Access PIN *</label>
         <input id="stuLoginPin" type="password" inputmode="numeric" required placeholder="Enter 4-digit PIN" />
       </div>
-      <div id="stuAuthError" class="auth-error"></div>
+      <div id="stuAuthError" class="auth-error" role="alert"></div>
       <div style="margin-top:16px;">
         <button id="stuLoginBtn" class="btn btn-primary" type="submit" style="width:100%;">Sign In to Portal</button>
       </div>
@@ -291,7 +340,7 @@
   </header>
 
   <main>
-    <div id="stuStatusBanner" class="status-banner hidden"></div>
+    <div id="stuStatusBanner" class="status-banner hidden" aria-live="polite"></div>
     <!-- OVERVIEW TAB -->
     <section id="stab-home">
       <div class="section-head">
@@ -371,7 +420,7 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Student navigation">
-    <button id="snav-home" class="nav-btn active" type="button" onclick="switchStuTab('home')">Home</button>
+    <button id="snav-home" class="nav-btn active" type="button" aria-current="page" onclick="switchStuTab('home')">Home</button>
     <button id="snav-notes" class="nav-btn" type="button" onclick="switchStuTab('notes')">Notes</button>
     <button id="snav-mcqs" class="nav-btn" type="button" onclick="switchStuTab('mcqs')">MCQs</button>
     <button id="snav-attend" class="nav-btn" type="button" onclick="switchStuTab('attend')">Attend</button>
@@ -396,6 +445,38 @@ let portalData = {
 };
 let activeQuiz = null;
 let activeQuizAnswers = {};
+let quizTimerId = null;
+let quizSecondsLeft = 0;
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+function maskPhone(v) {
+  const d = String(v || "").replace(/\D/g, "");
+  return d.length >= 4 ? "••••••" + d.slice(-4) : "••••";
+}
+async function apiPostStudent(payload) {
+  const controller = ("AbortController" in window) ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+  try {
+    const res = await fetch(SYNC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    });
+    let json;
+    try { json = JSON.parse(await res.text()); }
+    catch (_) { throw new Error("The backend returned an unreadable response."); }
+    if (!json || typeof json !== "object" || Array.isArray(json)) {
+      throw new Error("The backend returned an unexpected response.");
+    }
+    if (!res.ok && json.ok === undefined) throw new Error("Backend request failed (HTTP " + res.status + ").");
+    return json;
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("The backend took too long to respond. Please try again.");
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 function escapeHtml(str) {
   return String(str === undefined || str === null ? "" : str).replace(/[&<>"']/g, (m) => ({
@@ -404,8 +485,17 @@ function escapeHtml(str) {
 }
 
 function studentLogout() {
+  stopQuizTimer();
   stuCreds = null;
-  localStorage.removeItem(STU_CREDS_KEY);
+  activeQuiz = null;
+  activeQuizAnswers = {};
+  portalData = { profile: null, notes: [], mcqTests: [], mcqResults: [], attendance: [], marks: [], fees: [] };
+  try { sessionStorage.removeItem(STU_CREDS_KEY); } catch (_) {}
+  try { localStorage.removeItem(STU_CREDS_KEY); } catch (_) {}
+  ["stuNotesList","stuMcqsList","stuAttendanceList","stuMarksList","stuFeesList","stuProfileCard","activeQuizCard"]
+    .forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = ""; });
+  document.getElementById("stuLoginPin").value = "";
+  showStuBanner("");
   document.getElementById("studentShell").classList.add("hidden");
   document.getElementById("studentAuthGate").classList.remove("hidden");
 }
@@ -417,16 +507,7 @@ function showStuAuthError(msg) {
 }
 
 async function fetchStudentPortal(studentId, pin) {
-  const res = await fetch(SYNC_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({
-      action: "studentLogin",
-      studentId: studentId,
-      pin: pin
-    })
-  });
-  return JSON.parse(await res.text());
+  return apiPostStudent({ action: "studentLogin", studentId: studentId, pin: pin });
 }
 
 async function handleStudentLogin(e) {
@@ -446,7 +527,7 @@ async function handleStudentLogin(e) {
       return;
     }
     stuCreds = { studentId: studentId, pin: pin };
-    localStorage.setItem(STU_CREDS_KEY, JSON.stringify(stuCreds));
+    try { sessionStorage.setItem(STU_CREDS_KEY, JSON.stringify(stuCreds)); localStorage.removeItem(STU_CREDS_KEY); } catch (_) {}
     portalData = data;
     document.getElementById("studentAuthGate").classList.add("hidden");
     document.getElementById("studentShell").classList.remove("hidden");
@@ -515,7 +596,10 @@ async function refreshStudentData() {
 function switchStuTab(tab) {
   ["home", "notes", "mcqs", "attend", "marks", "fees"].forEach((t) => {
     document.getElementById("stab-" + t).classList.toggle("hidden", t !== tab);
-    document.getElementById("snav-" + t).classList.toggle("active", t === tab);
+    const navBtn = document.getElementById("snav-" + t);
+    navBtn.classList.toggle("active", t === tab);
+    if (t === tab) navBtn.setAttribute("aria-current", "page");
+    else navBtn.removeAttribute("aria-current");
   });
 }
 
@@ -536,14 +620,14 @@ function renderStudentPortal() {
 
   const fees = portalData.fees || [];
   const totalDue = fees.reduce((sum, f) => sum + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
-  document.getElementById("skpiDue").textContent = `₹${totalDue}`;
+  document.getElementById("skpiDue").textContent = "₹" + totalDue.toLocaleString("en-IN");
   document.getElementById("skpiFeeSub").textContent = totalDue > 0 ? "Pending due" : "All clear";
 
   document.getElementById("stuProfileCard").innerHTML = `
     <div><strong>Student ID:</strong> ${escapeHtml(s.Student_ID || "-")}</div>
     <div style="margin-top:4px;"><strong>Class & Board:</strong> ${escapeHtml(s.Class_Grade || "-")} (${escapeHtml(s.Board || "-")})</div>
     <div style="margin-top:4px;"><strong>Batch:</strong> ${escapeHtml(s.Batch || "-")}</div>
-    <div style="margin-top:4px;"><strong>Registered Phone:</strong> ${escapeHtml(s.Phone || "-")}</div>
+    <div style="margin-top:4px;"><strong>Registered Phone:</strong> ${escapeHtml(maskPhone(s.Phone))}</div>
   `;
 
   // Notes
@@ -586,14 +670,14 @@ function renderStudentPortal() {
           <div class="item-top">
             <div>
               <div class="item-name">${escapeHtml(t.Title)} <span class="pill-tag">${escapeHtml(t.Subject)}</span></div>
-              <div class="item-meta">${qCount} Questions • ${t.Duration_Mins} mins</div>
+              <div class="item-meta">${qCount} Questions • ${escapeHtml(num(t.Duration_Mins))} mins (timed)</div>
             </div>
-            ${attempt ? `<span class="badge badge-ok">Scored: ${attempt.Score}/${attempt.Total_Marks}</span>` : `<span class="badge badge-warn">Not Attempted</span>`}
+            ${attempt ? `<span class="badge badge-ok">Scored: ${escapeHtml(num(attempt.Score))}/${escapeHtml(num(attempt.Total_Marks))}</span>` : `<span class="badge badge-warn">Not Attempted</span>`}
           </div>
           <div>
             ${attempt
               ? `<div class="item-meta">Submitted (${escapeHtml(attempt.Submission_ID)})</div>`
-              : `<button class="btn btn-primary btn-sm" type="button" onclick="startMcqTest('${t.Test_ID}')">Start MCQ Test</button>`}
+              : `<button class="btn btn-primary btn-sm" type="button" data-action="start-quiz" data-test-id="${escapeHtml(t.Test_ID)}">Start MCQ Test</button>`}
           </div>
         </div>
       `;
@@ -628,7 +712,7 @@ function renderStudentPortal() {
             <div class="item-name">${escapeHtml(m.Subject)} • ${escapeHtml(m.Exam_Name)}</div>
             <div class="item-meta">${escapeHtml(String(m.Exam_Date || "").slice(0, 10))} ${m.Remarks ? "• " + escapeHtml(m.Remarks) : ""}</div>
           </div>
-          <span class="badge badge-ok">${m.Marks_Obtained} / ${m.Max_Marks}</span>
+          <span class="badge badge-ok">${escapeHtml(num(m.Marks_Obtained))} / ${escapeHtml(num(m.Max_Marks))}</span>
         </div>
       </div>
     `).join("");
@@ -646,21 +730,42 @@ function renderStudentPortal() {
             <div class="item-name">${escapeHtml(f.Month_Period)} <span class="pill-tag">${escapeHtml(f.Receipt_ID)}</span></div>
             <div class="item-meta">${escapeHtml(String(f.Payment_Date || "").slice(0, 10))} • ${escapeHtml(f.Payment_Mode)}</div>
           </div>
-          <span class="badge ${String(f.Status).toLowerCase() === "paid" ? "badge-ok" : "badge-warn"}">Paid ₹${f.Amount_Paid}</span>
+          <span class="badge ${String(f.Status).toLowerCase() === "paid" ? "badge-ok" : "badge-warn"}">Paid ₹${escapeHtml(num(f.Amount_Paid).toLocaleString("en-IN"))}</span>
         </div>
       </div>
     `).join("");
   }
 }
 
+function stopQuizTimer() {
+  if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; }
+}
 function startMcqTest(testId) {
   const test = (portalData.mcqTests || []).find((t) => String(t.Test_ID) === String(testId));
   if (!test) return;
   let qs = [];
   try { qs = JSON.parse(test.Questions_JSON || "[]"); } catch (_) {}
+  if (!Array.isArray(qs) || !qs.length) { alert("This test has no questions yet."); return; }
   activeQuiz = Object.assign({}, test, { parsedQuestions: qs });
   activeQuizAnswers = {};
+  quizSecondsLeft = Math.max(1, Math.round(num(test.Duration_Mins) || 15)) * 60;
   renderActiveQuiz();
+  stopQuizTimer();
+  quizTimerId = setInterval(() => {
+    quizSecondsLeft -= 1;
+    const el = document.getElementById("quizTimer");
+    if (el) {
+      const mm = String(Math.floor(Math.max(0, quizSecondsLeft) / 60)).padStart(2, "0");
+      const ss = String(Math.max(0, quizSecondsLeft) % 60).padStart(2, "0");
+      el.textContent = "Time left " + mm + ":" + ss;
+      el.classList.toggle("urgent", quizSecondsLeft <= 60);
+    }
+    if (quizSecondsLeft <= 0) {
+      stopQuizTimer();
+      alert("Time is up. Your test is being submitted now.");
+      submitActiveQuiz();
+    }
+  }, 1000);
 }
 
 function selectMcqOption(qIdx, optIdx) {
@@ -669,6 +774,7 @@ function selectMcqOption(qIdx, optIdx) {
   group.forEach((b) => {
     const isSelected = Number(b.getAttribute("data-mcq-opt")) === Number(optIdx);
     b.classList.toggle("selected", isSelected);
+    b.setAttribute("aria-pressed", String(isSelected));
   });
 }
 
@@ -687,20 +793,21 @@ function renderActiveQuiz() {
         <div class="card-title" style="margin:0;">${escapeHtml(activeQuiz.Title)}</div>
         <div class="item-meta">${escapeHtml(activeQuiz.Subject)} • ${qs.length} Questions</div>
       </div>
-      <button class="btn btn-soft btn-sm" type="button" onclick="activeQuiz=null; activeQuizAnswers={}; renderActiveQuiz();">Cancel</button>
+      <span class="quiz-timer" id="quizTimer" aria-live="off">Time left ${String(Math.floor(quizSecondsLeft / 60)).padStart(2, "0")}:${String(quizSecondsLeft % 60).padStart(2, "0")}</span>
+      <button class="btn btn-soft btn-sm" type="button" data-action="cancel-quiz">Cancel</button>
     </div>
     ${qs.map((q, idx) => `
       <div class="list-item" style="margin-top:10px;">
         <div class="item-name" style="font-size:14px;">Q${idx + 1}. ${escapeHtml(q.q)}</div>
         ${(q.options || []).map((optText, oIdx) => `
-          <button type="button" data-mcq-q="${idx}" data-mcq-opt="${oIdx}" class="mcq-opt-btn ${activeQuizAnswers[idx] === oIdx ? "selected" : ""}" onclick="selectMcqOption(${idx}, ${oIdx})">
+          <button type="button" data-mcq-q="${idx}" data-mcq-opt="${oIdx}" class="mcq-opt-btn ${activeQuizAnswers[idx] === oIdx ? "selected" : ""}" data-action="select-option" data-q="${idx}" data-opt="${oIdx}" aria-pressed="${activeQuizAnswers[idx] === oIdx}">
             <strong>${String.fromCharCode(65 + oIdx)}.</strong>&nbsp; ${escapeHtml(optText)}
           </button>
         `).join("")}
       </div>
     `).join("")}
     <div style="margin-top:12px;">
-      <button id="submitMcqBtn" class="btn btn-gold" type="button" style="width:100%;" onclick="submitActiveQuiz()">Submit Test</button>
+      <button id="submitMcqBtn" class="btn btn-gold" type="button" style="width:100%;" data-action="submit-quiz">Submit Test</button>
     </div>
   `;
   card.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -719,19 +826,15 @@ async function submitActiveQuiz() {
   const answersArr = qs.map((_, idx) => (activeQuizAnswers[idx] !== undefined ? activeQuizAnswers[idx] : -1));
 
   try {
-    const res = await fetch(SYNC_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "submitMCQ",
-        studentId: stuCreds.studentId,
-        pin: stuCreds.pin,
-        testId: activeQuiz.Test_ID,
-        answers: answersArr
-      })
+    const json = await apiPostStudent({
+      action: "submitMCQ",
+      studentId: stuCreds.studentId,
+      pin: stuCreds.pin,
+      testId: activeQuiz.Test_ID,
+      answers: answersArr
     });
-    const json = JSON.parse(await res.text());
     if (json && json.ok) {
+      stopQuizTimer();
       activeQuiz = null;
       activeQuizAnswers = {};
       renderActiveQuiz();
@@ -753,19 +856,56 @@ async function submitActiveQuiz() {
   }
 }
 
-(async function initStudent() {
-  try {
-    const raw = localStorage.getItem(STU_CREDS_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.studentId && parsed.pin) {
-        stuCreds = parsed;
-        document.getElementById("studentAuthGate").classList.add("hidden");
-        document.getElementById("studentShell").classList.remove("hidden");
-        await refreshStudentData();
-      }
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.getAttribute("data-action");
+  if (action === "start-quiz") startMcqTest(el.getAttribute("data-test-id"));
+  else if (action === "select-option") selectMcqOption(Number(el.getAttribute("data-q")), Number(el.getAttribute("data-opt")));
+  else if (action === "submit-quiz") submitActiveQuiz();
+  else if (action === "cancel-quiz") {
+    if (confirm("Cancel this test? Your answers so far will be discarded.")) {
+      stopQuizTimer(); activeQuiz = null; activeQuizAnswers = {}; renderActiveQuiz();
     }
-  } catch (_) {}
+  }
+});
+
+(async function initStudent() {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  try {
+    const raw = sessionStorage.getItem(STU_CREDS_KEY) || localStorage.getItem(STU_CREDS_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.studentId || !parsed.pin) return;
+    // Verify before revealing the shell; the login gate stays visible meanwhile.
+    const btn = document.getElementById("stuLoginBtn");
+    btn.disabled = true;
+    btn.textContent = "Verifying saved session...";
+    const data = await fetchStudentPortal(parsed.studentId, parsed.pin);
+    btn.disabled = false;
+    btn.textContent = "Sign In to Portal";
+    if (!data || !data.ok || !data.profile) {
+      try { sessionStorage.removeItem(STU_CREDS_KEY); localStorage.removeItem(STU_CREDS_KEY); } catch (_) {}
+      showStuAuthError("Your saved session could not be verified. Please sign in again.");
+      return;
+    }
+    stuCreds = parsed;
+    try {
+      sessionStorage.setItem(STU_CREDS_KEY, JSON.stringify(stuCreds));
+      localStorage.removeItem(STU_CREDS_KEY);
+    } catch (_) {}
+    portalData = data;
+    document.getElementById("studentAuthGate").classList.add("hidden");
+    document.getElementById("studentShell").classList.remove("hidden");
+    renderStudentPortal();
+  } catch (_) {
+    const btn = document.getElementById("stuLoginBtn");
+    btn.disabled = false;
+    btn.textContent = "Sign In to Portal";
+    showStuAuthError("Could not verify your saved session. Check your connection and sign in again.");
+  }
 })();
 </script>
 </body>

@@ -2,373 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<meta name="theme-color" content="#0f294a" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1f3a" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Commerce Edge Admin" />
 <title>COMMERCE EDGE ADMIN</title>
 <style>
-  :root {
-    --navy: #0f294a;
-    --navy-2: #193d6b;
-    --gold: #eab308;
-    --gold-dark: #ca8a04;
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --ok: #15803d;
-    --ok-bg: #dcfce7;
-    --warn: #b45309;
-    --warn-bg: #fef3c7;
-    --err: #b91c1c;
-    --err-bg: #fee2e2;
-    --personal: #4338ca;
-    --personal-bg: #e0e7ff;
+  :root{
+    --navy:#0b1f3a; --navy-2:#12305c; --navy-3:#1b4076;
+    --amber:#ffb020; --amber-dark:#8a5a00; --amber-bg:#fff3d6;
+    --bg:#edf1f7; --card:#ffffff; --input:#ffffff;
+    --text:#16233a; --muted:#46586f; --line:#d5deeb; --border:var(--line);
+    --green:#0f6b3d; --green-bg:#e0f3e7; --ok:var(--green); --ok-bg:var(--green-bg);
+    --red:#b42318; --red-bg:#fdecea; --err:var(--red); --err-bg:var(--red-bg);
+    --warn:#8a5a00; --warn-bg:var(--amber-bg);
+    --shadow:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.06);
+    --radius:16px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding-bottom: calc(114px + env(safe-area-inset-bottom, 18px));
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081426; --card:#12263f; --input:#0d1f36;
+      --text:#f2f6fc; --muted:#b8c7da; --line:#2b4a73;
+      --amber-bg:#3d2f08; --amber-dark:#ffd479;
+      --green:#7ce2ab; --green-bg:#0e3a24;
+      --red:#ffb4ab; --red-bg:#471a16;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
   }
-  header {
-    background: linear-gradient(135deg, var(--navy), var(--navy-2));
-    color: #fff;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.16);
-  }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand-badge {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: var(--gold); color: var(--navy);
-    font-weight: 800; display: grid; place-items: center; font-size: 15px;
-    flex-shrink: 0;
-  }
-  .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.3px; }
-  .brand-sub { font-size: 11px; opacity: 0.85; }
-  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .sync-pill {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.24);
-    color: #fff;
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    white-space: nowrap;
-    min-height: 36px;
-  }
-  .lock-btn {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.24);
-    color: #fff;
-    border-radius: 10px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    min-height: 36px;
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
-  .dot.warn { background: #facc15; }
-  .dot.err { background: #f87171; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.45;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));}
+  h1,h2,h3{line-height:1.2}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  .hidden{display:none !important}
+  .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .icon.sm{width:18px;height:18px}
 
-  main { max-width: 960px; margin: 0 auto; padding: 14px; }
-  .section-head {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; margin: 4px 0 12px; flex-wrap: wrap;
-  }
-  .section-title { font-size: 18px; font-weight: 800; margin: 0; color: var(--navy); }
-  .pill-tag {
-    background: #e2e8f0; color: #334155;
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    display: inline-block;
-  }
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
-  }
-  @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-  .kpi {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--navy); }
-  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-  .card-title { font-weight: 800; font-size: 15px; margin: 0 0 10px; color: var(--navy); }
-  .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
-
-  button, .btn {
-    border: none; border-radius: 10px; padding: 11px 14px;
-    font-weight: 700; font-size: 13px; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    text-decoration: none; min-height: 42px;
-    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
-  }
-  .btn:active { opacity: 0.88; }
-  .btn-primary { background: var(--navy); color: #fff; }
-  .btn-gold { background: var(--gold); color: var(--navy); }
-  .btn-soft { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-  .btn-wa { background: #16a34a; color: #fff; }
-  .btn-danger { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
-  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; min-height: 36px; }
-
-  .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 640px) { .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
-  label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
-  input, select, textarea {
-    width: 100%; padding: 10px 11px; border: 1px solid #cbd5e1;
-    border-radius: 10px; font-size: 15px; background: #fff; color: var(--text);
-    font-family: inherit;
-  }
-  input:focus, select:focus, textarea:focus {
-    outline: none; border-color: var(--navy);
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 70%,var(--navy-3) 100%);color:#fff;
+    position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(11,31,58,.18)}
+  .header-inner{max-width:1120px;margin:0 auto;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+    display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .brand-badge{width:44px;height:44px;flex:none;border-radius:12px;background:var(--amber);color:var(--navy);
+    display:grid;place-items:center;font-weight:800;font-size:17px}
+  .brand-title{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{font-size:13px;color:#c9d8ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+  .sync-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;
+    padding:8px 13px;font-size:13px;font-weight:700;min-height:42px;white-space:nowrap}
+  .lock-btn{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+    border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;min-height:42px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
+  .dot.warn{background:var(--amber)} .dot.err{background:#f87171}
+  @media(max-width:480px){
+    .brand-title{font-size:16px}.brand-sub{font-size:12px}
+    .sync-pill{padding:7px 10px;font-size:12px}.lock-btn{padding:7px 11px;font-size:12px}
   }
 
-  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .filter-bar input, .filter-bar select { max-width: 220px; }
+  main{max-width:1120px;margin:0 auto;padding:20px 16px 8px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .section-title{font-size:26px;font-weight:800;margin:0}
+  .view-sub{color:var(--muted);font-size:15px;margin:4px 0 0}
+  .pill-tag{background:var(--bg);color:var(--muted);border:1px solid var(--line);
+    font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;display:inline-block;white-space:nowrap}
 
-  .list-item {
-    border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px; margin-bottom: 10px; background: #fff;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .item-name { font-weight: 800; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .name-link { color: var(--navy); text-decoration: underline; text-decoration-color: #cbd5e1; cursor: pointer; }
-  .item-meta { font-size: 12px; color: var(--muted); line-height: 1.4; }
-  .badge {
-    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    display: inline-block; white-space: nowrap;
-  }
-  .badge-ok { background: var(--ok-bg); color: var(--ok); }
-  .badge-warn { background: var(--warn-bg); color: var(--warn); }
-  .badge-err { background: var(--err-bg); color: var(--err); }
-  .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media(min-width:860px){.kpi-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;min-width:0}
+  .kpi-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .kpi-icon{width:38px;height:38px;flex:none;border-radius:11px;background:var(--navy);color:var(--amber);display:grid;place-items:center}
+  .kpi-icon .icon{width:20px;height:20px}
+  .kpi-label{font-size:13px;font-weight:700;color:var(--muted)}
+  .kpi-val{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kpi-sub{font-size:13px;color:var(--muted);margin-top:4px}
 
-  /* Smooth Sliding Segmented Control for Attendance */
-  .att-switch {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #f1f5f9;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 3px;
-    width: 210px;
-    height: 40px;
-    user-select: none;
-  }
-  .att-thumb {
-    position: absolute;
-    top: 3px;
-    bottom: 3px;
-    left: 3px;
-    width: calc(50% - 3px);
-    border-radius: 8px;
-    background: transparent;
-    transform: translateX(0%);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
-    pointer-events: none;
-  }
-  .att-switch[data-state="Present"] .att-thumb {
-    transform: translateX(0%);
-    background: var(--ok);
-  }
-  .att-switch[data-state="Absent"] .att-thumb {
-    transform: translateX(100%);
-    background: var(--err);
-  }
-  .att-opt {
-    position: relative;
-    z-index: 1;
-    border: none;
-    background: transparent;
-    border-radius: 8px;
-    padding: 0;
-    min-height: 32px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #475569;
-    cursor: pointer;
-    transition: color 0.18s ease;
-  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;margin-bottom:16px;min-width:0}
+  .card-title{font-size:18px;font-weight:700;margin:0 0 6px}
+  .card-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.grid-2{grid-template-columns:1fr 1fr}.grid-2>.card{margin-bottom:0}}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:860px){.quick-grid{grid-template-columns:repeat(4,1fr)}}
+  .quick-btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;
+    min-height:92px;color:var(--text);font-weight:800;font-size:15px}
+  .quick-btn:hover{border-color:var(--amber)}
+  .quick-btn .icon{color:var(--navy-3)}
+  @media (prefers-color-scheme:dark){.quick-btn .icon{color:var(--amber)}}
+  .quick-btn span{font-size:13px;color:var(--muted);font-weight:500}
+
+  .break-row{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:12px;
+    padding:10px 0;border-bottom:1px solid var(--line)}
+  .break-row:last-child{border-bottom:none}
+  .break-row .cls{font-weight:700}
+  .break-track{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+  .break-fill{height:100%;border-radius:99px;background:var(--amber);min-width:4px}
+  .break-meta{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .plain-list{list-style:none;margin:0;padding:0}
+  .plain-list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .plain-list li:last-child{border-bottom:none}
+  .list-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex:none;margin-top:7px}
+  .list-main{flex:1;min-width:0}
+  .list-main strong{display:block;font-size:15px;overflow-wrap:anywhere}
+  .list-main span{font-size:13px;color:var(--muted)}
+  .empty-state{border:1.5px dashed var(--line);border-radius:14px;padding:22px 18px;
+    text-align:center;color:var(--muted);font-size:15px;background:var(--card)}
+  .empty-state strong{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+
+  button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:10px 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;
+    font-size:15px;text-decoration:none;text-align:center}
+  .btn-primary{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+  .btn-primary:hover{background:#ffc14d}
+  .btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-gold{background:var(--amber);color:var(--navy);border-color:var(--amber)}
+  .btn-soft{background:var(--card);color:var(--text);border-color:var(--line)}
+  .btn-soft:hover{border-color:var(--navy-3)}
+  .btn-wa{background:var(--green);color:#fff;border-color:var(--green)}
+  @media (prefers-color-scheme:dark){.btn-wa{color:#06280f}}
+  .btn-danger{background:var(--card);color:var(--red);border-color:var(--red)}
+  .btn-sm{min-height:42px;padding:7px 14px;font-size:14px;border-radius:10px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .actions-row{display:flex;flex-wrap:wrap;gap:8px}
+  .actions-row .btn{flex:1 1 auto}
+
+  .form-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:700px){.form-grid.cols-2{grid-template-columns:1fr 1fr}}
+  .form-grid>div{min-width:0}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  input,select,textarea{width:100%;max-width:100%;min-width:0;min-height:50px;padding:11px 13px;
+    border:1.5px solid var(--line);border-radius:12px;background:var(--input);color:var(--text);font-size:16px}
+  textarea{min-height:96px;resize:vertical}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
+  .form-error{display:none;background:var(--red-bg);color:var(--red);border-radius:12px;
+    padding:12px 14px;font-weight:600;font-size:14px;margin-top:14px}
+  .form-error.show{display:block}
+  .form-note{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .field-note{background:var(--amber-bg);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:14px;margin-bottom:14px}
+
+  .filter-bar{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+  @media(min-width:700px){.filter-bar{grid-template-columns:2fr 1fr 1fr}}
+  .filter-bar>div{min-width:0}
+  .count-line{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:12px}
+
+  .list-item{border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;
+    background:var(--card);box-shadow:var(--shadow);min-width:0}
+  .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .item-name{font-weight:800;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;overflow-wrap:anywhere}
+  .name-link{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);cursor:pointer;
+    background:none;border:none;padding:0;min-height:0;font-size:inherit;font-weight:800;text-align:left}
+  .item-meta{font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+  .badge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;display:inline-block;white-space:nowrap}
+  .badge-ok{background:var(--green-bg);color:var(--green)}
+  .badge-warn{background:var(--amber-bg);color:var(--amber-dark)}
+  .badge-err{background:var(--red-bg);color:var(--red)}
+  .student-top{display:flex;gap:12px;align-items:flex-start}
+  .avatar{width:46px;height:46px;flex:none;border-radius:50%;background:var(--navy);color:var(--amber);
+    display:grid;place-items:center;font-weight:800;font-size:16px}
+  .contact-line{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    padding:9px 12px;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .contact-line span{color:var(--muted)}
+  .student-actions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:12px}
+  .student-actions .btn{padding:7px 8px;font-size:14px;min-height:44px}
+  @media(max-width:420px){.student-actions{grid-template-columns:1fr 1fr}}
+
+  .att-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);
+    border:1.5px solid var(--line);border-radius:12px;padding:3px;width:100%;max-width:320px;height:52px;user-select:none}
+  .att-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;
+    background:transparent;transform:translateX(0%);transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s ease;pointer-events:none}
+  .att-switch[data-state="Present"] .att-thumb{transform:translateX(0%);background:var(--green)}
+  .att-switch[data-state="Absent"] .att-thumb{transform:translateX(100%);background:var(--red)}
+  .att-opt{position:relative;z-index:1;border:none;background:transparent;border-radius:9px;padding:0;
+    min-height:44px;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer}
   .att-switch[data-state="Present"] .att-opt[data-val="Present"],
-  .att-switch[data-state="Absent"] .att-opt[data-val="Absent"] {
-    color: #ffffff;
+  .att-switch[data-state="Absent"] .att-opt[data-val="Absent"]{color:#fff}
+  @media (prefers-color-scheme:dark){
+    .att-switch[data-state="Present"] .att-opt[data-val="Present"]{color:#06280f}
+    .att-switch[data-state="Absent"] .att-opt[data-val="Absent"]{color:#2a0d0a}
+  }
+  .save-status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--muted)}
+  .save-status .status-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+  .save-status.busy .status-dot{background:var(--amber)}
+  .save-status.error{color:var(--red)} .save-status.error .status-dot{background:var(--red)}
+
+  .analytics-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+  @media(max-width:480px){.analytics-stat-grid{grid-template-columns:1fr 1fr}}
+  .mini-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+  .mini-stat-label{font-size:12px;color:var(--muted);font-weight:700}
+  .mini-stat-val{font-size:19px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+  .sub-block-title{font-size:14px;font-weight:800;margin:16px 0 8px}
+
+  .subtab-bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .subtab-btn{min-height:50px;border:none;border-radius:10px;background:transparent;font-weight:800;
+    font-size:15px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px}
+  .subtab-btn.active{background:var(--navy);color:#fff}
+  .subtab-btn.active .icon{color:var(--amber)}
+
+  .access-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px}
+  .access-info{min-width:0}
+  .access-title{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .access-sub{font-size:12px;color:var(--muted)}
+  .toggle-pill{min-width:96px;min-height:42px;border-radius:999px;font-size:12px;font-weight:800;padding:6px 12px;flex:none}
+  .toggle-pill.unlocked{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+  .toggle-pill.locked{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+  .toggle-pill[disabled]{opacity:.75;cursor:default}
+
+  .ledger-foot{margin-top:14px;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;font-size:14px}
+
+  nav.bottom-nav{position:fixed;left:10px;right:10px;z-index:40;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    background:var(--navy);border-radius:20px;box-shadow:0 12px 32px rgba(11,31,58,.35);
+    display:grid;grid-template-columns:repeat(7,1fr);padding:6px 4px}
+  .nav-btn{border:none;background:transparent;color:#c9d8ee;border-radius:14px;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:10.5px;font-weight:700;padding:6px 1px;line-height:1.15}
+  .nav-btn .icon{width:21px;height:21px}
+  .nav-btn.active{background:var(--amber);color:var(--navy)}
+  @media(min-width:960px){
+    body{padding-bottom:24px}
+    nav.bottom-nav{left:0;right:auto;top:0;bottom:0;width:212px;border-radius:0;
+      display:flex;flex-direction:column;gap:6px;padding:110px 14px 20px}
+    .nav-btn{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;min-height:52px;padding:10px 14px}
+    header,main{margin-left:212px}
+    .header-inner{max-width:none}
   }
 
-  .analytics-stat-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px;
-  }
-  .mini-stat {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
-  }
-  .mini-stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .mini-stat-val { font-size: 17px; font-weight: 800; margin-top: 2px; }
-  .sub-block-title { font-size: 12px; font-weight: 800; color: #334155; margin: 12px 0 6px; }
+  .modal-backdrop{position:fixed;inset:0;z-index:70;background:rgba(6,17,34,.62);
+    display:none;align-items:flex-end;justify-content:center;padding:14px;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .modal-backdrop.open{display:flex}
+  @media(min-width:700px){.modal-backdrop{align-items:center}}
+  .modal-box{background:var(--card);color:var(--text);border-radius:18px;width:100%;max-width:560px;
+    max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 
-  .subtab-bar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .subtab-btn {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-weight: 800;
-    border-radius: 12px;
-    min-height: 44px;
-  }
-  .subtab-btn.active {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-  }
+  #authGate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:linear-gradient(160deg,var(--navy),#09192e)}
+  .auth-card{background:var(--card);color:var(--text);width:100%;max-width:400px;
+    border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .auth-error{background:var(--red-bg);color:var(--red);border-radius:12px;
+    padding:11px 14px;font-size:14px;font-weight:600;margin-top:12px;display:none}
+  .auth-hint{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .password-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+  .password-row .btn{min-height:50px}
 
-  .access-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 10px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #f8fafc;
-    margin-bottom: 7px;
-  }
-  .access-info { min-width: 0; }
-  .access-title { font-size: 13px; font-weight: 700; color: var(--text); }
-  .access-sub { font-size: 11px; color: var(--muted); }
-  .toggle-pill {
-    min-width: 88px;
-    min-height: 36px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 6px 12px;
-    flex-shrink: 0;
-  }
-  .toggle-pill.unlocked {
-    background: var(--ok-bg);
-    color: var(--ok);
-    border: 1px solid #86efac;
-  }
-  .toggle-pill.locked {
-    background: #e2e8f0;
-    color: #475569;
-    border: 1px solid #cbd5e1;
-  }
-
-  /* Raised iPhone-friendly Bottom Navigation */
-  nav.bottom-nav {
-    position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: calc(18px + env(safe-area-inset-bottom, 14px));
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    padding: 6px;
-    z-index: 25;
-    max-width: 932px;
-    margin: 0 auto;
-  }
-  .nav-btn {
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 2px;
-    min-height: 50px;
-    font-size: 11px;
-    font-weight: 800;
-    border-radius: 12px;
-    letter-spacing: 0.1px;
-    text-align: center;
-  }
-  .nav-btn.active {
-    color: #fff;
-    background: var(--navy);
-  }
-
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-    display: none; align-items: center; justify-content: center;
-    padding: 16px; z-index: 60;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: #fff; border-radius: 16px; padding: 16px;
-    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
-  }
-
-  /* Admin Login Gate */
-  #authGate {
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(160deg, var(--navy), #09192e);
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .auth-card {
-    background: #fff;
-    color: var(--text);
-    width: 100%;
-    max-width: 390px;
-    border-radius: 20px;
-    padding: 24px 20px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  }
-  .auth-brand {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
-  }
-  .auth-error {
-    background: var(--err-bg); color: var(--err);
-    border-radius: 10px; padding: 9px 12px;
-    font-size: 12px; font-weight: 700;
-    margin-top: 10px; display: none;
-  }
-  .auth-hint {
-    font-size: 11px; color: var(--muted);
-    margin-top: 12px; line-height: 1.45;
-  }
-
-  .hidden { display: none !important; }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+  @media print{nav.bottom-nav{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -378,7 +274,7 @@
     <div class="auth-brand">
       <div class="brand-badge">CE</div>
       <div>
-        <div class="brand-title" style="color:var(--navy);">COMMERCE EDGE ADMIN</div>
+        <div class="brand-title">COMMERCE EDGE ADMIN</div>
         <div class="item-meta">Admin Access Only</div>
       </div>
     </div>
@@ -386,15 +282,18 @@
       <div class="form-grid">
         <div>
           <label for="adminPassInput">Admin Key *</label>
-          <input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Enter your ADMIN_KEY" />
+          <div class="password-row">
+            <input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Enter your admin key" aria-describedby="authHint" />
+            <button class="btn btn-soft btn-sm" type="button" id="toggleAdminKey" aria-pressed="false">Show</button>
+          </div>
         </div>
       </div>
-      <div id="authError" class="auth-error"></div>
+      <div id="authError" class="auth-error" role="alert"></div>
       <div class="actions-row" style="margin-top:14px;">
         <button id="adminLoginBtn" class="btn btn-primary" type="submit" style="width:100%;">Unlock Admin Panel</button>
       </div>
-      <div class="auth-hint">
-        Verified directly against your Google Apps Script backend. Remains signed in on this device until you tap Lock.
+      <div class="auth-hint" id="authHint">
+        Your key is checked with the Commerce Edge backend and kept only for this browser session. Closing the tab or tapping Lock signs you out.
       </div>
     </form>
   </div>
@@ -402,6 +301,7 @@
 
 <div id="appShell" class="hidden">
   <header>
+   <div class="header-inner">
     <div class="brand">
       <div class="brand-badge">CE</div>
       <div>
@@ -410,40 +310,41 @@
       </div>
     </div>
     <div class="header-right">
-      <button id="syncPill" class="sync-pill" type="button" onclick="pullFromCloud()">
+      <button id="syncPill" class="sync-pill" type="button" onclick="pullFromCloud()" title="Refresh from Google Sheets" aria-label="Sync status. Activate to refresh from Google Sheets">
         <span id="syncDot" class="dot warn"></span>
-        <span id="syncText">Local Only</span>
+        <span id="syncText" aria-live="polite">Not synced yet</span>
       </button>
       <button class="lock-btn" type="button" onclick="lockAdminSession()">Lock</button>
     </div>
+   </div>
   </header>
 
   <main>
     <!-- HOME TAB -->
     <section id="tab-home">
       <div class="section-head">
-        <h1 class="section-title">Admin Overview</h1>
+        <div><h1 class="section-title">Admin Overview</h1><p class="view-sub">Students, attendance, fees and content at a glance.</p></div>
         <span id="todayBadge" class="pill-tag"></span>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-label">Total Students</div>
+          <div class="kpi-top"><span class="kpi-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 14.5c1.7.8 2.5 2.4 2.5 5.5"/></svg></span><span class="kpi-label">Total Students</span></div>
           <div id="kpiStudents" class="kpi-val">0</div>
           <div id="kpiBatches" class="kpi-sub">0 Batch • 0 Personal</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Today's Attendance</div>
+          <div class="kpi-top"><span class="kpi-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 16l2 2 4-4"/></svg></span><span class="kpi-label">Today's Attendance</span></div>
           <div id="kpiAttendance" class="kpi-val">0%</div>
           <div id="kpiAttSub" class="kpi-sub">0 Present / 0 Marked</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Monthly Collection</div>
+          <div class="kpi-top"><span class="kpi-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="kpi-label">Monthly Collection</span></div>
           <div id="kpiCollected" class="kpi-val">₹0</div>
           <div id="kpiMonthSub" class="kpi-sub">This Month</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Pending Fees</div>
+          <div class="kpi-top"><span class="kpi-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="kpi-label">Pending Fees</span></div>
           <div id="kpiPending" class="kpi-val">₹0</div>
           <div id="kpiDueSub" class="kpi-sub">0 Students Due</div>
         </div>
@@ -451,17 +352,31 @@
 
       <div class="card">
         <div class="card-title">Quick Admin Actions</div>
+        <p class="card-sub">Jump straight to the task you need.</p>
         <div class="quick-grid">
-          <button class="btn btn-primary" type="button" onclick="switchTab('students'); openAddStudentForm();">Add Student</button>
-          <button class="btn btn-gold" type="button" onclick="switchTab('attend')">Mark Attendance</button>
-          <button class="btn btn-soft" type="button" onclick="switchTab('content')">Notes & MCQs</button>
-          <button class="btn btn-soft" type="button" onclick="switchTab('fees')">Record Fee</button>
+          <button class="quick-btn" type="button" onclick="switchTab('students'); openAddStudentForm();"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"/></svg>Add Student<span>New admission</span></button>
+          <button class="quick-btn" type="button" onclick="switchTab('attend')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 16l2 2 4-4"/></svg>Mark Attendance<span>Today&rsquo;s register</span></button>
+          <button class="quick-btn" type="button" onclick="switchTab('content')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3M9 12h6M9 16h6"/></svg>Notes &amp; MCQs<span>Publish content</span></button>
+          <button class="quick-btn" type="button" onclick="switchTab('fees')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Record Fee<span>Payment or receipt</span></button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Class & Batch Breakdown</div>
-        <div id="classSummaryBox" class="item-meta">No students loaded yet.</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Needs Attention</div>
+          <p class="card-sub">Things worth checking today.</p>
+          <div id="needsAttentionBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Activity</div>
+          <p class="card-sub">Latest receipts and marks.</p>
+          <div id="recentActivityBox"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">Class &amp; Batch Breakdown</div>
+        <div id="classSummaryBox">No students loaded yet.</div>
       </div>
     </section>
 
@@ -473,13 +388,16 @@
       </div>
 
       <div class="filter-bar">
-        <input id="studentSearch" type="search" placeholder="Search ID, student or phone..." oninput="renderStudents()" />
+        <div><label for="studentSearch">Search students</label>
+        <input id="studentSearch" type="search" placeholder="Search ID, student or phone..." oninput="renderStudents()" /></div>
+        <div><label for="studentBatchFilter">Batch</label>
         <select id="studentBatchFilter" onchange="renderStudents()">
           <option value="ALL">All Batches</option>
           <option value="Commerce Morning">Commerce Morning</option>
           <option value="Commerce Evening">Commerce Evening</option>
           <option value="Personal Tuition">Personal Tuition</option>
-        </select>
+        </select></div>
+        <div><label for="studentClassFilter">Class</label>
         <select id="studentClassFilter" onchange="renderStudents()">
           <option value="ALL">All Classes (8–12)</option>
           <option value="Class 8">Class 8</option>
@@ -487,23 +405,25 @@
           <option value="Class 10">Class 10</option>
           <option value="Class 11">Class 11</option>
           <option value="Class 12">Class 12</option>
-        </select>
+        </select></div>
       </div>
+      <p class="count-line" id="studentsCount" aria-live="polite"></p>
 
       <div id="studentFormCard" class="card hidden">
         <div class="card-title" id="studentFormTitle">Add New Student</div>
         <form id="studentForm" onsubmit="saveStudent(event)">
           <div class="form-grid cols-2">
             <div>
-              <label>Student ID *</label>
-              <input id="stuId" required placeholder="e.g., CE2026-002" />
+              <label for="stuId">Student ID *</label>
+              <input id="stuId" required pattern="[A-Za-z0-9][A-Za-z0-9-]*" placeholder="e.g., CE2026-002" />
+              <p class="hint" id="stuIdHint">Letters, numbers and hyphens. The ID is locked after creation.</p>
             </div>
             <div>
-              <label>Full Name *</label>
-              <input id="stuName" required placeholder="e.g., Ananya Das" />
+              <label for="stuName">Full Name *</label>
+              <input id="stuName" required placeholder="Student full name" />
             </div>
             <div>
-              <label>Class / Grade *</label>
+              <label for="stuClass">Class / Grade *</label>
               <select id="stuClass">
                 <option value="Class 8">Class 8</option>
                 <option value="Class 9">Class 9</option>
@@ -513,7 +433,7 @@
               </select>
             </div>
             <div>
-              <label>Board *</label>
+              <label for="stuBoard">Board *</label>
               <select id="stuBoard">
                 <option value="CBSE">CBSE</option>
                 <option value="ASSEB / AHSEC">ASSEB / AHSEC</option>
@@ -521,27 +441,28 @@
               </select>
             </div>
             <div>
-              <label>Batch / Tuition Type *</label>
+              <label for="stuBatch">Batch / Tuition Type *</label>
               <input id="stuBatch" required value="Commerce Morning" placeholder="Commerce Morning or Personal Tuition" />
             </div>
             <div>
-              <label>Student Phone *</label>
+              <label for="stuPhone">Student Phone *</label>
               <input id="stuPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
             </div>
             <div>
-              <label>Parent WhatsApp Number *</label>
+              <label for="stuParentPhone">Parent WhatsApp Number *</label>
               <input id="stuParentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543211" />
             </div>
             <div>
-              <label>Student Portal PIN (4–6 digits) *</label>
-              <input id="stuPin" required pattern="[0-9]{4,6}" maxlength="6" placeholder="4-digit PIN" />
+              <label for="stuPin">Student Portal PIN (4–6 digits) *</label>
+              <input id="stuPin" type="password" inputmode="numeric" autocomplete="off" required pattern="[0-9]{4,6}" maxlength="6" placeholder="4–6 digit PIN" />
+              <p class="hint">Shown masked in student lists. Share it only with the student.</p>
             </div>
             <div>
-              <label>Admission Date *</label>
+              <label for="stuAdmissionDate">Admission Date *</label>
               <input id="stuAdmissionDate" type="date" required />
             </div>
             <div>
-              <label>Status *</label>
+              <label for="stuStatus">Status *</label>
               <select id="stuStatus">
                 <option value="Active" selected>Active</option>
                 <option value="Inactive">Inactive</option>
@@ -562,10 +483,13 @@
     <!-- ATTENDANCE TAB -->
     <section id="tab-attend" class="hidden">
       <div class="section-head">
-        <h1 class="section-title">Attendance</h1>
-        <input id="attDate" type="date" style="max-width:170px;" onchange="renderAttendance()" />
+        <div><h1 class="section-title">Attendance</h1>
+        <p class="view-sub">Active students in the selected class. Each tap saves immediately to the Google Sheet.</p></div>
       </div>
       <div class="filter-bar">
+        <div><label for="attDate">Date</label>
+        <input id="attDate" type="date" onchange="renderAttendance()" /></div>
+        <div><label for="attClassFilter">Class</label>
         <select id="attClassFilter" onchange="renderAttendance()">
           <option value="ALL">All Classes (8–12)</option>
           <option value="Class 8">Class 8</option>
@@ -573,9 +497,13 @@
           <option value="Class 10">Class 10</option>
           <option value="Class 11">Class 11</option>
           <option value="Class 12">Class 12</option>
-        </select>
+        </select></div>
+        <div><span aria-hidden="true" style="display:block;height:26px;"></span>
+        <button class="btn btn-navy" type="button" style="width:100%;" onclick="markAllPresent()">Mark all shown present</button></div>
       </div>
-      <div id="attendanceList"></div>
+      <p class="count-line" id="attInfo" aria-live="polite"></p>
+      <p class="save-status" id="attSaveStatus" aria-live="polite"><span class="status-dot"></span><span>Ready</span></p>
+      <div id="attendanceList" style="margin-top:12px;"></div>
     </section>
 
     <!-- CONTENT TAB: LESSON NOTES & MCQ TESTS -->
@@ -585,19 +513,19 @@
       </div>
 
       <div class="subtab-bar">
-        <button id="subtab-notes" class="subtab-btn active" type="button" onclick="switchContentSubtab('notes')">Lesson Notes</button>
-        <button id="subtab-mcqs" class="subtab-btn" type="button" onclick="switchContentSubtab('mcqs')">MCQ Tests</button>
+        <button id="subtab-notes" class="subtab-btn active" type="button" aria-selected="true" onclick="switchContentSubtab('notes')">Lesson Notes</button>
+        <button id="subtab-mcqs" class="subtab-btn" type="button" aria-selected="false" onclick="switchContentSubtab('mcqs')">MCQ Tests</button>
       </div>
 
       <!-- LESSON NOTES PANEL -->
       <div id="panel-notes">
         <div class="card">
           <div class="card-title">Add Lesson-Wise Note</div>
-          <p class="item-meta" style="margin-bottom:10px;">Leave Allowed Student IDs blank (or enter specific IDs) so only unlocked students can view the note.</p>
+          <p class="form-note">Choose exactly who can see this note. Nothing is visible to students until you pick an audience.</p>
           <form id="noteForm" onsubmit="saveNote(event)">
             <div class="form-grid cols-2">
               <div>
-                <label>Class / Grade *</label>
+                <label for="noteClass">Class / Grade *</label>
                 <select id="noteClass">
                   <option value="Class 8">Class 8</option>
                   <option value="Class 9">Class 9</option>
@@ -607,7 +535,7 @@
                 </select>
               </div>
               <div>
-                <label>Subject *</label>
+                <label for="noteSubject">Subject *</label>
                 <select id="noteSubject">
                   <option value="Accountancy">Accountancy</option>
                   <option value="Business Studies">Business Studies</option>
@@ -619,19 +547,28 @@
                 </select>
               </div>
               <div style="grid-column: 1 / -1;">
-                <label>Lesson / Chapter Title *</label>
+                <label for="noteTitle">Lesson / Chapter Title *</label>
                 <input id="noteTitle" required placeholder="e.g., Partnership Fundamentals Summary" />
               </div>
               <div style="grid-column: 1 / -1;">
-                <label>Drive Link or Note Content *</label>
+                <label for="noteLink">Drive Link or Note Content *</label>
                 <textarea id="noteLink" rows="3" required placeholder="Paste Google Drive PDF link or type key lesson notes..."></textarea>
               </div>
               <div>
-                <label>Allowed Batches (Optional, comma-separated or ALL)</label>
-                <input id="noteBatches" placeholder="Leave blank for individual student unlock" />
+                <label for="noteAudience">Who can see this note? *</label>
+                <select id="noteAudience" onchange="syncAudienceFields('note')">
+                  <option value="locked" selected>Nobody yet — unlock students later</option>
+                  <option value="batches">Selected batches</option>
+                  <option value="students">Selected students</option>
+                  <option value="everyone">Everyone</option>
+                </select>
               </div>
-              <div>
-                <label>Allowed Student IDs (Comma-separated)</label>
+              <div id="noteBatchesWrap" class="hidden">
+                <label for="noteBatches">Batch names (comma-separated) *</label>
+                <input id="noteBatches" placeholder="e.g., Commerce Morning, Commerce Evening" />
+              </div>
+              <div id="noteStudentIdsWrap" class="hidden">
+                <label for="noteStudentIds">Student IDs (comma-separated) *</label>
                 <input id="noteStudentIds" placeholder="e.g., CE2026-001, CE2026-002" />
               </div>
             </div>
@@ -651,7 +588,7 @@
           <form id="mcqForm" onsubmit="saveMcqTest(event)">
             <div class="form-grid cols-2">
               <div>
-                <label>Class / Grade *</label>
+                <label for="mcqClass">Class / Grade *</label>
                 <select id="mcqClass">
                   <option value="Class 8">Class 8</option>
                   <option value="Class 9">Class 9</option>
@@ -661,7 +598,7 @@
                 </select>
               </div>
               <div>
-                <label>Subject *</label>
+                <label for="mcqSubject">Subject *</label>
                 <select id="mcqSubject">
                   <option value="Accountancy">Accountancy</option>
                   <option value="Business Studies">Business Studies</option>
@@ -673,19 +610,28 @@
                 </select>
               </div>
               <div>
-                <label>Test Title *</label>
+                <label for="mcqTitle">Test Title *</label>
                 <input id="mcqTitle" required placeholder="e.g., Accountancy Practice Quiz 2" />
               </div>
               <div>
-                <label>Duration (Minutes) *</label>
+                <label for="mcqDuration">Duration (Minutes) *</label>
                 <input id="mcqDuration" type="number" min="1" value="15" required />
               </div>
               <div>
-                <label>Allowed Batches (Optional or ALL)</label>
-                <input id="mcqBatches" placeholder="Leave blank for individual student unlock" />
+                <label for="mcqAudience">Who can take this test? *</label>
+                <select id="mcqAudience" onchange="syncAudienceFields('mcq')">
+                  <option value="locked" selected>Nobody yet — unlock students later</option>
+                  <option value="batches">Selected batches</option>
+                  <option value="students">Selected students</option>
+                  <option value="everyone">Everyone</option>
+                </select>
               </div>
-              <div>
-                <label>Allowed Student IDs (Comma-separated)</label>
+              <div id="mcqBatchesWrap" class="hidden">
+                <label for="mcqBatches">Batch names (comma-separated) *</label>
+                <input id="mcqBatches" placeholder="e.g., Commerce Morning, Commerce Evening" />
+              </div>
+              <div id="mcqStudentIdsWrap" class="hidden">
+                <label for="mcqStudentIds">Student IDs (comma-separated) *</label>
                 <input id="mcqStudentIds" placeholder="e.g., CE2026-001" />
               </div>
             </div>
@@ -724,11 +670,11 @@
         <form id="marksForm" onsubmit="saveMark(event)">
           <div class="form-grid cols-2">
             <div>
-              <label>Student *</label>
+              <label for="markStudent">Student *</label>
               <select id="markStudent" required></select>
             </div>
             <div>
-              <label>Subject *</label>
+              <label for="markSubject">Subject *</label>
               <select id="markSubject" required>
                 <option value="Accountancy">Accountancy</option>
                 <option value="Business Studies">Business Studies</option>
@@ -740,21 +686,27 @@
               </select>
             </div>
             <div>
-              <label>Exam / Test Title *</label>
+              <label for="markExam">Exam / Test Title *</label>
               <input id="markExam" required placeholder="Unit Test 2" />
             </div>
             <div>
-              <label>Marks Obtained / Max Marks *</label>
-              <div style="display:flex; gap:8px;">
-                <input id="markScore" type="number" step="0.5" min="0" required placeholder="44" />
-                <input id="markMax" type="number" step="0.5" min="1" required value="50" />
-              </div>
+              <label for="markScore">Marks Obtained *</label>
+              <input id="markScore" type="number" step="0.5" min="0" required placeholder="44" />
+            </div>
+            <div>
+              <label for="markMax">Maximum Marks *</label>
+              <input id="markMax" type="number" step="0.5" min="1" required value="50" />
+            </div>
+            <div>
+              <label for="markDate">Exam Date *</label>
+              <input id="markDate" type="date" required />
             </div>
             <div style="grid-column: 1 / -1;">
-              <label>Remarks (Optional)</label>
+              <label for="markRemarks">Remarks (Optional)</label>
               <input id="markRemarks" placeholder="e.g., Strong conceptual clarity" />
             </div>
           </div>
+          <div class="form-error" id="marksError" role="alert"></div>
           <div style="margin-top:12px;">
             <button class="btn btn-primary" type="submit">Save Marks</button>
           </div>
@@ -771,26 +723,28 @@
 
       <div class="card">
         <div class="card-title">Record Fee Entry / Payment</div>
+        <div class="field-note hidden" id="feeFormNote"></div>
         <form id="feeForm" onsubmit="saveFeePayment(event)">
           <div class="form-grid cols-2">
             <div>
-              <label>Student *</label>
+              <label for="feeStudent">Student *</label>
               <select id="feeStudent" required></select>
             </div>
             <div>
-              <label>Month / Period *</label>
-              <input id="feeMonth" required placeholder="e.g., December 2026" />
+              <label for="feeMonth">Month / Period *</label>
+              <input id="feeMonth" type="month" required />
+              <p class="hint">Stored in the sheet as a month name and year, matching existing records.</p>
             </div>
             <div>
-              <label>Amount Due (₹) *</label>
+              <label for="feeDue">Amount Due (₹) *</label>
               <input id="feeDue" type="number" min="0" required value="2000" />
             </div>
             <div>
-              <label>Amount Paid (₹) *</label>
+              <label for="feePaid">Amount Paid (₹) *</label>
               <input id="feePaid" type="number" min="0" required value="2000" />
             </div>
             <div>
-              <label>Payment Mode</label>
+              <label for="feeMode">Payment Mode</label>
               <select id="feeMode">
                 <option value="UPI">UPI</option>
                 <option value="Cash">Cash</option>
@@ -798,12 +752,14 @@
               </select>
             </div>
             <div>
-              <label>Payment Date *</label>
+              <label for="feeDate">Payment Date *</label>
               <input id="feeDate" type="date" required />
             </div>
           </div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-gold" type="submit">Save Fee & Receipt</button>
+          <div class="form-error" id="feesError" role="alert"></div>
+          <div class="actions-row" style="margin-top:12px;">
+            <button class="btn btn-gold" type="submit" id="feeSubmitBtn">Save Fee &amp; Receipt</button>
+            <button class="btn btn-soft hidden" type="button" id="feeCancelEditBtn" onclick="cancelFeeEdit()">Cancel update</button>
           </div>
         </form>
       </div>
@@ -816,6 +772,7 @@
       <div class="card">
         <div class="card-title">Fee Receipts Ledger</div>
         <div id="feeHistoryList"></div>
+        <div class="ledger-foot" id="feeTotals"></div>
       </div>
     </section>
 
@@ -826,7 +783,8 @@
       </div>
       <div class="card">
         <div class="card-title">Google Sheets Live Sync</div>
-        <p class="item-meta">Connected to your Commerce Edge Database Web App. Pull anytime to fetch new MCQ submissions or sheet edits.</p>
+        <p class="form-note">Data lives in your Google Sheet and is loaded through the Commerce Edge backend. Refresh to fetch new MCQ submissions or sheet edits.</p>
+        <div class="field-note"><strong>Backup warning:</strong> the JSON backup contains student names and phone numbers. Keep it somewhere private. PINs are left out of the export. There is no restore button yet, so treat the backup as a record, not a one-tap recovery.</div>
         <div class="actions-row" style="margin-top:10px;">
           <button class="btn btn-primary" type="button" onclick="pullFromCloud()">Refresh from Google Sheets</button>
           <button class="btn btn-soft" type="button" onclick="downloadBackup()">Download JSON Backup</button>
@@ -836,7 +794,7 @@
   </main>
 
   <!-- STUDENT PROFILE & INDIVIDUAL UNLOCK MODAL -->
-  <div id="studentAnalyticsModal" class="modal-backdrop" onclick="if(event.target===this) closeStudentAnalytics()">
+  <div id="studentAnalyticsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="saName" onclick="if(event.target===this) closeStudentAnalytics()">
     <div class="modal-box">
       <div class="item-top">
         <div>
@@ -851,13 +809,15 @@
   </div>
 
   <!-- WHATSAPP MODAL -->
-  <div id="waModal" class="modal-backdrop" onclick="if(event.target===this) closeWaModal()">
+  <div id="waModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="waModalTitle" onclick="if(event.target===this) closeWaModal()">
     <div class="modal-box">
       <div class="item-top">
         <div class="card-title" id="waModalTitle" style="margin:0;">WhatsApp Message</div>
         <button class="btn btn-soft btn-sm" type="button" onclick="closeWaModal()">Close</button>
       </div>
-      <textarea id="waMessageText" rows="9" style="margin-top:10px; font-size:13px;"></textarea>
+      <label for="waMessageText">Message preview</label>
+      <p class="hint" id="waRecipient"></p>
+      <textarea id="waMessageText" rows="9" style="margin-top:8px; font-size:14px;"></textarea>
       <div class="actions-row" style="margin-top:12px;">
         <a id="waSendLink" class="btn btn-wa" target="_blank" rel="noopener">Open WhatsApp</a>
         <button class="btn btn-soft" type="button" onclick="copyWaText()">Copy Text</button>
@@ -867,13 +827,13 @@
 
   <!-- RAISED IPHONE-FRIENDLY BOTTOM NAVIGATION (NO EMOJIS) -->
   <nav class="bottom-nav" aria-label="Primary navigation">
-    <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')">Home</button>
-    <button id="nav-students" class="nav-btn" type="button" onclick="switchTab('students')">Students</button>
-    <button id="nav-attend" class="nav-btn" type="button" onclick="switchTab('attend')">Attend</button>
-    <button id="nav-content" class="nav-btn" type="button" onclick="switchTab('content')">Notes/MCQ</button>
-    <button id="nav-marks" class="nav-btn" type="button" onclick="switchTab('marks')">Marks</button>
-    <button id="nav-fees" class="nav-btn" type="button" onclick="switchTab('fees')">Fees</button>
-    <button id="nav-reports" class="nav-btn" type="button" onclick="switchTab('reports')">Sync</button>
+    <button id="nav-home" class="nav-btn active" type="button" aria-current="page" onclick="switchTab('home')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>Home</span></button>
+    <button id="nav-students" class="nav-btn" type="button" onclick="switchTab('students')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18.5 14.5c1.7.8 2.5 2.4 2.5 5.5"/></svg><span>Students</span></button>
+    <button id="nav-attend" class="nav-btn" type="button" onclick="switchTab('attend')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 16l2 2 4-4"/></svg><span>Attend</span></button>
+    <button id="nav-content" class="nav-btn" type="button" onclick="switchTab('content')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3M9 12h6M9 16h6"/></svg><span>Notes/MCQ</span></button>
+    <button id="nav-marks" class="nav-btn" type="button" onclick="switchTab('marks')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-8"/></svg><span>Marks</span></button>
+    <button id="nav-fees" class="nav-btn" type="button" onclick="switchTab('fees')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Fees</span></button>
+    <button id="nav-reports" class="nav-btn" type="button" onclick="switchTab('reports')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg><span>Sync</span></button>
   </nav>
 </div>
 
@@ -894,9 +854,73 @@ const state = {
 let adminKey = "";
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function makeId(prefix) {
+  const rand = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID().slice(0, 8)
+    : Math.random().toString(36).slice(2, 10);
+  return `${prefix}-${Date.now().toString(36)}-${rand}`;
+}
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+function money(v) { return "₹" + num(v).toLocaleString("en-IN"); }
+function maskPhone(v) {
+  const d = String(v || "").replace(/\D/g, "");
+  return d.length >= 4 ? "••••••" + d.slice(-4) : "••••";
+}
+function maskPin(v) { return "•".repeat(Math.max(4, String(v || "").length)); }
+const revealedStudents = new Set();
+function audienceSummary(row) {
+  const ids = parseIdList(row.Allowed_Student_IDs);
+  const batches = parseIdList(row.Allowed_Batches);
+  if (ids.includes("ALL") || batches.includes("ALL")) return "Everyone";
+  const parts = [];
+  if (batches.length) parts.push("Batches: " + batches.join(", "));
+  if (ids.length) parts.push(ids.length + " selected student" + (ids.length === 1 ? "" : "s"));
+  return parts.length ? parts.join(" • ") : "Nobody yet — locked";
+}
+function syncAudienceFields(prefix) {
+  const type = document.getElementById(prefix + "Audience").value;
+  document.getElementById(prefix + "BatchesWrap").classList.toggle("hidden", type !== "batches");
+  document.getElementById(prefix + "StudentIdsWrap").classList.toggle("hidden", type !== "students");
+}
+function readAudience(prefix) {
+  const type = document.getElementById(prefix + "Audience").value;
+  if (type === "everyone") return { Allowed_Batches: "ALL", Allowed_Student_IDs: "" };
+  if (type === "batches") {
+    const batches = parseIdList(document.getElementById(prefix + "Batches").value);
+    if (!batches.length) throw new Error("Enter at least one batch name, or choose a different audience.");
+    const known = new Set(state.Students.map((x) => String(x.Batch || "")).filter(Boolean));
+    const unknown = batches.filter((b) => known.size && !known.has(b));
+    if (unknown.length && !confirm("These batches do not match any current student batch: " + unknown.join(", ") + ". Publish anyway?")) {
+      throw new Error("Publish cancelled. Check the batch names.");
+    }
+    return { Allowed_Batches: batches.join(", "), Allowed_Student_IDs: "" };
+  }
+  if (type === "students") {
+    const ids = parseIdList(document.getElementById(prefix + "StudentIds").value);
+    if (!ids.length) throw new Error("Enter at least one student ID, or choose a different audience.");
+    const known = new Set(state.Students.map((x) => String(x.Student_ID)));
+    const unknown = ids.filter((id) => !known.has(id));
+    if (unknown.length) throw new Error("Unknown student ID(s): " + unknown.join(", ") + ". Check and try again.");
+    return { Allowed_Batches: "", Allowed_Student_IDs: ids.join(", ") };
+  }
+  return { Allowed_Batches: "", Allowed_Student_IDs: "" };
+}
+function showFormError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("show", Boolean(msg));
 }
 function generatePin() {
+  const buf = new Uint32Array(1);
+  if (window.crypto && crypto.getRandomValues) {
+    crypto.getRandomValues(buf);
+    return String(1000 + (buf[0] % 9000));
+  }
   return String(Math.floor(1000 + Math.random() * 9000));
 }
 function escapeHtml(str) {
@@ -912,13 +936,23 @@ function setSyncStatus(mode, text) {
   label.textContent = text;
 }
 
-function lockAdminSession() {
+function lockAdminSession(askFirst = true) {
+  if (askFirst && adminKey && !confirm("Lock the admin panel? You will need your admin key to sign in again.")) return;
   adminKey = "";
-  localStorage.removeItem(ADMIN_KEY_STORAGE);
+  try { sessionStorage.removeItem(ADMIN_KEY_STORAGE); } catch (_) {}
+  try { localStorage.removeItem(ADMIN_KEY_STORAGE); } catch (_) {}
+  Object.keys(state).forEach((k) => { state[k] = []; });
+  revealedStudents.clear();
+  document.querySelectorAll("form").forEach((f) => f.reset());
+  ["studentsList","attendanceList","notesList","mcqTestsList","mcqResultsList","marksList",
+   "pendingFeeList","feeHistoryList","classSummaryBox","needsAttentionBox","recentActivityBox",
+   "saBody","saActions"].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = ""; });
+  closeStudentAnalytics(); closeWaModal(); closeStudentForm();
   document.getElementById("appShell").classList.add("hidden");
   document.getElementById("authGate").classList.remove("hidden");
   document.getElementById("adminPassInput").value = "";
   document.getElementById("authError").style.display = "none";
+  setSyncStatus("warn", "Not synced yet");
 }
 
 function showAuthError(msg) {
@@ -928,13 +962,27 @@ function showAuthError(msg) {
 }
 
 async function apiPost(payload) {
-  const res = await fetch(SYNC_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
-  const text = await res.text();
-  return JSON.parse(text);
+  const controller = ("AbortController" in window) ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+  try {
+    const res = await fetch(SYNC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    });
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch (_) { throw new Error("The backend returned an unreadable response."); }
+    if (!json || typeof json !== "object" || Array.isArray(json)) throw new Error("The backend returned an unexpected response.");
+    if (!res.ok && json.ok === undefined) throw new Error("Backend request failed (HTTP " + res.status + ").");
+    return json;
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("The backend took too long to respond. Check your connection and try again.");
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 async function handleAdminLogin(e) {
@@ -942,23 +990,19 @@ async function handleAdminLogin(e) {
   const keyInput = document.getElementById("adminPassInput").value.trim();
   const btn = document.getElementById("adminLoginBtn");
   document.getElementById("authError").style.display = "none";
-
   if (!keyInput) return;
   btn.disabled = true;
   btn.textContent = "Verifying...";
-
   try {
-    const json = await apiPost({
-      action: "adminSnapshot",
-      adminKey: keyInput
-    });
-    if (!json || !json.ok) {
-      showAuthError((json && json.error) || "Invalid Admin Key.");
+    const json = await apiPost({ action: "adminSnapshot", adminKey: keyInput });
+    if (!json.ok) {
+      showAuthError(json.error || "Invalid Admin Key. Check for typos or extra spaces and try again.");
       return;
     }
     adminKey = keyInput;
-    localStorage.setItem(ADMIN_KEY_STORAGE, adminKey);
-    Object.assign(state, json.data || {});
+    try { sessionStorage.setItem(ADMIN_KEY_STORAGE, adminKey); } catch (_) {}
+    try { localStorage.removeItem(ADMIN_KEY_STORAGE); } catch (_) {}
+    applySnapshot(json.data);
     document.getElementById("authGate").classList.add("hidden");
     document.getElementById("appShell").classList.remove("hidden");
     setSyncStatus("ok", "Sheet Synced");
@@ -969,6 +1013,10 @@ async function handleAdminLogin(e) {
     btn.disabled = false;
     btn.textContent = "Unlock Admin Panel";
   }
+}
+function applySnapshot(data) {
+  const d = (data && typeof data === "object") ? data : {};
+  Object.keys(state).forEach((k) => { state[k] = Array.isArray(d[k]) ? d[k] : []; });
 }
 
 let currentTab = "home";
@@ -1014,25 +1062,25 @@ function mergeUpsertedRowsLocal(sheetName, rows) {
 }
 
 async function performPullFromCloud() {
-  if (!adminKey) return;
+  if (!adminKey) return false;
   setSyncStatus("warn", "Syncing...");
   try {
-    const json = await apiPost({
-      action: "adminSnapshot",
-      adminKey: adminKey
-    });
-    if (!json || !json.ok) {
-      if (String(json && json.error).toLowerCase().includes("unauthorized")) {
-        lockAdminSession();
-        return;
+    const json = await apiPost({ action: "adminSnapshot", adminKey: adminKey });
+    if (!json.ok) {
+      if (String(json.error || "").toLowerCase().includes("unauthorized")) {
+        lockAdminSession(false);
+        showAuthError("Your session is no longer authorised. Sign in again.");
+        return false;
       }
-      throw new Error((json && json.error) || "Sync failed");
+      throw new Error(json.error || "Sync failed");
     }
-    Object.assign(state, json.data || {});
+    applySnapshot(json.data);
     setSyncStatus("ok", "Sheet Synced");
     renderAll();
+    return true;
   } catch (err) {
     setSyncStatus("err", "Sync Error");
+    return false;
   }
 }
 
@@ -1047,24 +1095,40 @@ function pullFromCloud() {
 }
 
 function upsertSheetRows(sheetName, rows) {
+  const keyMap = {
+    Students: "Student_ID", Attendance: "Record_ID", Marks: "Record_ID",
+    Fees: "Receipt_ID", Notes_Access: "Note_ID", MCQ_Tests: "Test_ID",
+    MCQ_Results: "Submission_ID"
+  };
+  const key = keyMap[sheetName];
+  const prior = rows.map((incoming) => {
+    const idx = key ? state[sheetName].findIndex((r) => String(r[key]) === String(incoming[key])) : -1;
+    return { id: incoming[key], existed: idx >= 0, row: idx >= 0 ? state[sheetName][idx] : null };
+  });
   mergeUpsertedRowsLocal(sheetName, rows);
   renderActiveTab(currentTab);
   setSyncStatus("warn", "Saving...");
-
   return enqueueSyncTask(async () => {
     try {
       const json = await apiPost({
-        action: "upsertRows",
-        adminKey: adminKey,
-        sheetName: sheetName,
-        rows: rows
+        action: "upsertRows", adminKey: adminKey, sheetName: sheetName, rows: rows
       });
-      if (!json || !json.ok) throw new Error((json && json.error) || "Save failed");
+      if (!json.ok) throw new Error(json.error || "Save failed");
       pendingPullRequested = false;
-      await performPullFromCloud();
+      const pulled = await performPullFromCloud();
+      if (!pulled) setSyncStatus("warn", "Saved — refresh pending");
+      return true;
     } catch (err) {
+      // Roll back the optimistic local change so phantom rows do not linger.
+      prior.forEach((p) => {
+        const idx = state[sheetName].findIndex((r) => String(r[key]) === String(p.id));
+        if (p.existed && idx >= 0) state[sheetName][idx] = p.row;
+        else if (!p.existed && idx >= 0) state[sheetName].splice(idx, 1);
+      });
+      renderActiveTab(currentTab);
       setSyncStatus("err", "Save Error");
-      alert("Could not save to Google Sheet: " + (err.message || err));
+      alert("Could not save to Google Sheet: " + (err.message || err) + "\nYour change was not saved. Please try again.");
+      return false;
     }
   });
 }
@@ -1073,7 +1137,10 @@ function switchTab(tabName) {
   currentTab = tabName;
   ["home", "students", "attend", "content", "marks", "fees", "reports"].forEach((t) => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-    document.getElementById("nav-" + t).classList.toggle("active", t === tabName);
+    const navBtn = document.getElementById("nav-" + t);
+    navBtn.classList.toggle("active", t === tabName);
+    if (t === tabName) navBtn.setAttribute("aria-current", "page");
+    else navBtn.removeAttribute("aria-current");
   });
   renderActiveTab(tabName);
 }
@@ -1083,6 +1150,8 @@ function switchContentSubtab(sub) {
   document.getElementById("panel-mcqs").classList.toggle("hidden", sub !== "mcqs");
   document.getElementById("subtab-notes").classList.toggle("active", sub === "notes");
   document.getElementById("subtab-mcqs").classList.toggle("active", sub === "mcqs");
+  document.getElementById("subtab-notes").setAttribute("aria-selected", String(sub === "notes"));
+  document.getElementById("subtab-mcqs").setAttribute("aria-selected", String(sub === "mcqs"));
 }
 
 /* STUDENTS */
@@ -1108,6 +1177,11 @@ function openAddStudentForm(stu = null) {
   document.getElementById("stuPin").value = stu ? stu.PIN : generatePin();
   document.getElementById("stuAdmissionDate").value = stu ? String(stu.Admission_Date || todayISO()).slice(0, 10) : todayISO();
   document.getElementById("stuStatus").value = stu ? stu.Status : "Active";
+  const idInput = document.getElementById("stuId");
+  idInput.readOnly = Boolean(stu);
+  document.getElementById("stuIdHint").textContent = stu
+    ? "Student ID is locked so attendance, marks and fee records stay linked."
+    : "Letters, numbers and hyphens. The ID is locked after creation.";
   card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -1123,9 +1197,13 @@ function closeStudentForm() {
 
 async function saveStudent(e) {
   e.preventDefault();
-  const isNew = !state.Students.some((s) => String(s.Student_ID) === document.getElementById("stuId").value.trim());
+  const id = document.getElementById("stuId").value.trim();
+  if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(id)) { alert("Student ID may only contain letters, numbers and hyphens."); return; }
+  const existing = state.Students.find((x) => String(x.Student_ID) === id);
+  const editingId = document.getElementById("stuId").readOnly ? id : null;
+  if (existing && !editingId) { alert("A student with ID " + id + " already exists. Use a different ID, or edit that student."); return; }
   const row = {
-    Student_ID: document.getElementById("stuId").value.trim(),
+    Student_ID: id,
     Full_Name: document.getElementById("stuName").value.trim(),
     Class_Grade: document.getElementById("stuClass").value,
     Board: document.getElementById("stuBoard").value,
@@ -1136,11 +1214,10 @@ async function saveStudent(e) {
     Admission_Date: document.getElementById("stuAdmissionDate").value,
     Status: document.getElementById("stuStatus").value
   };
+  const saved = await upsertSheetRows("Students", [row]);
+  if (!saved) return; // keep the form filled so nothing is lost
   closeStudentForm();
-  await upsertSheetRows("Students", [row]);
-  if (isNew) {
-    shareStudentLogin(row.Student_ID);
-  }
+  if (!existing) shareStudentLogin(row.Student_ID);
 }
 
 function parseIdList(raw) {
@@ -1150,121 +1227,95 @@ function parseIdList(raw) {
 async function toggleStudentNoteUnlock(studentId, noteId) {
   const note = state.Notes_Access.find((n) => String(n.Note_ID) === String(noteId));
   if (!note) return;
-  const ids = new Set(parseIdList(note.Allowed_Student_IDs).filter((x) => x !== "ALL"));
-  if (ids.has(studentId)) ids.delete(studentId);
-  else ids.add(studentId);
-  const updated = Object.assign({}, note, {
-    Allowed_Student_IDs: Array.from(ids).join(", ")
-  });
-  await upsertSheetRows("Notes_Access", [updated]);
-  openStudentAnalytics(studentId);
+  const ids = new Set(parseIdList(note.Allowed_Student_IDs));
+  if (ids.has("ALL") || parseIdList(note.Allowed_Batches).length) return; // group grant: not toggled per student
+  if (ids.has(studentId)) ids.delete(studentId); else ids.add(studentId);
+  const updated = Object.assign({}, note, { Allowed_Student_IDs: Array.from(ids).join(", ") });
+  if (await upsertSheetRows("Notes_Access", [updated])) openStudentAnalytics(studentId);
 }
 
 async function toggleStudentMcqUnlock(studentId, testId) {
   const test = state.MCQ_Tests.find((t) => String(t.Test_ID) === String(testId));
   if (!test) return;
-  const ids = new Set(parseIdList(test.Allowed_Student_IDs).filter((x) => x !== "ALL"));
-  if (ids.has(studentId)) ids.delete(studentId);
-  else ids.add(studentId);
-  const updated = Object.assign({}, test, {
-    Allowed_Student_IDs: Array.from(ids).join(", ")
-  });
-  await upsertSheetRows("MCQ_Tests", [updated]);
-  openStudentAnalytics(studentId);
+  const ids = new Set(parseIdList(test.Allowed_Student_IDs));
+  if (ids.has("ALL") || parseIdList(test.Allowed_Batches).length) return;
+  if (ids.has(studentId)) ids.delete(studentId); else ids.add(studentId);
+  const updated = Object.assign({}, test, { Allowed_Student_IDs: Array.from(ids).join(", ") });
+  if (await upsertSheetRows("MCQ_Tests", [updated])) openStudentAnalytics(studentId);
 }
 
+function accessRowHtml(kind, row, stu) {
+  const ids = parseIdList(row.Allowed_Student_IDs);
+  const batches = parseIdList(row.Allowed_Batches);
+  const groupGrant = ids.includes("ALL") || batches.includes("ALL") || batches.includes(stu.Batch);
+  const individual = ids.includes(String(stu.Student_ID));
+  const unlocked = groupGrant || individual;
+  const id = kind === "note" ? row.Note_ID : row.Test_ID;
+  const btn = groupGrant
+    ? `<button type="button" class="toggle-pill unlocked" disabled title="Unlocked for a whole group; change the audience on the content itself">Unlocked (group)</button>`
+    : `<button type="button" class="toggle-pill ${unlocked ? "unlocked" : "locked"}" data-action="toggle-${kind}" data-student-id="${escapeHtml(stu.Student_ID)}" data-row-id="${escapeHtml(id)}" aria-pressed="${unlocked}">${unlocked ? "Unlocked" : "Locked"}</button>`;
+  return `<div class="access-row"><div class="access-info">
+    <div class="access-title">${escapeHtml(row.Title)}</div>
+    <div class="access-sub">${escapeHtml(row.Class_Grade)} • ${escapeHtml(row.Subject)} • Audience: ${escapeHtml(audienceSummary(row))}</div>
+  </div>${btn}</div>`;
+}
 function openStudentAnalytics(studentId) {
-  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
+  const stu = state.Students.find((x) => String(x.Student_ID) === String(studentId));
   if (!stu) return;
-
   document.getElementById("saName").textContent = `${stu.Full_Name} (${stu.Student_ID})`;
-  document.getElementById("saSubMeta").textContent = `${stu.Class_Grade} • ${stu.Board} • ${stu.Batch} • PIN: ${stu.PIN}`;
-
+  document.getElementById("saSubMeta").textContent =
+    `${stu.Class_Grade} • ${stu.Board} • ${stu.Batch} • PIN: ${maskPin(stu.PIN)}`;
   const attRows = state.Attendance.filter((a) => String(a.Student_ID) === String(studentId));
   const present = attRows.filter((a) => a.Status === "Present").length;
   const attPct = attRows.length ? Math.round((present / attRows.length) * 100) + "%" : "—";
-
   const stuMarks = state.Marks.filter((m) => String(m.Student_ID) === String(studentId));
   const avgPct = stuMarks.length
-    ? Math.round(stuMarks.reduce((s, m) => s + (Number(m.Marks_Obtained) / Number(m.Max_Marks || 1)) * 100, 0) / stuMarks.length) + "%"
+    ? Math.round(stuMarks.reduce((sum, m) => sum + (num(m.Marks_Obtained) / Math.max(1, num(m.Max_Marks))) * 100, 0) / stuMarks.length) + "%"
     : "—";
-
   const stuFees = state.Fees.filter((f) => String(f.Student_ID) === String(studentId));
-  const totalBal = stuFees.reduce((s, f) => s + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
-
+  const totalBal = stuFees.reduce((sum, f) => sum + Math.max(0, num(f.Amount_Due) - num(f.Amount_Paid)), 0);
   const notesHtml = state.Notes_Access.length
-    ? state.Notes_Access.map((n) => {
-        const list = parseIdList(n.Allowed_Student_IDs);
-        const batches = parseIdList(n.Allowed_Batches);
-        const unlocked = list.includes("ALL") || list.includes(studentId) || batches.includes("ALL") || batches.includes(stu.Batch);
-        return `
-          <div class="access-row">
-            <div class="access-info">
-              <div class="access-title">${escapeHtml(n.Title)}</div>
-              <div class="access-sub">${escapeHtml(n.Class_Grade)} • ${escapeHtml(n.Subject)}</div>
-            </div>
-            <button type="button" class="toggle-pill ${unlocked ? "unlocked" : "locked"}" onclick="toggleStudentNoteUnlock('${stu.Student_ID}', '${n.Note_ID}')">
-              ${unlocked ? "Unlocked" : "Locked"}
-            </button>
-          </div>
-        `;
-      }).join("")
+    ? state.Notes_Access.map((n) => accessRowHtml("note", n, stu)).join("")
     : `<div class="item-meta">No lesson notes created yet.</div>`;
-
   const mcqsHtml = state.MCQ_Tests.length
-    ? state.MCQ_Tests.map((t) => {
-        const list = parseIdList(t.Allowed_Student_IDs);
-        const batches = parseIdList(t.Allowed_Batches);
-        const unlocked = list.includes("ALL") || list.includes(studentId) || batches.includes("ALL") || batches.includes(stu.Batch);
-        return `
-          <div class="access-row">
-            <div class="access-info">
-              <div class="access-title">${escapeHtml(t.Title)}</div>
-              <div class="access-sub">${escapeHtml(t.Class_Grade)} • ${escapeHtml(t.Subject)}</div>
-            </div>
-            <button type="button" class="toggle-pill ${unlocked ? "unlocked" : "locked"}" onclick="toggleStudentMcqUnlock('${stu.Student_ID}', '${t.Test_ID}')">
-              ${unlocked ? "Unlocked" : "Locked"}
-            </button>
-          </div>
-        `;
-      }).join("")
+    ? state.MCQ_Tests.map((t) => accessRowHtml("mcq", t, stu)).join("")
     : `<div class="item-meta">No MCQ tests created yet.</div>`;
-
   document.getElementById("saBody").innerHTML = `
     <div class="analytics-stat-grid">
-      <div class="mini-stat">
-        <div class="mini-stat-label">Attendance</div>
-        <div class="mini-stat-val">${attPct}</div>
-        <div class="item-meta">${present}/${attRows.length} days</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-stat-label">Exam Avg</div>
-        <div class="mini-stat-val">${avgPct}</div>
-        <div class="item-meta">${stuMarks.length} exams</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-stat-label">Fee Balance</div>
-        <div class="mini-stat-val">₹${totalBal}</div>
-        <div class="item-meta">${stuFees.length} entries</div>
-      </div>
+      <div class="mini-stat"><div class="mini-stat-label">Attendance</div>
+        <div class="mini-stat-val">${escapeHtml(attPct)}</div>
+        <div class="item-meta">${present}/${attRows.length} days</div></div>
+      <div class="mini-stat"><div class="mini-stat-label">Exam Avg</div>
+        <div class="mini-stat-val">${escapeHtml(avgPct)}</div>
+        <div class="item-meta">${stuMarks.length} exams</div></div>
+      <div class="mini-stat"><div class="mini-stat-label">Fee Balance</div>
+        <div class="mini-stat-val">${money(totalBal)}</div>
+        <div class="item-meta">${stuFees.length} entries</div></div>
     </div>
-    <div class="sub-block-title">Lesson Notes Access (Tap to Toggle)</div>
+    <div class="sub-block-title">Lesson Notes Access</div>
+    <p class="hint" style="margin-bottom:8px;">Tap Locked/Unlocked to change access for this student only. Group unlocks cannot be removed here.</p>
     ${notesHtml}
-    <div class="sub-block-title">MCQ Test Access (Tap to Toggle)</div>
-    ${mcqsHtml}
-  `;
-
+    <div class="sub-block-title">MCQ Test Access</div>
+    ${mcqsHtml}`;
   document.getElementById("saActions").innerHTML = `
-    <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${stu.Student_ID}')">Send Student Login</button>
-    <button class="btn btn-soft btn-sm" type="button" onclick="closeStudentAnalytics(); editStudentById('${escapeHtml(stu.Student_ID)}')">Edit Profile</button>
-  `;
-
-  document.getElementById("studentAnalyticsModal").classList.add("open");
+    <button class="btn btn-wa btn-sm" type="button" data-action="share-login" data-student-id="${escapeHtml(stu.Student_ID)}">Send Student Login</button>
+    <button class="btn btn-soft btn-sm" type="button" data-action="edit-student" data-student-id="${escapeHtml(stu.Student_ID)}">Edit Profile</button>`;
+  openModal("studentAnalyticsModal");
+}
+let lastFocusedEl = null;
+function openModal(id) {
+  lastFocusedEl = document.activeElement;
+  const modal = document.getElementById(id);
+  modal.classList.add("open");
+  const first = modal.querySelector("button, textarea, input, select, a[href]");
+  if (first) first.focus();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  if (lastFocusedEl && document.contains(lastFocusedEl)) lastFocusedEl.focus();
 }
 
-function closeStudentAnalytics() {
-  document.getElementById("studentAnalyticsModal").classList.remove("open");
-}
+function closeStudentAnalytics() { closeModal("studentAnalyticsModal"); }
 
 function buildWhatsAppUrl(phone, text) {
   const digits = String(phone || "").replace(/\D/g, "");
@@ -1280,12 +1331,11 @@ function openWhatsAppModal(title, phone, message) {
   link.onclick = () => {
     link.href = buildWhatsAppUrl(phone, document.getElementById("waMessageText").value);
   };
-  document.getElementById("waModal").classList.add("open");
+  document.getElementById("waRecipient").textContent = "Sending to WhatsApp number ending " + String(phone || "").replace(/\D/g, "").slice(-4) + ". Check the preview before opening WhatsApp.";
+  openModal("waModal");
 }
 
-function closeWaModal() {
-  document.getElementById("waModal").classList.remove("open");
-}
+function closeWaModal() { closeModal("waModal"); }
 
 function copyWaText() {
   navigator.clipboard?.writeText(document.getElementById("waMessageText").value);
@@ -1311,141 +1361,163 @@ function renderStudents() {
   const batchFilter = document.getElementById("studentBatchFilter")?.value || "ALL";
   const clsFilter = document.getElementById("studentClassFilter")?.value || "ALL";
   const box = document.getElementById("studentsList");
-
-  const filtered = state.Students.filter((s) => {
-    const matchBatch = batchFilter === "ALL" || String(s.Batch) === batchFilter;
-    const matchCls = clsFilter === "ALL" || String(s.Class_Grade) === clsFilter;
+  const filtered = state.Students.filter((x) => {
+    const matchBatch = batchFilter === "ALL" || String(x.Batch) === batchFilter;
+    const matchCls = clsFilter === "ALL" || String(x.Class_Grade) === clsFilter;
     const matchQ = !q
-      || String(s.Student_ID || "").toLowerCase().includes(q)
-      || String(s.Full_Name || "").toLowerCase().includes(q)
-      || String(s.Phone || "").includes(q)
-      || String(s.Parent_Phone || "").includes(q);
+      || String(x.Student_ID || "").toLowerCase().includes(q)
+      || String(x.Full_Name || "").toLowerCase().includes(q)
+      || String(x.Phone || "").includes(q)
+      || String(x.Parent_Phone || "").includes(q);
     return matchBatch && matchCls && matchQ;
   });
-
+  const countEl = document.getElementById("studentsCount");
+  if (countEl) countEl.textContent = filtered.length + " of " + state.Students.length + " students shown";
   if (!filtered.length) {
-    box.innerHTML = `<div class="card"><div class="item-meta">No students match the current filter.</div></div>`;
+    box.innerHTML = `<div class="empty-state"><strong>No students found</strong>${state.Students.length ? "Try a different search or filter." : "Add your first student to get started."}</div>`;
     return;
   }
-
-  box.innerHTML = filtered.map((s) => `
-    <div class="list-item">
-      <div class="item-top">
-        <div>
+  box.innerHTML = filtered.map((x) => {
+    const revealed = revealedStudents.has(String(x.Student_ID));
+    const initials = String(x.Full_Name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase();
+    return `<div class="list-item">
+      <div class="student-top">
+        <span class="avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+        <div style="flex:1;min-width:0;">
           <div class="item-name">
-            <span class="name-link" onclick="openStudentAnalytics('${s.Student_ID}')">${escapeHtml(s.Full_Name)}</span>
-            <span class="pill-tag">${escapeHtml(s.Student_ID)}</span>
-            <span class="pill-tag">${escapeHtml(s.Class_Grade)}</span>
+            <button type="button" class="name-link" data-action="open-student" data-student-id="${escapeHtml(x.Student_ID)}">${escapeHtml(x.Full_Name)}</button>
+            <span class="pill-tag">${escapeHtml(x.Student_ID)}</span>
+            <span class="pill-tag">${escapeHtml(x.Class_Grade)}</span>
           </div>
-          <div class="item-meta" style="margin-top:3px;">
-            Batch: <strong>${escapeHtml(s.Batch)}</strong> • Board: ${escapeHtml(s.Board)} • PIN: <strong>${escapeHtml(s.PIN)}</strong>
-          </div>
-          <div class="item-meta">
-            Student: ${escapeHtml(s.Phone)} • Parent WA: ${escapeHtml(s.Parent_Phone)}
-          </div>
+          <div class="item-meta" style="margin-top:3px;">Batch: <strong>${escapeHtml(x.Batch)}</strong> • Board: ${escapeHtml(x.Board)}</div>
         </div>
-        <span class="badge ${String(s.Status).toLowerCase() === "active" ? "badge-ok" : "badge-warn"}">${escapeHtml(s.Status)}</span>
+        <span class="badge ${String(x.Status).toLowerCase() === "active" ? "badge-ok" : "badge-warn"}">${escapeHtml(x.Status)}</span>
       </div>
-      <div class="actions-row">
-        <button class="btn btn-primary btn-sm" type="button" onclick="openStudentAnalytics('${s.Student_ID}')">Notes & Access</button>
-        <button class="btn btn-soft btn-sm" type="button" onclick="editStudentById('${escapeHtml(s.Student_ID)}')">Edit</button>
-        <button class="btn btn-wa btn-sm" type="button" onclick="shareStudentLogin('${s.Student_ID}')">Share Login</button>
+      <div class="contact-line">
+        <span>Student</span> ${revealed ? escapeHtml(x.Phone) : maskPhone(x.Phone)}
+        &nbsp;•&nbsp; <span>Parent WA</span> ${revealed ? escapeHtml(x.Parent_Phone) : maskPhone(x.Parent_Phone)}
+        &nbsp;•&nbsp; <span>PIN</span> ${revealed ? escapeHtml(x.PIN) : maskPin(x.PIN)}
       </div>
-    </div>
-  `).join("");
+      <div class="student-actions">
+        <button class="btn btn-navy btn-sm" type="button" data-action="open-student" data-student-id="${escapeHtml(x.Student_ID)}">Notes &amp; Access</button>
+        <button class="btn btn-soft btn-sm" type="button" data-action="toggle-reveal" data-student-id="${escapeHtml(x.Student_ID)}" aria-pressed="${revealed}">${revealed ? "Hide details" : "Show details"}</button>
+        <button class="btn btn-soft btn-sm" type="button" data-action="edit-student" data-student-id="${escapeHtml(x.Student_ID)}">Edit</button>
+        <button class="btn btn-wa btn-sm" type="button" data-action="share-login" data-student-id="${escapeHtml(x.Student_ID)}">Share Login</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
 /* SMOOTH ATTENDANCE TOGGLE */
+function setAttStatus(text, mode) {
+  const el = document.getElementById("attSaveStatus");
+  if (!el) return;
+  el.className = "save-status" + (mode ? " " + mode : "");
+  el.innerHTML = `<span class="status-dot"></span><span>${escapeHtml(text)}</span>`;
+}
+function shownAttendanceStudents() {
+  const clsFilter = document.getElementById("attClassFilter")?.value || "ALL";
+  return state.Students.filter((x) =>
+    String(x.Status || "Active").toLowerCase() === "active" &&
+    (clsFilter === "ALL" || String(x.Class_Grade) === clsFilter));
+}
 async function markAttendance(studentId, status) {
   const dateStr = document.getElementById("attDate").value || todayISO();
-  const stu = state.Students.find((s) => String(s.Student_ID) === String(studentId));
-  if (!stu) return;
-
-  const sw = document.getElementById("att-switch-" + studentId);
-  const badge = document.getElementById("att-badge-" + studentId);
-  if (sw) sw.setAttribute("data-state", status);
-  if (badge) {
-    badge.className = "badge " + (status === "Present" ? "badge-ok" : "badge-err");
-    badge.textContent = status;
+  if (dateStr > todayISO() && !confirm("This date is in the future. Mark attendance for " + dateStr + " anyway?")) {
+    renderAttendance(); return;
   }
-
-  const recId = `ATT-${dateStr}-${studentId}`;
-  await upsertSheetRows("Attendance", [{
-    Record_ID: recId,
-    Date: dateStr,
-    Student_ID: stu.Student_ID,
-    Full_Name: stu.Full_Name,
-    Batch: stu.Batch,
-    Status: status,
-    Remarks: ""
+  const stu = state.Students.find((x) => String(x.Student_ID) === String(studentId));
+  if (!stu) return;
+  setAttStatus("Saving " + stu.Full_Name + "…", "busy");
+  const saved = await upsertSheetRows("Attendance", [{
+    Record_ID: `ATT-${dateStr}-${stu.Student_ID}`,
+    Date: dateStr, Student_ID: stu.Student_ID, Full_Name: stu.Full_Name,
+    Batch: stu.Batch, Status: status, Remarks: ""
   }]);
+  setAttStatus(saved ? "Saved to Google Sheet" : "Not saved — please tap again", saved ? "" : "error");
+  renderAttendance();
+}
+async function markAllPresent() {
+  const dateStr = document.getElementById("attDate").value || todayISO();
+  if (dateStr > todayISO() && !confirm("This date is in the future. Mark everyone present for " + dateStr + " anyway?")) return;
+  const list = shownAttendanceStudents();
+  if (!list.length) return;
+  if (!confirm("Mark all " + list.length + " shown students present for " + dateStr + "? You can still change individual students afterwards.")) return;
+  setAttStatus("Saving attendance for " + list.length + " students…", "busy");
+  const saved = await upsertSheetRows("Attendance", list.map((stu) => ({
+    Record_ID: `ATT-${dateStr}-${stu.Student_ID}`,
+    Date: dateStr, Student_ID: stu.Student_ID, Full_Name: stu.Full_Name,
+    Batch: stu.Batch, Status: "Present", Remarks: ""
+  })));
+  setAttStatus(saved ? "Saved to Google Sheet" : "Not saved — please try again", saved ? "" : "error");
+  renderAttendance();
 }
 
 function renderAttendance() {
   const dateStr = document.getElementById("attDate").value || todayISO();
   const clsFilter = document.getElementById("attClassFilter")?.value || "ALL";
   const box = document.getElementById("attendanceList");
-
-  const list = state.Students.filter((s) => {
-    const active = String(s.Status || "Active").toLowerCase() === "active";
-    const matchCls = clsFilter === "ALL" || String(s.Class_Grade) === clsFilter;
-    return active && matchCls;
-  });
-
+  const list = shownAttendanceStudents();
+  const marked = list.filter((x) => state.Attendance.some((a) =>
+    String(a.Date).slice(0, 10) === dateStr && String(a.Student_ID) === String(x.Student_ID))).length;
+  const info = document.getElementById("attInfo");
+  if (info) info.textContent =
+    `Showing ${list.length} active student${list.length === 1 ? "" : "s"}${clsFilter === "ALL" ? " in all classes" : " in " + clsFilter} for ${dateStr} • ${marked} of ${list.length} marked`;
   if (!list.length) {
-    box.innerHTML = `<div class="card"><div class="item-meta">No active students for this filter.</div></div>`;
+    box.innerHTML = `<div class="empty-state"><strong>No active students</strong>There are no active students for this class filter.</div>`;
     return;
   }
-
-  box.innerHTML = list.map((s) => {
-    const rec = state.Attendance.find((a) => String(a.Date).slice(0, 10) === dateStr && String(a.Student_ID) === String(s.Student_ID));
+  box.innerHTML = list.map((x) => {
+    const rec = state.Attendance.find((a) => String(a.Date).slice(0, 10) === dateStr && String(a.Student_ID) === String(x.Student_ID));
     const status = rec ? rec.Status : "Unmarked";
     const badgeClass = status === "Present" ? "badge-ok" : status === "Absent" ? "badge-err" : "badge-warn";
-    return `
-      <div class="list-item">
-        <div class="item-top">
-          <div>
-            <div class="item-name">${escapeHtml(s.Full_Name)} <span class="pill-tag">${escapeHtml(s.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(s.Batch)}</span></div>
-            <div class="item-meta">ID: ${escapeHtml(s.Student_ID)}</div>
-          </div>
-          <span id="att-badge-${s.Student_ID}" class="badge ${badgeClass}">${escapeHtml(status)}</span>
-        </div>
+    return `<div class="list-item">
+      <div class="item-top">
         <div>
-          <div id="att-switch-${s.Student_ID}" class="att-switch" data-state="${escapeHtml(status)}">
-            <div class="att-thumb"></div>
-            <button class="att-opt" data-val="Present" type="button" onclick="markAttendance('${s.Student_ID}', 'Present')">Present</button>
-            <button class="att-opt" data-val="Absent" type="button" onclick="markAttendance('${s.Student_ID}', 'Absent')">Absent</button>
-          </div>
+          <div class="item-name">${escapeHtml(x.Full_Name)} <span class="pill-tag">${escapeHtml(x.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(x.Batch)}</span></div>
+          <div class="item-meta">ID: ${escapeHtml(x.Student_ID)}</div>
         </div>
+        <span class="badge ${badgeClass}">${escapeHtml(status)}</span>
       </div>
-    `;
+      <div class="att-switch" data-state="${escapeHtml(status)}" role="group" aria-label="Attendance for ${escapeHtml(x.Full_Name)}">
+        <div class="att-thumb"></div>
+        <button class="att-opt" data-val="Present" type="button" aria-pressed="${status === "Present"}"
+          data-action="mark-attendance" data-student-id="${escapeHtml(x.Student_ID)}" data-status="Present">Present</button>
+        <button class="att-opt" data-val="Absent" type="button" aria-pressed="${status === "Absent"}"
+          data-action="mark-attendance" data-student-id="${escapeHtml(x.Student_ID)}" data-status="Absent">Absent</button>
+      </div>
+    </div>`;
   }).join("");
 }
 
 /* LESSON NOTES */
 async function saveNote(e) {
   e.preventDefault();
-  const nextSeq = String(state.Notes_Access.length + 1).padStart(3, "0");
+  let audience;
+  try { audience = readAudience("note"); } catch (err) { alert(err.message); return; }
   const row = {
-    Note_ID: `NOTE-${nextSeq}-${Date.now().toString().slice(-4)}`,
+    Note_ID: makeId("NOTE"),
     Title: document.getElementById("noteTitle").value.trim(),
     Subject: document.getElementById("noteSubject").value,
     Class_Grade: document.getElementById("noteClass").value,
     Drive_Or_Content_Link: document.getElementById("noteLink").value.trim(),
-    Allowed_Batches: document.getElementById("noteBatches").value.trim(),
-    Allowed_Student_IDs: document.getElementById("noteStudentIds").value.trim(),
+    Allowed_Batches: audience.Allowed_Batches,
+    Allowed_Student_IDs: audience.Allowed_Student_IDs,
     Published_Date: todayISO(),
     Status: "Published"
   };
-  document.getElementById("noteForm").reset();
-  await upsertSheetRows("Notes_Access", [row]);
+  if (await upsertSheetRows("Notes_Access", [row])) {
+    document.getElementById("noteForm").reset();
+    document.getElementById("noteClass").value = "Class 12";
+    syncAudienceFields("note");
+  }
 }
 
 function renderNotes() {
   const box = document.getElementById("notesList");
   if (!box) return;
   if (!state.Notes_Access.length) {
-    box.innerHTML = `<div class="card"><div class="item-meta">No lesson notes added yet.</div></div>`;
+    box.innerHTML = `<div class="empty-state"><strong>No lesson notes yet</strong>Publish your first note using the form above.</div>`;
     return;
   }
   box.innerHTML = state.Notes_Access.slice().reverse().map((n) => `
@@ -1453,15 +1525,14 @@ function renderNotes() {
       <div class="item-top">
         <div>
           <div class="item-name">${escapeHtml(n.Title)} <span class="pill-tag">${escapeHtml(n.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(n.Subject)}</span></div>
-          <div class="item-meta" style="margin-top:4px;">Batches: ${escapeHtml(n.Allowed_Batches || "None")} • Students: ${escapeHtml(n.Allowed_Student_IDs || "None")}</div>
+          <div class="item-meta" style="margin-top:4px;">Audience: ${escapeHtml(audienceSummary(n))} • Published ${escapeHtml(String(n.Published_Date || "").slice(0, 10))}</div>
         </div>
         <span class="badge badge-ok">${escapeHtml(n.Status)}</span>
       </div>
       <div class="actions-row">
         <button class="btn btn-soft btn-sm" type="button" onclick="switchTab('students')">Assign to Students</button>
       </div>
-    </div>
-  `).join("");
+    </div>`).join("");
 }
 
 /* MCQ TESTS */
@@ -1475,66 +1546,66 @@ function addMcqQuestionBlock() {
   block.className = "list-item mcq-q-block";
   block.innerHTML = `
     <div class="item-top">
-      <div class="card-title" style="margin:0; font-size:13px;">Question ${idx}</div>
-      <button class="btn btn-danger btn-sm" type="button" onclick="this.closest('.mcq-q-block').remove()">Remove</button>
+      <div class="card-title" style="margin:0; font-size:15px;">Question ${idx}</div>
+      <button class="btn btn-danger btn-sm" type="button" data-action="remove-question">Remove</button>
     </div>
-    <div>
-      <label>Question Text *</label>
-      <input class="mq-text" required placeholder="Enter question..." />
+    <div style="margin-top:10px;">
+      <label for="mq-text-${idx}">Question Text *</label>
+      <input id="mq-text-${idx}" class="mq-text" required placeholder="Enter question..." />
     </div>
-    <div class="form-grid cols-2">
-      <div><label>Option 1 (Index 0) *</label><input class="mq-0" required placeholder="Option 1" /></div>
-      <div><label>Option 2 (Index 1) *</label><input class="mq-1" required placeholder="Option 2" /></div>
-      <div><label>Option 3 (Index 2) *</label><input class="mq-2" required placeholder="Option 3" /></div>
-      <div><label>Option 4 (Index 3) *</label><input class="mq-3" required placeholder="Option 4" /></div>
+    <div class="form-grid cols-2" style="margin-top:12px;">
+      <div><label for="mq-0-${idx}">Option 1 *</label><input id="mq-0-${idx}" class="mq-0" required placeholder="Option 1" /></div>
+      <div><label for="mq-1-${idx}">Option 2 *</label><input id="mq-1-${idx}" class="mq-1" required placeholder="Option 2" /></div>
+      <div><label for="mq-2-${idx}">Option 3 *</label><input id="mq-2-${idx}" class="mq-2" required placeholder="Option 3" /></div>
+      <div><label for="mq-3-${idx}">Option 4 *</label><input id="mq-3-${idx}" class="mq-3" required placeholder="Option 4" /></div>
     </div>
-    <div>
-      <label>Correct Option *</label>
-      <select class="mq-ans">
+    <div style="margin-top:12px;">
+      <label for="mq-ans-${idx}">Correct Option *</label>
+      <select id="mq-ans-${idx}" class="mq-ans" required>
+        <option value="" selected>Choose the correct option</option>
         <option value="0">Option 1</option>
         <option value="1">Option 2</option>
         <option value="2">Option 3</option>
         <option value="3">Option 4</option>
       </select>
-    </div>
-  `;
+    </div>`;
   container.appendChild(block);
 }
 
 async function saveMcqTest(e) {
   e.preventDefault();
   const blocks = Array.from(document.querySelectorAll(".mcq-q-block"));
-  if (!blocks.length) return;
-
+  if (!blocks.length) { alert("Add at least one question."); return; }
+  if (blocks.some((b) => b.querySelector(".mq-ans").value === "")) {
+    alert("Choose the correct option for every question before saving."); return;
+  }
+  let audience;
+  try { audience = readAudience("mcq"); } catch (err) { alert(err.message); return; }
   const questions = blocks.map((b) => ({
     q: b.querySelector(".mq-text").value.trim(),
-    options: [
-      b.querySelector(".mq-0").value.trim(),
-      b.querySelector(".mq-1").value.trim(),
-      b.querySelector(".mq-2").value.trim(),
-      b.querySelector(".mq-3").value.trim()
-    ],
+    options: [0,1,2,3].map((i) => b.querySelector(".mq-" + i).value.trim()),
     answer: Number(b.querySelector(".mq-ans").value)
   }));
-
-  const nextSeq = String(state.MCQ_Tests.length + 1).padStart(3, "0");
   const row = {
-    Test_ID: `TEST-${nextSeq}-${Date.now().toString().slice(-4)}`,
+    Test_ID: makeId("TEST"),
     Title: document.getElementById("mcqTitle").value.trim(),
     Subject: document.getElementById("mcqSubject").value,
     Class_Grade: document.getElementById("mcqClass").value,
-    Duration_Mins: Number(document.getElementById("mcqDuration").value || 15),
-    Allowed_Batches: document.getElementById("mcqBatches").value.trim(),
-    Allowed_Student_IDs: document.getElementById("mcqStudentIds").value.trim(),
+    Duration_Mins: Math.max(1, Math.round(num(document.getElementById("mcqDuration").value) || 15)),
+    Allowed_Batches: audience.Allowed_Batches,
+    Allowed_Student_IDs: audience.Allowed_Student_IDs,
     Questions_JSON: JSON.stringify(questions),
     Status: "Active"
   };
-
-  document.getElementById("mcqForm").reset();
-  document.getElementById("mcqQuestionsBuilder").innerHTML = "";
-  mcqDraftCount = 0;
-  addMcqQuestionBlock();
-  await upsertSheetRows("MCQ_Tests", [row]);
+  if (await upsertSheetRows("MCQ_Tests", [row])) {
+    document.getElementById("mcqForm").reset();
+    document.getElementById("mcqClass").value = "Class 12";
+    document.getElementById("mcqDuration").value = 15;
+    document.getElementById("mcqQuestionsBuilder").innerHTML = "";
+    mcqDraftCount = 0;
+    addMcqQuestionBlock();
+    syncAudienceFields("mcq");
+  }
 }
 
 function renderMcqs() {
@@ -1551,7 +1622,7 @@ function renderMcqs() {
             <div class="item-top">
               <div>
                 <div class="item-name">${escapeHtml(t.Title)} <span class="pill-tag">${escapeHtml(t.Class_Grade)}</span> <span class="pill-tag">${escapeHtml(t.Subject)}</span></div>
-                <div class="item-meta">${qCount} Qs • ${t.Duration_Mins} mins • Students: ${escapeHtml(t.Allowed_Student_IDs || "None")}</div>
+                <div class="item-meta">${qCount} Qs • ${escapeHtml(num(t.Duration_Mins))} mins • Audience: ${escapeHtml(audienceSummary(t))}</div>
               </div>
               <span class="badge badge-ok">${escapeHtml(t.Status)}</span>
             </div>
@@ -1576,7 +1647,7 @@ function renderMcqs() {
               <div class="item-name">${escapeHtml(r.Full_Name)} <span class="pill-tag">${escapeHtml(r.Test_ID)}</span></div>
               <div class="item-meta">Student ID: ${escapeHtml(r.Student_ID)} • Submitted: ${escapeHtml(String(r.Timestamp || "").slice(0, 16))}</div>
             </div>
-            <span class="badge badge-ok">${r.Score} / ${r.Total_Marks}</span>
+            <span class="badge badge-ok">${escapeHtml(num(r.Score))} / ${escapeHtml(num(r.Total_Marks))}</span>
           </div>
         </div>
       `).join("");
@@ -1586,38 +1657,48 @@ function renderMcqs() {
 
 /* MARKS */
 function populateStudentSelects() {
-  const options = state.Students.map((s) => `<option value="${s.Student_ID}">${escapeHtml(s.Full_Name)} (${escapeHtml(s.Student_ID)} • ${escapeHtml(s.Class_Grade)})</option>`).join("");
-  const markSel = document.getElementById("markStudent");
-  const feeSel = document.getElementById("feeStudent");
-  if (markSel) markSel.innerHTML = options || `<option value="">No students available</option>`;
-  if (feeSel) feeSel.innerHTML = options || `<option value="">No students available</option>`;
+  const options = `<option value="">Choose a student</option>` + state.Students.map((x) =>
+    `<option value="${escapeHtml(x.Student_ID)}">${escapeHtml(x.Full_Name)} (${escapeHtml(x.Student_ID)} • ${escapeHtml(x.Class_Grade)})</option>`).join("");
+  ["markStudent", "feeStudent"].forEach((id) => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const current = sel.value;
+    sel.innerHTML = state.Students.length ? options : `<option value="">No students available</option>`;
+    if (current && state.Students.some((x) => String(x.Student_ID) === current)) sel.value = current;
+  });
 }
 
 async function saveMark(e) {
   e.preventDefault();
+  showFormError("marksError", "");
   const stuId = document.getElementById("markStudent").value;
-  const stu = state.Students.find((s) => String(s.Student_ID) === String(stuId));
-  if (!stu) return;
-
+  const stu = state.Students.find((x) => String(x.Student_ID) === String(stuId));
+  if (!stu) { showFormError("marksError", "Choose a student first."); return; }
   const obtained = Number(document.getElementById("markScore").value);
   const max = Number(document.getElementById("markMax").value);
-  const pct = max > 0 ? Math.round((obtained / max) * 1000) / 10 : 0;
-
+  if (!Number.isFinite(obtained) || !Number.isFinite(max) || max <= 0 || obtained < 0) {
+    showFormError("marksError", "Enter valid marks: obtained must be 0 or more and maximum must be above 0."); return;
+  }
+  if (obtained > max) {
+    showFormError("marksError", "Marks obtained (" + obtained + ") cannot be more than the maximum (" + max + ")."); return;
+  }
   const row = {
-    Record_ID: `MRK-${Date.now().toString().slice(-6)}`,
-    Exam_Date: todayISO(),
+    Record_ID: makeId("MRK"),
+    Exam_Date: document.getElementById("markDate").value || todayISO(),
     Exam_Name: document.getElementById("markExam").value.trim(),
     Subject: document.getElementById("markSubject").value,
     Student_ID: stu.Student_ID,
     Full_Name: stu.Full_Name,
     Marks_Obtained: obtained,
     Max_Marks: max,
-    Percentage: pct,
+    Percentage: Math.round((obtained / max) * 1000) / 10,
     Remarks: document.getElementById("markRemarks").value.trim()
   };
-  document.getElementById("marksForm").reset();
-  document.getElementById("markMax").value = 50;
-  await upsertSheetRows("Marks", [row]);
+  if (await upsertSheetRows("Marks", [row])) {
+    document.getElementById("marksForm").reset();
+    document.getElementById("markMax").value = 50;
+    document.getElementById("markDate").value = todayISO();
+  }
 }
 
 function renderMarks() {
@@ -1633,38 +1714,95 @@ function renderMarks() {
           <div class="item-name">${escapeHtml(m.Full_Name)} <span class="pill-tag">${escapeHtml(m.Subject)}</span></div>
           <div class="item-meta">${escapeHtml(m.Exam_Name)} • ${escapeHtml(String(m.Exam_Date || "").slice(0, 10))} ${m.Remarks ? "• " + escapeHtml(m.Remarks) : ""}</div>
         </div>
-        <span class="badge badge-ok">${m.Marks_Obtained} / ${m.Max_Marks}</span>
+        <span class="badge badge-ok">${escapeHtml(num(m.Marks_Obtained))} / ${escapeHtml(num(m.Max_Marks))}</span>
       </div>
     </div>
   `).join("");
 }
 
 /* FEES */
+let editingFeeReceiptId = null;
+function periodLabel(monthValue) {
+  const m = String(monthValue || "").match(/^(\d{4})-(\d{2})$/);
+  if (!m) return String(monthValue || "").trim();
+  const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return names[Number(m[2]) - 1] + " " + m[1];
+}
+function periodMonthValue(label) {
+  const names = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const m = String(label || "").trim().match(/^([A-Za-z]+)\s+(\d{4})$/);
+  if (!m) return todayISO().slice(0, 7);
+  const idx = names.findIndex((n) => n.toLowerCase() === m[1].toLowerCase());
+  return idx < 0 ? todayISO().slice(0, 7) : m[2] + "-" + String(idx + 1).padStart(2, "0");
+}
+function collectFee(receiptId) {
+  const fee = state.Fees.find((f) => String(f.Receipt_ID) === String(receiptId));
+  if (!fee) return;
+  editingFeeReceiptId = String(fee.Receipt_ID);
+  document.getElementById("feeStudent").value = fee.Student_ID;
+  document.getElementById("feeMonth").value = periodMonthValue(fee.Month_Period);
+  document.getElementById("feeDue").value = num(fee.Amount_Due);
+  document.getElementById("feePaid").value = num(fee.Amount_Due);
+  document.getElementById("feeMode").value = fee.Payment_Mode || "UPI";
+  document.getElementById("feeDate").value = todayISO();
+  const note = document.getElementById("feeFormNote");
+  note.textContent = "Updating receipt " + fee.Receipt_ID + " for " + fee.Full_Name +
+    ". Amount Paid is the new total paid for this period (already paid " + money(fee.Amount_Paid) +
+    ", balance " + money(Math.max(0, num(fee.Amount_Due) - num(fee.Amount_Paid))) +
+    "). Saving updates this same record, so the balance is not counted twice.";
+  note.classList.remove("hidden");
+  document.getElementById("feeSubmitBtn").textContent = "Update Fee Record";
+  document.getElementById("feeCancelEditBtn").classList.remove("hidden");
+  document.getElementById("feeForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function cancelFeeEdit() {
+  editingFeeReceiptId = null;
+  document.getElementById("feeForm").reset();
+  document.getElementById("feeMonth").value = todayISO().slice(0, 7);
+  document.getElementById("feeDate").value = todayISO();
+  document.getElementById("feeDue").value = 2000;
+  document.getElementById("feePaid").value = 2000;
+  document.getElementById("feeFormNote").classList.add("hidden");
+  document.getElementById("feeSubmitBtn").textContent = "Save Fee & Receipt";
+  document.getElementById("feeCancelEditBtn").classList.add("hidden");
+  showFormError("feesError", "");
+}
 async function saveFeePayment(e) {
   e.preventDefault();
+  showFormError("feesError", "");
   const stuId = document.getElementById("feeStudent").value;
-  const stu = state.Students.find((s) => String(s.Student_ID) === String(stuId));
-  if (!stu) return;
-
-  const due = Number(document.getElementById("feeDue").value || 0);
-  const paid = Number(document.getElementById("feePaid").value || 0);
+  const stu = state.Students.find((x) => String(x.Student_ID) === String(stuId));
+  if (!stu) { showFormError("feesError", "Choose a student first."); return; }
+  const due = Number(document.getElementById("feeDue").value);
+  const paid = Number(document.getElementById("feePaid").value);
+  if (!Number.isFinite(due) || !Number.isFinite(paid) || due < 0 || paid < 0) {
+    showFormError("feesError", "Amounts must be 0 or more."); return;
+  }
+  if (paid > due) {
+    showFormError("feesError", "Amount paid (" + money(paid) + ") cannot be more than amount due (" + money(due) + ")."); return;
+  }
+  const period = periodLabel(document.getElementById("feeMonth").value);
+  const duplicate = state.Fees.find((f) =>
+    String(f.Student_ID) === String(stu.Student_ID) &&
+    String(f.Month_Period || "").trim().toLowerCase() === period.toLowerCase() &&
+    String(f.Receipt_ID) !== String(editingFeeReceiptId || ""));
+  if (duplicate && !confirm(
+      stu.Full_Name + " already has a fee record for " + period + " (receipt " + duplicate.Receipt_ID +
+      "). Adding another record can double-count the pending balance. Save anyway?")) return;
   const bal = Math.max(0, due - paid);
-
   const row = {
-    Receipt_ID: `FEE-${Date.now().toString().slice(-6)}`,
+    Receipt_ID: editingFeeReceiptId || makeId("FEE"),
     Student_ID: stu.Student_ID,
     Full_Name: stu.Full_Name,
-    Month_Period: document.getElementById("feeMonth").value.trim(),
+    Month_Period: period,
     Amount_Due: due,
     Amount_Paid: paid,
     Balance: bal,
     Payment_Date: document.getElementById("feeDate").value || todayISO(),
     Payment_Mode: document.getElementById("feeMode").value,
-    Status: bal === 0 ? "Paid" : "Partial"
+    Status: bal === 0 ? "Paid" : (paid > 0 ? "Partial" : "Pending")
   };
-  document.getElementById("feeForm").reset();
-  document.getElementById("feeDate").value = todayISO();
-  await upsertSheetRows("Fees", [row]);
+  if (await upsertSheetRows("Fees", [row])) cancelFeeEdit();
 }
 
 function sendFeeReceipt(receiptId) {
@@ -1685,81 +1823,104 @@ function sendFeeReceipt(receiptId) {
 
 function renderFees() {
   const pendingBox = document.getElementById("pendingFeeList");
-  const pendingRows = state.Fees.filter((f) => Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0) > 0);
-  if (!pendingRows.length) {
-    pendingBox.innerHTML = `<div class="item-meta">No pending balances in fee records.</div>`;
-  } else {
-    pendingBox.innerHTML = pendingRows.map((f) => {
-      const bal = Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0);
-      return `
-        <div class="list-item">
-          <div class="item-top">
-            <div>
-              <div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Month_Period)}</span></div>
-              <div class="item-meta">Receipt: ${escapeHtml(f.Receipt_ID)}</div>
-            </div>
-            <span class="badge badge-warn">Due: ₹${bal}</span>
-          </div>
-          <div class="actions-row">
-            <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReceipt('${f.Receipt_ID}')">Send Reminder</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
+  const pendingRows = state.Fees.filter((f) => num(f.Amount_Due) - num(f.Amount_Paid) > 0);
+  pendingBox.innerHTML = pendingRows.length ? pendingRows.map((f) => {
+    const bal = num(f.Amount_Due) - num(f.Amount_Paid);
+    return `<div class="list-item"><div class="item-top">
+      <div><div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Month_Period)}</span></div>
+      <div class="item-meta">Receipt: ${escapeHtml(f.Receipt_ID)} • Paid ${money(f.Amount_Paid)} of ${money(f.Amount_Due)}</div></div>
+      <span class="badge badge-warn">Due: ${money(bal)}</span></div>
+      <div class="actions-row" style="margin-top:10px;">
+        <button class="btn btn-navy btn-sm" type="button" data-action="collect-fee" data-receipt-id="${escapeHtml(f.Receipt_ID)}">Collect balance</button>
+        <button class="btn btn-wa btn-sm" type="button" data-action="send-receipt" data-receipt-id="${escapeHtml(f.Receipt_ID)}">Send Reminder</button>
+      </div></div>`;
+  }).join("") : `<div class="item-meta">No pending balances in fee records.</div>`;
 
   const histBox = document.getElementById("feeHistoryList");
-  if (!state.Fees.length) {
-    histBox.innerHTML = `<div class="item-meta">No fee records yet.</div>`;
-    return;
-  }
-  histBox.innerHTML = state.Fees.slice().reverse().map((f) => `
-    <div class="list-item">
-      <div class="item-top">
-        <div>
-          <div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Receipt_ID)}</span></div>
-          <div class="item-meta">${escapeHtml(f.Month_Period)} • ${escapeHtml(String(f.Payment_Date || "").slice(0, 10))} • ${escapeHtml(f.Payment_Mode)}</div>
-        </div>
-        <span class="badge badge-ok">₹${f.Amount_Paid}</span>
-      </div>
-      <div class="actions-row">
-        <button class="btn btn-wa btn-sm" type="button" onclick="sendFeeReceipt('${f.Receipt_ID}')">Send Receipt</button>
-      </div>
-    </div>
-  `).join("");
+  histBox.innerHTML = state.Fees.length ? state.Fees.slice().reverse().map((f) => `
+    <div class="list-item"><div class="item-top">
+      <div><div class="item-name">${escapeHtml(f.Full_Name)} <span class="pill-tag">${escapeHtml(f.Receipt_ID)}</span></div>
+      <div class="item-meta">${escapeHtml(f.Month_Period)} • ${escapeHtml(String(f.Payment_Date || "").slice(0, 10))} • ${escapeHtml(f.Payment_Mode)} • ${escapeHtml(f.Status || "")}</div></div>
+      <span class="badge badge-ok">${money(f.Amount_Paid)}</span></div>
+      <div class="actions-row" style="margin-top:10px;">
+        <button class="btn btn-wa btn-sm" type="button" data-action="send-receipt" data-receipt-id="${escapeHtml(f.Receipt_ID)}">Send Receipt</button>
+      </div></div>`).join("")
+    : `<div class="item-meta">No fee records yet.</div>`;
+
+  const totalDue = state.Fees.reduce((sum, f) => sum + num(f.Amount_Due), 0);
+  const totalPaid = state.Fees.reduce((sum, f) => sum + num(f.Amount_Paid), 0);
+  const totalPending = state.Fees.reduce((sum, f) => sum + Math.max(0, num(f.Amount_Due) - num(f.Amount_Paid)), 0);
+  const totals = document.getElementById("feeTotals");
+  if (totals) totals.innerHTML =
+    `<strong>Totals:</strong> Collected ${money(totalPaid)} + Pending ${money(totalPending)} = ${money(totalPaid + totalPending)}` +
+    (Math.abs(totalPaid + totalPending - totalDue) > 0.01
+      ? ` &nbsp;•&nbsp; Recorded amount due is ${money(totalDue)}, which does not match — check for overpayments or duplicate records.`
+      : ` &nbsp;•&nbsp; Matches recorded amount due.`);
 }
 
 function renderDashboard() {
   const dateStr = todayISO();
-  document.getElementById("todayBadge").textContent = dateStr;
+  const niceDate = new Date(dateStr + "T00:00:00").toLocaleDateString("en-IN",
+    { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  document.getElementById("todayBadge").textContent = niceDate;
   document.getElementById("kpiStudents").textContent = state.Students.length;
+  const personalCount = state.Students.filter((x) => String(x.Batch).toLowerCase().includes("personal")).length;
+  document.getElementById("kpiBatches").textContent =
+    `${state.Students.length - personalCount} Batch • ${personalCount} Personal`;
 
-  const personalCount = state.Students.filter((s) => String(s.Batch).toLowerCase().includes("personal")).length;
-  const batchCount = state.Students.length - personalCount;
-  document.getElementById("kpiBatches").textContent = `${batchCount} Batch • ${personalCount} Personal`;
-
+  const activeStudents = state.Students.filter((x) => String(x.Status || "Active").toLowerCase() === "active");
   const todayAtt = state.Attendance.filter((a) => String(a.Date).slice(0, 10) === dateStr);
   const presentCount = todayAtt.filter((a) => a.Status === "Present").length;
-  const pct = todayAtt.length ? Math.round((presentCount / todayAtt.length) * 100) : 0;
-  document.getElementById("kpiAttendance").textContent = `${pct}%`;
-  document.getElementById("kpiAttSub").textContent = `${presentCount} Present / ${todayAtt.length} Marked`;
+  const attPct = activeStudents.length ? Math.round((presentCount / activeStudents.length) * 100) : 0;
+  document.getElementById("kpiAttendance").textContent = `${attPct}%`;
+  document.getElementById("kpiAttSub").textContent =
+    `${presentCount} Present / ${activeStudents.length} Active • ${todayAtt.length} Marked`;
 
-  const totalCollected = state.Fees.reduce((sum, f) => sum + Number(f.Amount_Paid || 0), 0);
-  document.getElementById("kpiCollected").textContent = `₹${totalCollected}`;
-  document.getElementById("kpiMonthSub").textContent = `${state.Fees.length} Receipts`;
+  const monthPrefix = dateStr.slice(0, 7);
+  const monthFees = state.Fees.filter((f) => String(f.Payment_Date || "").slice(0, 7) === monthPrefix);
+  const monthCollected = monthFees.reduce((sum, f) => sum + num(f.Amount_Paid), 0);
+  document.getElementById("kpiCollected").textContent = money(monthCollected);
+  document.getElementById("kpiMonthSub").textContent =
+    `${monthFees.length} receipt${monthFees.length === 1 ? "" : "s"} this month`;
 
-  const totalPending = state.Fees.reduce((sum, f) => sum + Math.max(0, Number(f.Amount_Due || 0) - Number(f.Amount_Paid || 0)), 0);
-  document.getElementById("kpiPending").textContent = `₹${totalPending}`;
-  document.getElementById("kpiDueSub").textContent = `Total Outstanding`;
+  const pendingRows = state.Fees.filter((f) => num(f.Amount_Due) - num(f.Amount_Paid) > 0);
+  const totalPending = pendingRows.reduce((sum, f) => sum + (num(f.Amount_Due) - num(f.Amount_Paid)), 0);
+  const dueStudents = new Set(pendingRows.map((f) => String(f.Student_ID))).size;
+  document.getElementById("kpiPending").textContent = money(totalPending);
+  document.getElementById("kpiDueSub").textContent =
+    `${dueStudents} student${dueStudents === 1 ? "" : "s"} with a balance`;
+
+  const unmarked = Math.max(0, activeStudents.length - todayAtt.length);
+  const attention = [];
+  if (unmarked > 0) attention.push(["Attendance not finished",
+    unmarked + " active student" + (unmarked === 1 ? " is" : "s are") + " unmarked today."]);
+  if (pendingRows.length) attention.push(["Fees pending",
+    money(totalPending) + " outstanding across " + pendingRows.length + " record" + (pendingRows.length === 1 ? "" : "s") + "."]);
+  if (!state.Students.length) attention.push(["No students yet", "Add your first student from Quick Admin Actions."]);
+  document.getElementById("needsAttentionBox").innerHTML = attention.length
+    ? `<ul class="plain-list">${attention.map(([t, d]) =>
+        `<li><span class="list-dot"></span><span class="list-main"><strong>${escapeHtml(t)}</strong><span>${escapeHtml(d)}</span></span></li>`).join("")}</ul>`
+    : `<div class="item-meta">Nothing needs attention right now.</div>`;
+
+  const recent = []
+    .concat(state.Fees.slice().reverse().slice(0, 3).map((f) =>
+      ["Fee receipt — " + (f.Full_Name || ""), money(f.Amount_Paid) + " • " + (f.Month_Period || "") + " • " + String(f.Payment_Date || "").slice(0, 10)]))
+    .concat(state.Marks.slice().reverse().slice(0, 2).map((m) =>
+      ["Marks — " + (m.Full_Name || ""), (m.Subject || "") + " • " + num(m.Marks_Obtained) + "/" + num(m.Max_Marks) + " • " + String(m.Exam_Date || "").slice(0, 10)]));
+  document.getElementById("recentActivityBox").innerHTML = recent.length
+    ? `<ul class="plain-list">${recent.map(([t, d]) =>
+        `<li><span class="list-dot"></span><span class="list-main"><strong>${escapeHtml(t)}</strong><span>${escapeHtml(d)}</span></span></li>`).join("")}</ul>`
+    : `<div class="item-meta">No receipts or marks recorded yet.</div>`;
 
   const counts = {};
-  state.Students.forEach((s) => {
-    counts[s.Class_Grade] = (counts[s.Class_Grade] || 0) + 1;
-  });
-  const parts = Object.keys(counts).map((k) => `${k}: <strong>${counts[k]}</strong>`);
-  document.getElementById("classSummaryBox").innerHTML = parts.length
-    ? parts.join(" &nbsp;•&nbsp; ")
-    : "No students loaded yet.";
+  state.Students.forEach((x) => { counts[x.Class_Grade] = (counts[x.Class_Grade] || 0) + 1; });
+  const maxCount = Math.max(1, ...Object.values(counts));
+  document.getElementById("classSummaryBox").innerHTML = Object.keys(counts).length
+    ? Object.keys(counts).sort().map((k) => `
+        <div class="break-row"><span class="cls">${escapeHtml(k)}</span>
+          <span class="break-track"><span class="break-fill" style="display:block;width:${Math.round((counts[k] / maxCount) * 100)}%"></span></span>
+          <span class="break-meta"><strong>${counts[k]}</strong> student${counts[k] === 1 ? "" : "s"}</span></div>`).join("")
+    : `<div class="item-meta">No students loaded yet.</div>`;
 }
 
 function renderAll() {
@@ -1774,7 +1935,15 @@ function renderAll() {
 }
 
 function downloadBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  if (!confirm("Download a JSON backup? It contains student names and phone numbers (PINs are excluded). Keep the file private. There is no restore button yet.")) return;
+  const safeState = Object.assign({}, state, {
+    Students: state.Students.map((x) => {
+      const copy = Object.assign({}, x);
+      delete copy.PIN;
+      return copy;
+    })
+  });
+  const blob = new Blob([JSON.stringify(safeState, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1783,17 +1952,77 @@ function downloadBackup() {
   URL.revokeObjectURL(url);
 }
 
+document.addEventListener("click", (event) => {
+  const el = event.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.getAttribute("data-action");
+  const studentId = el.getAttribute("data-student-id");
+  if (action === "open-student") openStudentAnalytics(studentId);
+  else if (action === "edit-student") { closeStudentAnalytics(); editStudentById(studentId); }
+  else if (action === "share-login") shareStudentLogin(studentId);
+  else if (action === "toggle-reveal") {
+    if (revealedStudents.has(String(studentId))) revealedStudents.delete(String(studentId));
+    else revealedStudents.add(String(studentId));
+    renderStudents();
+  }
+  else if (action === "toggle-note") toggleStudentNoteUnlock(studentId, el.getAttribute("data-row-id"));
+  else if (action === "toggle-mcq") toggleStudentMcqUnlock(studentId, el.getAttribute("data-row-id"));
+  else if (action === "mark-attendance") markAttendance(studentId, el.getAttribute("data-status"));
+  else if (action === "collect-fee") collectFee(el.getAttribute("data-receipt-id"));
+  else if (action === "send-receipt") sendFeeReceipt(el.getAttribute("data-receipt-id"));
+  else if (action === "remove-question") {
+    const block = el.closest(".mcq-q-block");
+    const hasText = block && Array.from(block.querySelectorAll("input")).some((i) => i.value.trim());
+    if (!hasText || confirm("Remove this question?")) block.remove();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  if (document.getElementById("waModal").classList.contains("open")) closeWaModal();
+  else if (document.getElementById("studentAnalyticsModal").classList.contains("open")) closeStudentAnalytics();
+});
+document.getElementById("toggleAdminKey").addEventListener("click", (event) => {
+  const input = document.getElementById("adminPassInput");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  event.currentTarget.textContent = show ? "Hide" : "Show";
+  event.currentTarget.setAttribute("aria-pressed", String(show));
+});
+
 (async function init() {
   document.getElementById("attDate").value = todayISO();
   document.getElementById("feeDate").value = todayISO();
+  document.getElementById("feeMonth").value = todayISO().slice(0, 7);
+  document.getElementById("markDate").value = todayISO();
   addMcqQuestionBlock();
-
-  const savedKey = localStorage.getItem(ADMIN_KEY_STORAGE);
+  syncAudienceFields("note");
+  syncAudienceFields("mcq");
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  let savedKey = null;
+  try { savedKey = sessionStorage.getItem(ADMIN_KEY_STORAGE) || localStorage.getItem(ADMIN_KEY_STORAGE); } catch (_) {}
   if (savedKey) {
+    // Verify before revealing the shell; the gate stays visible meanwhile.
+    const btn = document.getElementById("adminLoginBtn");
+    btn.disabled = true;
+    btn.textContent = "Verifying saved session...";
     adminKey = savedKey;
-    document.getElementById("authGate").classList.add("hidden");
-    document.getElementById("appShell").classList.remove("hidden");
-    await pullFromCloud();
+    const ok = await performPullFromCloud();
+    btn.disabled = false;
+    btn.textContent = "Unlock Admin Panel";
+    if (ok) {
+      try {
+        sessionStorage.setItem(ADMIN_KEY_STORAGE, adminKey);
+        localStorage.removeItem(ADMIN_KEY_STORAGE);
+      } catch (_) {}
+      document.getElementById("authGate").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+    } else if (adminKey) {
+      // Verification failed for a non-auth reason: stay locked and require sign-in.
+      lockAdminSession(false);
+      showAuthError("Could not verify your saved session. Check your connection and sign in again.");
+    }
   }
 })();
 </script>
